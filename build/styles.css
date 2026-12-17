@@ -59,6 +59,7 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; color: var(--pur
 .panel { --rw: clamp(330px, 31vw, 500px); position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--bg); color: var(--fg); text-decoration: none; transition: flex-grow .75s var(--ease); }
 .panel.on { flex-grow: 4.6; }
 .panel:focus-visible { outline: 5px solid var(--purple); outline-offset: -5px; border-radius: 0; }
+.panel.on-dark:focus-visible, .blk :focus-visible { outline-color: #fff; }
 .panel .num { position: absolute; left: 18px; top: 14px; font: 1000 clamp(58px, 6.6vw, 112px)/.95 var(--disp); letter-spacing: -.05em; }
 .panel .num.sm { font-size: clamp(38px, 3.9vw, 62px); top: 22px; }
 .panel .say { position: absolute; left: 22px; top: clamp(96px, 9.6vw, 150px); width: clamp(300px, 34vw, 520px); opacity: 0; transform: translateY(14px); transition: opacity .2s, transform .5s var(--ease); pointer-events: none; }
@@ -339,7 +340,6 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 .det h3 { color: inherit; font-size: 30px; line-height: 1.04; letter-spacing: -.02em; margin: 0 0 6px; }
 .det .when { font-weight: 800; margin-bottom: 10px; }
 .pcamp { display: none; }
-main section[id] { scroll-margin-top: calc(var(--top) + 58px); }
 .det p { font: 700 18.7px/1.42 var(--disp); }
 .det .why { margin-top: 16px; padding-top: 14px; border-top: 2px solid currentColor; font-size: 18.7px; }
 .det .go { display: inline-block; margin-top: 18px; color: inherit; font: 900 18.7px/1.2 var(--disp); }
@@ -413,6 +413,9 @@ footer :focus-visible { outline-color: #fff; }
   .det .im { height: 100%; place-items: center; padding: 20px; }
 }
 @media (max-width: 1100px) {
+  .sub a, .sub button { padding: 16px 8px 13px; font-size: 15px; }
+  table.all { min-width: 940px; font-size: 15px; }
+  .gridw::after { content: "Scroll sideways to see all five skills."; display: block; position: sticky; left: 0; padding: 10px 0 0; font: 800 15px/1.3 var(--disp); color: var(--purple); }
   .stairs { grid-template-columns: 1fr; margin-top: 26px; padding-top: 0; }
   .stair { min-height: 112px; display: grid; grid-template-columns: 118px 1fr; gap: 0 20px; align-items: center; padding: 14px 18px; }
   .stair .si { position: static; height: auto; grid-row: 1 / span 2; }
@@ -457,6 +460,8 @@ footer :focus-visible { outline-color: #fff; }
   .hero .fig { width: min(100%, 330px); }
   .hero .big { font-size: 112vw; top: auto; bottom: 60px; translate: 0 0; } .hero .big.sm { font-size: 56vw; bottom: 130px; }
   .pin span { font-size: 14px; max-width: 132px; padding: 7px 9px; }
+  .blk .step { width: 44px; min-height: 44px; } .blk select { min-height: 44px; } input[type=range] { height: 44px; } .brand { min-height: 40px; }
+  .sub { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
   .sub { padding: 0 8px; } .sub button { margin: 0; }
   .sim { grid-template-columns: 1fr; } .learnt { grid-template-columns: 1fr; }
   .mons { padding: 12px; gap: 5px; } .mons button { font-size: 12.5px; min-height: 96px; padding: 6px 0; } .mons svg { width: 48px; height: 50px; }
@@ -480,6 +485,12 @@ footer :focus-visible { outline-color: #fff; }
 .pl > div > h3 { background: var(--bg); color: var(--fg); padding: 12px 16px; font-size: 24px; margin-bottom: 18px; }
 .pl .fit { margin-bottom: 30px; }
 
+@media (max-width: 400px) {
+  .panel .say strong { font-size: 22px; }
+}
+@media (max-width: 1020px) {
+  .sub { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+}
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
@@ -498,8 +509,15 @@ footer :focus-visible { outline-color: #fff; }
   .fit, .look3 > *, .mix > *, .skill { break-inside: avoid; }
   h2, h3, .head { break-after: avoid; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }
+  .tabs, .ask, .stairs { display: none !important; }
+  .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::after { display: none; } table.all { min-width: 0; width: 100%; font-size: 8.5pt; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
+  .cd { break-inside: avoid; } .cur2 { grid-template-columns: 1fr 1fr !important; gap: 4pt 18pt; padding-bottom: 6pt; } .cur2 dt { margin-top: 5pt; font-size: 9pt; } .cur2 dd { font-size: 9pt; } .links { margin-top: 6pt; }
+  .schools { background: none !important; border-top: 2pt solid #4F2759; } .sch > * { break-inside: avoid; }
+  .hero { background: #fff !important; border-top: 7pt solid var(--bg); } .hero, .hero * { color: #2B281F !important; } .hero h1 { color: #4F2759 !important; }
+  .th { background: #fff !important; color: #2B281F !important; min-height: 0; grid-template-columns: 1.4fr 1fr; border-top: 7pt solid #4F2759; } .th h1 { color: #4F2759 !important; font-size: 28pt; } .th p { font-size: 11pt; } .th img { min-height: 0; max-height: 60mm; }
+  .terms i.on { font-weight: 900; outline: 1.5pt solid #2B281F; } .dsec .terms i.on { background: #4F2759 !important; color: #fff !important; }
   .inbox { max-width: 110mm; }
-  .dsec { break-before: page; background: none !important; } .dsec .wrap { padding-top: 0; }
+  .dsec { background: none !important; border-top: 2pt solid #4F2759; margin-top: 12pt; } .dsec .wrap { padding-top: 10pt; } .dh, .dwhen, .dgrid > div > h3 { break-inside: avoid; } .dgrid > div > h3 { break-after: avoid; }
   .dh { grid-template-columns: 1.6fr 1fr; gap: 14pt; } .dh h2 { font-size: 24pt; } .dh .why { font-size: 10.5pt; margin-top: 6pt; } .dh .yr { font-size: 12pt; margin-top: 4pt; }
   .dfig { margin-top: 0; width: 150pt; } .dfig img { filter: none; }
   .dgrid { margin-top: 14pt; gap: 14pt 24pt; } .dgrid > div > h3 { margin-bottom: 8pt; } .dsk dd { font-size: 10.5pt; margin-bottom: 6pt; } .ticks li { font-size: 10pt; padding: 4pt 0 4pt 20pt; } .ticks li svg { top: 5pt; width: 12pt; height: 12pt; }

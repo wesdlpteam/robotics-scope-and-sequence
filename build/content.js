@@ -12,7 +12,7 @@ const YEARS = [
   id: 0, short: 'P', label: 'Prep', robot: 'Tale-Bot Pro', bg: '#FFA245', ink: '#3D1B46', deep: '#F37024', light: true,
   head: 'Say it in order.',
   idea: 'A robot does exactly what it is told, in the order it is told.',
-  intro: 'Children press buttons on Tale-Bot\'s back to send it across a mat. There is no screen. The hard part is the thinking: deciding which move comes first.',
+  intro: 'Children press buttons on top of Tale-Bot to send it across a mat. There is no screen. The hard part is the thinking: deciding which move comes first.',
   fresh: 'Order', end: 'Tell a short story by sending Tale-Bot through three pictures.',
   pins: [ { x: 60, y: 5, t: 'Forward', side: 'r', l: 10 }, { x: 50, y: 11, t: 'Go', side: 't', l: 15 }, { x: 17, y: 64, t: 'Its eyes show the way it is facing', side: 'b', l: 15, o: -9 } ],
   skills: {
@@ -63,7 +63,7 @@ const YEARS = [
     ['The mystery tile', 'One partner changes a single tile in secret. The other runs the road, spots the problem and puts it right.', 'Track down one mistake in a set of commands.'],
     ['Special delivery', 'Design a road that takes something to someone: mail to the office, food to a pet. It must start on green, end on purple and turn at least twice.', 'Plan, build and test a road with a purpose.']
   ],
-  look: ['Knows green starts indi and red stops it. Lays tiles by trial and error.', 'Plans a road with two turns, predicts where it ends and fixes one wrong tile.', 'Uses the 45 degree tiles, or finds a shorter road to the same place.'],
+  look: ['Knows green starts indi and red stops it. Lays tiles by trial and error.', 'Plans a road with two turns, predicts where it ends and fixes one wrong tile.', 'Uses the 45-degree tiles, or finds a shorter road to the same place.'],
   mix: [['The child picks left or right from where they are sitting.', 'Crouch behind indi together: \"If you were driving, which hand?\"'], ['The child changes five tiles at once.', 'Ask: \"Which tile was indi on when it surprised you?\" Change that one.']],
   words: ['signal', 'command', 'tile', 'left', 'right', 'predict'],
   groups: 'Two or three children to each indi.',
@@ -132,7 +132,7 @@ const YEARS = [
   words: ['loop', 'repeat', 'condition', 'if', 'otherwise', 'sensor'],
   groups: 'Pairs: one drives the screen, one reads the plan.',
   before: ['iPads connect to Ari over WiFi only.', 'Setting up Ari\'s WiFi the first time needs a computer. Do it before the first lesson.', 'Number each robot and match it to a device.'],
-  care: 'Ari sees up to about a metre ahead, but only in front. Start tests with a big, light coloured box.',
+  care: 'Ari sees up to about a metre ahead, but only in front. Start tests with a big, light-coloured box.',
   alt: 'An Ozobot Ari with a glowing star map on its screen, following a black line', photoCredit: 'Ozobot',
   links: [['Ozobot Editor', 'https://editor.ozobot.com/'], ['Ozobot lessons', 'https://classroom.ozobot.com/']],
   ac: ['AC9TDI4P02', 'AC9TDI4P04', 'AC9TDI4K01'], vc: ['VC2TDI4C02', 'VC2TDI4C04', 'VC2TDI4S01']
@@ -142,7 +142,7 @@ const YEARS = [
   head: 'Measure it, then change it.',
   idea: 'Small changes in direction, speed and time can be measured, recorded and improved.',
   intro: 'BOLT is a ball that goes exactly as far as its numbers say, or nearly. The gap between the code and the carpet is where the maths and the science live.',
-  fresh: 'Values and fair tests', end: 'Roll a three part rescue route, with data to back up every number in the code.',
+  fresh: 'Values and fair tests', end: 'Roll a three-part rescue route, with data to back up every number in the code.',
   pins: [ { x: 45, y: 34, t: 'Lights that show words, pictures or data', side: 't', l: 39, o: -18 }, { x: 82, y: 72, t: 'Motors drive the ball from inside', side: 'b', l: 18 }, { x: 78, y: 10, t: 'Sealed, waterproof shell', side: 'r' } ],
   skills: {
     steps: ['Break a route into parts and give each part a direction, a speed and a time.', 'Children label a sketch: 90 degrees, speed 60, 2 seconds.'],
@@ -223,11 +223,11 @@ const YEARS = [
     ['Prove it', 'Run it ten times. Graph the results. Change one thing and run it ten more.', 'Compare two versions with evidence.'],
     ['Show the evidence', 'Present to the person you designed for: what it does, how often it works, where it fails and what comes next.', 'Evaluate a solution honestly.']
   ],
-  look: ['Builds from instructions and changes values by trial and error.', 'Sets a goal that can be tested, uses sensor readings to choose values and improves the machine using results.', 'Weighs up two designs with data, and explains the trade offs to someone who is not a coder.'],
+  look: ['Builds from instructions and changes values by trial and error.', 'Sets a goal that can be tested, uses sensor readings to choose values and improves the machine using results.', 'Weighs up two designs with data, and explains the trade-offs to someone who is not a coder.'],
   mix: [['The student rewrites the code when a wheel is loose.', 'Push it by hand first. \"Would any code fix that?\"'], ['The student says it works after one good run.', 'Ask: \"Would you bet your lunch on the next one?\" Run ten.']],
-  words: ['brief', 'system', 'variable', 'limit', 'evidence', 'trade off'],
+  words: ['brief', 'system', 'variable', 'limit', 'evidence', 'trade-off'],
   groups: 'Groups of three: engineer, coder, tester.',
-  before: ['Update the hub and the app a week ahead.', 'Number the kits and check the motors and sensors are all there.', 'Leave half built models on a labelled shelf. Rebuilding eats lessons.'],
+  before: ['Update the hub and the app a week ahead.', 'Number the kits and check the motors and sensors are all there.', 'Leave half-built models on a labelled shelf. Rebuilding eats lessons.'],
   care: 'Good news and bad news on this kit. LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and spare parts until 30 June 2028, so the sets you own have years left in them.',
   alt: 'Two students laugh as they test a robotic arm built from LEGO SPIKE Prime', photoCredit: 'LEGO Education',
   links: [['LEGO\'s SPIKE update', 'https://education.lego.com/en-au/spike-update-2026/'], ['SPIKE lessons', 'https://education.lego.com/en-au/lessons/']],
@@ -235,23 +235,23 @@ const YEARS = [
 }
 ];
 
-// CoDrone EDU is not a year of its own. It joins Years 5 and 6 as an extra machine.
+// CoDrone EDU sits inside the Year 5 and Year 6 pages (droneSection in app.js).
 const DRONE = {
   robot: 'CoDrone EDU', bg: '#CBDAFF', ink: '#4F2759', deep: '#7CA3FF', tint: '#E8EEFF',
   pins: [ { x: 18, y: 20, t: 'Guards around the propellers', side: 't', o: -11 }, { x: 45, y: 35, t: 'Light you can code', side: 't', l: 26 }, { x: 73, y: 50, t: 'Four motors keep it level', side: 'b', l: 11, o: -16 } ],
   5: {
     head: 'Take it off the ground.',
-    why: 'Year 5 students already code direction, distance and turns. A drone adds height, and nobody can pick it up when it goes wrong, so this is where the safe habits start. Fit it in once the LEGO units are under way.',
-    skills: [['Plan the steps', 'Plan a flight in three directions, with a safe way to end it.'], ['Code the robot', 'Code take off, hover, move and land, then join them into a path.'], ['Work with people', 'Run a flight crew with a pilot, a spotter and a safety officer.']],
+    why: 'Year 5 students already code direction, distance and turns. A drone adds height, and you cannot just pick it up and reset it when something goes wrong, so this is where the safe habits start. Fit it in once the LEGO units are under way.',
+    skills: [['Plan the steps', 'Plan a flight in three directions, with a safe way to end it.'], ['Code the robot', 'Code take off, hover, move and land, then join them into a path.'], ['Work with people', 'Run a flight crew of four: pilot, coder, spotter and safety officer.']],
     lessons: [
       ['Ground school', 'No drone yet. Learn the crew jobs, mark the flying area and practise the emergency stop until it is boring.', 'Carry out each crew job safely.', 1],
-      ['Up, wait, down', 'Code take off, a three second hover and land. Watch how still it holds.', 'Run a short flight that ends under control.'],
+      ['Up, wait, down', 'Code take off, a three-second hover and land. Watch how still it holds.', 'Run a short flight that ends under control.'],
       ['Fly a shape', 'Fly a square, then change the height halfway round. Compare it with the square they coded in Year 3.', 'Combine direction, distance and height.']
     ]
   },
   6: {
     head: 'Fly a mission, then prove it.',
-    why: 'In Year 6 the drone is one more machine that has to meet a brief. Students plan a mission, use the height reading and show how often it lands where it should. Crews who flew in Year 5 can lead.',
+    why: 'In Year 6 the drone is one more machine that has to meet a brief. Students plan a mission, use the height reading and show how often it lands where it should. Crews who flew in Year 5 can lead. If your campus is flying for the first time, start with the Year 5 Ground school lesson.',
     skills: [['Sense and measure', 'Use height and distance readings to check the flight matches the plan.'], ['Test and fix', 'Land, stop and talk before changing anything, then change one value.'], ['Work with people', 'Swap safety plans with another crew and improve them.']],
     lessons: [
       ['Mission brief', 'Put a large map on the floor. Each crew writes where the drone must go, how high, and how close to the pad it must land.', 'Write a flight plan with numbers in it.'],
@@ -279,7 +279,7 @@ const FITS = [
   { c: 0, y: 4, u: 24, t: [3], when: 'Term 3, weeks 5 to 9', title: 'The connected city', idea: 'Each group codes one part of a transport network. All the BOLTs have to share the floor, so timing matters.' },
   { c: 0, y: 5, u: 29, t: [1], when: 'Term 1', title: 'Who is it for?', idea: 'Train a model to sort messages or pictures by audience. Then look at who was left out of the examples and how that would change what people see.', best: 1 },
   { c: 0, y: 5, u: 31, t: [3], when: 'Term 3', title: 'Design for the wild', idea: 'Build a LEGO device that responds to a natural hazard, such as a gate that closes when the sensor sees a warning colour.' },
-  { c: 0, y: 6, u: 37, t: [2], when: 'Term 2, weeks 6 to 10', title: 'Follow the energy', idea: 'Build a SPIKE machine that turns stored energy into movement. Measure how far one charge of effort goes when you change the gears or the load.', best: 1 },
+  { c: 0, y: 6, u: 37, t: [2], when: 'Term 2, weeks 6 to 10', title: 'Follow the energy', idea: 'Build a SPIKE machine that turns stored energy into movement. Measure how far it travels on the same stored energy when you change the gears or the load.', best: 1 },
   { c: 0, y: 6, u: 36, t: [3, 4], when: 'Terms 3 and 4 in 2026. Check the Exhibition dates', title: 'A working prototype for Exhibition', idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who just wants to use a robot does not, yet.' },
 
   { c: 1, y: 0, u: 43, t: [3], when: 'Term 3', title: 'Bumpy, smooth, slippery', idea: 'Run the same Tale-Bot code over carpet, card, foil and a towel. Count the squares it really moves. Which material changes the trip?', best: 1 },
@@ -332,7 +332,7 @@ const SCHOOLS = [
   ['Pakenham Springs Primary School', 'Victoria', 'Noticed students were using robots without really knowing what the code blocks meant. Their advice: teach the first coding ideas before the robots come out.', 'It is why every year here starts with no robot.', 'https://dltv.vic.edu.au/case-study-pakenham-springs'],
   ['Mackellar Primary School', 'Victoria', 'Classroom teachers run the lessons, with a digital coach and a STEM specialist beside them.', 'Ask for a coach in the first lesson with the robot. It settles everyone, teachers included.', 'https://dltv.vic.edu.au/case-study-mackellar-primary-school'],
   ['Poly Prep', 'Brooklyn, Grade 4', 'Older students teach younger ones to use robots, Tale-Bot included.', 'Year 4 students make excellent Tale-Bot helpers for Prep.', 'https://www.polyprep.org/news/life-is-a-boolean-logic-statement-inside-a-conditional/'],
-  ['Quarry Bay School', 'Hong Kong, Year 3', 'Students coded their own step counters with micro:bits and showed them in a Body Health Museum, to finish their Who We Are unit.', 'Let the unit set the problem. The technology is there to answer it.', 'https://www.qbs.esf.edu.hk/en/'],
+  ['Quarry Bay School', 'Hong Kong, Year 3', 'Students coded their own step counters with micro:bits and showed them in a Body Health Museum, to finish their Who We Are unit.', 'Let the unit set the problem. The technology is there to answer it.', 'https://www.qbs.esf.edu.hk/en/', 'Their school website (December 2026 news)'],
   ['Wheatley Primary School', 'England, Years 1 to 6', 'Floor robots first, then loops in Years 3 and 4, then conditions and sensors in Years 5 and 6.', 'The order matches ours. We bring conditions in a little earlier because Ari can sense distance.', 'https://www.wheatley.oxon.sch.uk/programming/']
 ];
 

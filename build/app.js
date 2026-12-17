@@ -42,15 +42,15 @@ function home() {
   app.innerHTML = `<h1 class="sr">Robotics scope and sequence, Prep to Year 6</h1>
   <section class="stage intro" aria-label="Choose a year">
   ${YEARS.map((y, i) => `<a class="panel${i ? '' : ' on'}${y.light ? '' : ' on-dark'}" href="#y${i}" style="${vars(y)};--w:${FIT[i][0]};--small:${FIT[i][1]};--shift:${FIT[i][2]};--open:${FIT[i][3]}">
-    <span class="num${y.extra ? ' sm' : ''}" aria-hidden="true">${y.short}</span>
+    <span class="num" aria-hidden="true">${y.short}</span>
     ${roadBox(i, 'ln')}
-    <span class="rb"><img data-r="${i}" class="${y.extra ? 'drone' : ''}" src="${IMG['r' + i]}" alt=""></span>
-    <span class="say"><b class="sr">${y.label}. </b><strong>${y.head}</strong><span>${y.idea}</span><i class="btn" style="font-style:normal">Open ${y.extra ? 'the extra' : y.label} ${ic('go')}</i></span>
+    <span class="rb"><img data-r="${i}" src="${IMG['r' + i]}" alt=""></span>
+    <span class="say"><b class="sr">${y.label}. </b><strong>${y.head}</strong><span>${y.idea}</span><i class="btn" style="font-style:normal">Open ${y.label} ${ic('go')}</i></span>
     <span class="nm">${i === 5 ? 'LEGO CS & AI' : i === 6 ? 'SPIKE Prime' : y.robot}${y.plus ? '<small>, plus CoDrone EDU</small>' : ''}</span></a>`).join('')}
   </section>
   <section class="wrap"><div class="head"><h2>The whole sequence, top to bottom</h2><p>Each year adds one new idea to the year before. By Year 6, students use all of them in one machine.</p></div>
     <div class="gl-h" aria-hidden="true"><span>Year</span><span>Robot</span><span>The big idea</span><span>New this year</span><span>They finish by</span></div>
-    <div class="glance">${YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}"><span class="n${y.extra ? ' sm' : ''}"><span class="sr">${y.extra ? 'Years ' : i ? 'Year ' : 'Prep '}</span>${y.short}</span><img src="${IMG['r' + i]}" alt=""><span class="bi"><b>${y.head}</b><small>${y.robot}${y.plus ? ', plus ' + y.plus : ''}</small></span><span class="fresh">${y.fresh}</span><span class="cap">${y.end}</span></a>`).join('')}</div>
+    <div class="glance">${YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}"><span class="n"><span class="sr">${i ? 'Year ' : 'Prep '}</span>${y.short}</span><img src="${IMG['r' + i]}" alt=""><span class="bi"><b>${y.head}</b><small>${y.robot}${y.plus ? ', plus ' + y.plus : ''}</small></span><span class="fresh">${y.fresh}</span><span class="cap">${y.end}</span></a>`).join('')}</div>
     <div class="three"><div><h3>Teaching it this week?</h3><p>Open your year. Try the robot on screen first, then go straight to the six lessons.</p></div>
     <div><h3>Planning a unit?</h3><p><a href="#units">Units and timing</a> shows where robots fit your campus programme, term by term.</p></div>
     <div><h3>New to all this?</h3><p>Start with <a href="#teaching">Teaching well</a>. You do not need to be a coder to teach any year in this guide.</p></div></div>
@@ -66,13 +66,38 @@ function home() {
 
 // The open panel's robot must sit below its words, never under them.
 function fitPanels() { $$('.panel').forEach(p => { const s = $('.say', p); p.style.setProperty('--avail', Math.max(110, p.clientHeight - (s.offsetTop + s.offsetHeight) - 118) + 'px'); }); }
-addEventListener('resize', () => { if ($('.stage')) fitPanels(); });
+addEventListener('resize', () => { if ($('.stage')) fitPanels(); if ($('.pin')) fitPins(); });
+// Pin labels must stay on screen and must not sit on each other.
+function fitPins() {
+  $$('.fig, .inbox').forEach(f => {
+    const hb = (f.closest('.hero') || document.documentElement).getBoundingClientRect(), L = Math.max(hb.left, 0) + 8, R = Math.min(hb.right, innerWidth) - 8, side = p => p.classList.contains('r') || p.classList.contains('l');
+    const ps = $$('.pin', f);
+    ps.forEach(p => { const s = $('span', p); p.className = 'pin ' + p.dataset.side; p.style.removeProperty('--ln'); s.style.translate = ''; s.style.maxWidth = ''; });
+    ps.forEach(p => {
+      const s = $('span', p); let r = s.getBoundingClientRect();
+      if (side(p)) {
+        const room = q => q.classList.contains('r') ? R - s.getBoundingClientRect().left : s.getBoundingClientRect().right - L;
+        if (room(p) < r.width) { const here = room(p); if (here >= 96) s.style.maxWidth = Math.floor(here) + 'px'; else { p.classList.toggle('r'); p.classList.toggle('l'); const there = room(p); if (there < s.getBoundingClientRect().width) s.style.maxWidth = Math.max(80, Math.floor(there)) + 'px'; } }
+      } else { const dx = r.right > R ? R - r.right : r.left < L ? L - r.left : 0; if (dx) s.style.translate = dx + 'px 0'; }
+    });
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      const A = $('span', ps[i]), B = $('span', ps[j]), a = A.getBoundingClientRect(), b = B.getBoundingClientRect();
+      const ow = Math.min(a.right, b.right) - Math.max(a.left, b.left), oh = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ow <= 0 || oh <= 0) continue;
+      const [lo, hi] = a.left <= b.left ? [A, B] : [B, A], hiR = hi.getBoundingClientRect(), loR = lo.getBoundingClientRect(), push = ow + 8;
+      const tx = el => parseFloat(el.style.translate) || 0;
+      if (hiR.right + push <= R && !side(hi.parentNode)) hi.style.translate = tx(hi) + push + 'px 0';
+      else if (loR.left - push >= L && !side(lo.parentNode)) lo.style.translate = tx(lo) - push + 'px 0';
+      else { const up = a.top <= b.top ? ps[i] : ps[j], u = $('span', up).getBoundingClientRect(), pr = up.getBoundingClientRect(); if (up.classList.contains('t')) up.style.setProperty('--ln', Math.round(pr.bottom - 9 - u.bottom + oh + 8) + 'px'); }
+    }
+  });
+}
 
 /* ---------- One year ---------- */
 const terms = f => `<div class="terms" role="img" aria-label="${f.when}">${[1, 2, 3, 4].map(t => `<i class="${f.t.includes(t) ? 'on' : ''}">Term ${t}</i>`).join('')}</div>`;
 const fitCard = (f, y, solo) => { const u = unit(f.u); return `<article class="fit${solo ? ' solo' : ''}" style="${vars(y)}">${terms(f)}<h3>${f.title}</h3><p class="theme">${u.theme}</p><p class="idea2">${f.idea}</p><dl><div><b>Central idea.</b> ${u.ci}</div><div>${f.when}${f.best && !solo ? '. Our first pick.' : ''}</div></dl></article>`; };
 const campusSeg = () => `<div class="seg" role="group" aria-label="Campus">${CAMPUS.map((c, i) => `<button type="button" data-campus="${i}" aria-pressed="${i === campus}">${c}</button>`).join('')}</div>`;
-const pins = y => y.pins.map(p => `<span class="pin ${p.side}" style="--x:${p.x};--y:${p.y}${p.l ? ';--l:' + p.l : ''}${p.o ? ';--o:' + p.o : ''}${p.w ? `;--w:${p.w}px` : ''}"><span>${p.t}</span></span>`).join('');
+const pins = y => y.pins.map(p => `<span class="pin ${p.side}" data-side="${p.side}" style="--x:${p.x};--y:${p.y}${p.l ? ';--l:' + p.l : ''}${p.o ? ';--o:' + p.o : ''}${p.w ? `;--w:${p.w}px` : ''}"><span>${p.t}</span></span>`).join('');
 const HW = ['600px', '620px', '470px', '440px', '500px', '600px', '690px', '650px'];
 const STOP = ['10px', '16px', '0', '50%', '50%', '8px', '8px', '50%'];
 
@@ -94,13 +119,13 @@ function year(i) {
   const pr = i > 0 ? YEARS[i - 1] : null, nx = YEARS[i + 1];
   const words = ['', '', '', '', 'Four', 'Five', 'Six'][y.lessons.length];
   app.innerHTML = `<div style="${vars(y)}">
-  <section class="hero${dark}"><span class="big${y.extra ? ' sm' : ''}" aria-hidden="true">${y.short}</span>${roadBox(i, 'herol')}
+  <section class="hero${dark}"><span class="big" aria-hidden="true">${y.short}</span>${roadBox(i, 'herol')}
     <div class="txt"><h1>${y.head}</h1><p class="yr">${y.label} with ${y.robot}${y.plus ? ', plus ' + y.plus : ''}</p><p class="idea">${y.idea}</p><p class="intro">${y.intro}</p>
       <div class="acts"><a class="btn" href="#y${i}/try">Try it yourself ${ic('down')}</a><a class="btn line" href="#y${i}/lessons">See the ${words.toLowerCase()} lessons</a></div></div>
-    <div class="bot"><div class="fig" style="--hw:${HW[i]}"><img class="${y.extra ? 'drone' : ''}" src="${i === 5 ? IMG.r5 : IMG['r' + i]}" alt="${y.robot}">${i === 5 ? '' : pins(y)}</div></div></section>
-  <nav class="sub" aria-label="On this page"><a href="#y${i}/try">Try it</a><a href="#y${i}/skills">What to teach</a><a href="#y${i}/lessons">${words} lessons</a><a href="#y${i}/when">When to teach it</a><a href="#y${i}/look">What to look for</a><a href="#y${i}/kit">Robot know-how</a>${DRONE[i] ? `<a href="#y${i}/drone">CoDrone</a>` : ''}<a href="#y${i}/curriculum">Curriculum</a><button type="button" id="print">${ic('print')}Print</button></nav>
+    <div class="bot"><div class="fig" style="--hw:${HW[i]}"><img src="${i === 5 ? IMG.r5 : IMG['r' + i]}" alt="${y.robot}">${i === 5 ? '' : pins(y)}</div></div></section>
+  <nav class="sub" aria-label="On this page"><a href="#y${i}/try">Try it</a><a href="#y${i}/skills">What to teach</a><a href="#y${i}/lessons">${words} lessons</a><a href="#y${i}/when">When to teach it</a><a href="#y${i}/look">What to look for</a><a href="#y${i}/kit">Robot know-how</a><a href="#y${i}/curriculum">Curriculum</a>${DRONE[i] ? `<a href="#y${i}/drone">CoDrone</a>` : ''}<button type="button" id="print">${ic('print')}Print</button></nav>
   <section class="try" id="try"><div class="wrap"><div class="head"><h2>${SIMS[i].title}</h2><p>${SIMS[i].lead}</p></div><div class="sim" id="sim"></div><div class="learnt"><b>${SIMS[i].word}</b><p>${SIMS[i].means}</p></div></div></section>
-  <section id="skills"><div class="wrap"><div class="head"><h2>What to teach</h2><p>${i && !y.extra ? `Five skills, the same five as ${pr.label}, each one step further on.` : y.extra ? 'The same five skills, taken into the air.' : 'Five skills. They stay the same all the way to Year 6, and grow a little each year.'}</p></div>
+  <section id="skills"><div class="wrap"><div class="head"><h2>What to teach</h2><p>${i ? `Five skills, the same five as ${pr.label}, each one step further on.` : 'Five skills. They stay the same all the way to Year 6, and grow a little each year.'}</p></div>
     ${STRANDS.map(s => `<div class="skill"><h3>${s.name}</h3><p class="do">${y.skills[s.k][0]}</p><p class="see"><b>You might see</b>${y.skills[s.k][1]}</p></div>`).join('')}
     <p class="grow"><a class="btn line" href="#skills">See how each skill grows ${ic('go')}</a></p></div></section>
   <section class="lessons${dark}" id="lessons" style="--lb:${lb};--lf:${lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${words} lessons, in order</h2><p>Allow about 45 minutes each. The first needs no robot at all. Repeat a lesson before you skip one.</p></div>
@@ -111,13 +136,14 @@ function year(i) {
     <div class="look3"><div><h3>Starting out</h3><p>${y.look[0]}</p></div><div><h3>Got it</h3><p>${y.look[1]}</p></div><div><h3>Ready for more</h3><p>${y.look[2]}</p></div></div>
     <h3 class="mixh">Two common mix-ups</h3><dl class="mix">${y.mix.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl></div></section>
   <section class="kit${i === 6 ? ' retired' : ''}" id="kit"><figure><img src="${IMG['p' + i]}" alt="${y.alt}"><figcaption>Photo: ${y.photoCredit}</figcaption></figure><div class="kt"><h2>Robot know-how</h2><p>${y.groups}</p><h3>Before class</h3><ul>${y.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul><h3>${i === 6 ? 'How long will it last?' : 'Keep in mind'}</h3><p class="care">${y.care}</p>${i === 5 ? `<h3>The clever bits in the box</h3><div class="fig inbox"><img src="${IMG.kit5}" alt="LEGO double motor, colour sensor and connection card">${pins(y)}</div>` : ''}<h3>Words to use out loud</h3><p class="kw">${y.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
+  <section id="curriculum"><div class="wrap"><details class="cur"><summary>Curriculum this year covers ${ic('down')}</summary>${y.acNote ? `<p style="padding-bottom:16px">${y.acNote}</p>` : ''}<div class="cur2">${[['Australian Curriculum v9', y.ac], ['Victorian Curriculum 2.0', y.vc]].map(([t, c]) => `<div><h3>${t}</h3><dl>${c.map(k => `<div class="cd"><dt>${k}</dt><dd>${AC[k]}</dd></div>`).join('')}</dl></div>`).join('')}</div></details><p class="links">${y.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></section>
   ${DRONE[i] ? droneSection(i) : ''}
-  <section id="curriculum"><div class="wrap"><details class="cur"><summary>Curriculum this year covers ${ic('down')}</summary>${y.acNote ? `<p style="padding-bottom:16px">${y.acNote}</p>` : ''}<div class="cur2">${[['Australian Curriculum v9', y.ac], ['Victorian Curriculum 2.0', y.vc]].map(([t, c]) => `<div><h3>${t}</h3><dl>${c.map(k => `<dt>${k}</dt><dd>${AC[k]}</dd>`).join('')}</dl></div>`).join('')}</div></details><p class="links">${y.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></section>
   <nav class="next" aria-label="Other years">${[pr, nx].map((o, k) => o ? `<a class="${!pr || !nx ? 'solo' : ''}" href="#y${o.id}" style="${vars(o)}"><img src="${IMG['r' + o.id]}" alt=""><b>${o.head}</b><span>${k ? 'Next, ' + o.label : 'Before this, ' + o.label}</span></a>` : '').join('')}</nav></div>`;
   const paint = () => { const f = FITS.filter(x => x.c === campus && x.y === i && !x.drone); $('#fits').innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p><div class="fits">${f.map(x => fitCard(x, y, f.length === 1)).join('')}</div>`;
-    const d = $('#dfits'); if (d) { const g = FITS.filter(x => x.c === campus && x.drone); d.innerHTML = g.map(x => x.y === i ? fitCard(x, DRONE, 1) : `<p class="elsew">At ${CAMPUS[campus]}, the drone unit sits in <a href="#y${x.y}/drone">Year ${x.y}</a>.</p>`).join(''); } };
+    const d = $('#dfits'); if (d) { const g = FITS.filter(x => x.c === campus && x.drone); d.innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p>` + g.map(x => x.y === i ? fitCard(x, DRONE, 1) : `<p class="elsew">At ${CAMPUS[campus]}, the drone unit sits in <a href="#y${x.y}/drone">Year ${x.y}</a>.</p>`).join(''); } };
   paint(); wireCampus($('#cseg'), paint); if ($('#dseg')) wireCampus($('#dseg'), paint);
   $('#print').onclick = () => { $$('details').forEach(d => d.open = true); print(); };
+  requestAnimationFrame(fitPins); document.fonts && document.fonts.ready.then(() => $('.pin') && fitPins()); $$('.fig img, .inbox img').forEach(m => m.complete || m.addEventListener('load', fitPins, { once: true }));
   stopSim = [SIMS[i].mount($('#sim'), y)]; if ($('#dsim')) stopSim.push(SIMS[7].mount($('#dsim'), DRONE));
   const links = $$('.sub a');
   spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('here', a.hash.endsWith('/' + e.target.id))); }), { rootMargin: '-35% 0px -60% 0px' });
@@ -130,7 +156,7 @@ function skills(k) {
   let cur = STRANDS.find(s => s.k === k) || STRANDS[0];
   app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Watch a skill grow up</h1><p>Pick a skill. Read left to right to see where your class has come from and where they are heading.</p></div>
   <div class="tabs" role="group" aria-label="Skill">${STRANDS.map(s => `<button type="button" data-s="${s.k}" aria-pressed="${s === cur}">${s.name}</button>`).join('')}</div><p class="ask" aria-live="polite"></p>
-  <div class="stairs">${YEARS.map((y, i) => `<a class="stair" href="#y${i}/skills" style="${vars(y)}"><span class="si"><img class="${y.extra ? 'drone' : ''}" src="${IMG['r' + i]}" alt=""></span><b>${y.label}</b><span class="t"></span></a>`).join('')}</div></section>
+  <div class="stairs">${YEARS.map((y, i) => `<a class="stair" href="#y${i}/skills" style="${vars(y)}"><span class="si"><img src="${IMG['r' + i]}" alt=""></span><b>${y.label}</b><span class="t"></span></a>`).join('')}</div></section>
   <section class="wrap" style="padding-top:0"><div class="head"><h2>All five skills on one page</h2><p>One row for each year. Good for a planning wall.</p></div><div class="gridw" tabindex="0" role="region" aria-label="All skills by year"><table class="all"><thead><tr><th>Year</th>${STRANDS.map(s => `<th>${s.name}</th>`).join('')}</tr></thead><tbody>${YEARS.map((y, i) => `<tr style="${vars(y)}"><td><a class="y" href="#y${i}" aria-label="${y.label}">${y.short}</a></td>${STRANDS.map(s => `<td>${y.skills[s.k][0]}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
   const paint = () => { $('.ask').textContent = cur.q; $$('.stair .t').forEach((t, i) => { t.textContent = YEARS[i].skills[cur.k][0]; t.classList.remove('new'); void t.offsetWidth; t.classList.add('new'); }); };
   paint();
@@ -158,7 +184,7 @@ function units() {
 function teaching() {
   app.innerHTML = `<section class="th on-dark"><div><h1>The robot is not the lesson.</h1><p>Children will be excited whatever you do. These six habits are what turn that excitement into learning, whichever robot is on the table.</p></div><img src="${IMG.p1}" alt="${YEARS[1].alt}"></section>
   <section class="wrap"><div class="head"><h2>Six habits for every year</h2><p>The smaller text is what the research says, and where it is thin.</p></div>${MOVES.map(m => `<div class="habit"><h3>${m[0]}</h3><p>${m[1]}</p><div class="ev">${m[2]}${m.slice(3).map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></div>`).join('')}</section>
-  <section class="schools"><div class="wrap"><div class="head"><h2>What other schools do</h2><p>Six schools worth copying, and what to take from each one.</p></div><div class="sch">${SCHOOLS.map(s => `<article><h3>${s[0]}</h3><p class="wh">${s[1]}</p><p>${s[2]}</p><p class="bo">${s[3]}</p><a href="${s[4]}" target="_blank" rel="noopener">Read their story</a></article>`).join('')}</div></div></section>
+  <section class="schools"><div class="wrap"><div class="head"><h2>What other schools do</h2><p>Six schools worth copying, and what to take from each one.</p></div><div class="sch">${SCHOOLS.map(s => `<article><h3>${s[0]}</h3><p class="wh">${s[1]}</p><p>${s[2]}</p><p class="bo">${s[3]}</p><a href="${s[4]}" target="_blank" rel="noopener">${s[5] || 'Read their story'}</a></article>`).join('')}</div></div></section>
   <section class="wrap"><div class="head"><h2>Sort these out before Term 1</h2><p>Boring jobs that will save a lesson. The first three need a decision from someone.</p></div><div class="chk">${CHECKS.map(c => `<div><h3>${c[0]}</h3><p>${c[1]}</p>${c[2] ? '<span class="urg">Needs a decision</span>' : ''}</div>`).join('')}</div></section>`;
 }
 
@@ -177,7 +203,7 @@ function go() {
   if (/^#y7/.test(location.hash)) { location.replace('#y5/drone'); return; }
   const h = location.hash.slice(1), [a, b] = h.split('/'), same = last !== null && last.split('/')[0] === a, first = last === null;
   let landed = false;
-  const jump = () => { const t = b && a[0] === 'y' && document.getElementById(b); if (t) { t.scrollIntoView(); if (!first) { if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus({ preventScroll: true }); landed = true; } } else if (!same || !b) scrollTo({ top: 0, behavior: 'instant' }); };
+  const jump = () => { const t = b && a[0] === 'y' && document.getElementById(b); if (t) { t.scrollIntoView(); if (!first) { if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus({ preventScroll: true }); landed = true; } if (!same) Promise.all($$('img', app).map(m => m.decode ? m.decode().catch(() => {}) : 0)).then(() => requestAnimationFrame(() => t.isConnected && t.scrollIntoView({ behavior: 'instant' }))); } else if (!same || !b) scrollTo({ top: 0, behavior: 'instant' }); };
   if (same) { last = h; jump(); return; }
   last = h;
   const next = /^y[0-6]$/.test(a) ? +a[1] : -1;
@@ -192,4 +218,5 @@ function go() {
 $('.yrs').innerHTML = YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}" aria-label="${y.label}, ${y.robot}">${y.short}</a>`).join('');
 $$('[data-img]').forEach(i => i.src = IMG[i.dataset.img]);
 addEventListener('hashchange', go);
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && !e.defaultPrevented && a.hash === location.hash && !e.ctrlKey && !e.metaKey) { e.preventDefault(); go(); } });
 go();
