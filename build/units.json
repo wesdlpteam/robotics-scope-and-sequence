@@ -1,0 +1,227 @@
+[
+ {
+  "id": 0,
+  "theme": "How We Express Ourselves",
+  "ci": "Stories are shared in different ways."
+ },
+ {
+  "id": 3,
+  "theme": "Sharing the Planet",
+  "ci": "Living things share our world and have an important role in nature."
+ },
+ {
+  "id": 6,
+  "theme": "How We Organise Ourselves",
+  "ci": "Services are established to help the needs of people in the community."
+ },
+ {
+  "id": 7,
+  "theme": "How the World Works",
+  "ci": "Patterns help us to interpret the world around us."
+ },
+ {
+  "id": 13,
+  "theme": "How the World Works",
+  "ci": "Forces and motion are all around us."
+ },
+ {
+  "id": 15,
+  "theme": "Where We Are in Place and Time",
+  "ci": "Landmarks and places of significance tell stories about our history."
+ },
+ {
+  "id": 18,
+  "theme": "How We Organise Ourselves",
+  "ci": "The rights and responsibilities of citizens are determined by the rules and laws of a community."
+ },
+ {
+  "id": 21,
+  "theme": "Where We Are in Place and Time",
+  "ci": "Exploration leads to new discoveries that can shape and change society."
+ },
+ {
+  "id": 24,
+  "theme": "How We Organise Ourselves",
+  "ci": "Systems connect us."
+ },
+ {
+  "id": 25,
+  "theme": "How the World Works",
+  "ci": "Scientific investigations help us understand interactions within systems."
+ },
+ {
+  "id": 29,
+  "theme": "How We Express Ourselves",
+  "ci": "People can create or manipulate messages to target specific audiences."
+ },
+ {
+  "id": 31,
+  "theme": "How the World Works",
+  "ci": "Design processes enable people to respond creatively to challenges in the natural world."
+ },
+ {
+  "id": 36,
+  "theme": "How We Organise Ourselves",
+  "ci": "Student-led exhibition (PYPEX): students develop and present their own units of inquiry."
+ },
+ {
+  "id": 37,
+  "theme": "How the World Works",
+  "ci": "Energy may be converted, transformed, and used to support human progress."
+ },
+ {
+  "id": 38,
+  "theme": "Sharing the Planet",
+  "ci": "Communities interact with the environment in different ways."
+ },
+ {
+  "id": 43,
+  "theme": "How the World Works",
+  "ci": "The properties of materials influence how objects move and their use."
+ },
+ {
+  "id": 46,
+  "theme": "Who We Are",
+  "ci": "Schools are organised to help students learn and work together."
+ },
+ {
+  "id": 48,
+  "theme": "How We Organise Ourselves",
+  "ci": "Communities work together by creating systems to help people live and learn."
+ },
+ {
+  "id": 49,
+  "theme": "How the World Works",
+  "ci": "Movement is dependent on different forces."
+ },
+ {
+  "id": 53,
+  "theme": "How We Express Ourselves",
+  "ci": "Storytellers use different methods to convey meaning."
+ },
+ {
+  "id": 54,
+  "theme": "How We Organise Ourselves",
+  "ci": "A sequence of processes enables a system to function."
+ },
+ {
+  "id": 61,
+  "theme": "How We Organise Ourselves",
+  "ci": "Needs and wants drive innovation."
+ },
+ {
+  "id": 64,
+  "theme": "Where We Are in Place and Time",
+  "ci": "Land and place are represented and valued in different ways."
+ },
+ {
+  "id": 68,
+  "theme": "How the World Works",
+  "ci": "The design and use of products can have an impact on the natural world."
+ },
+ {
+  "id": 70,
+  "theme": "Where We Are in Place and Time",
+  "ci": "Exploration leads to discoveries, opportunities and new understandings."
+ },
+ {
+  "id": 72,
+  "theme": "How We Express Ourselves",
+  "ci": "People design for purpose."
+ },
+ {
+  "id": 74,
+  "theme": "How the World Works",
+  "ci": "The interactions between living things, materials, and light enable us to make decisions about the world."
+ },
+ {
+  "id": 75,
+  "theme": "Sharing the Planet",
+  "ci": "Communities interact with the environment in different ways."
+ },
+ {
+  "id": 80,
+  "theme": "How the World Works",
+  "ci": "Scientists undertake experimentation to confirm, contest and create new theories."
+ },
+ {
+  "id": 81,
+  "theme": "Sharing the Planet",
+  "ci": "The influences on our consumer choices reveal the interdependence between human and natural systems and call for responsible action toward just and sustainable futures."
+ },
+ {
+  "id": 85,
+  "theme": "How We Organise Ourselves",
+  "ci": "We all have roles and responsibilities in the community."
+ },
+ {
+  "id": 87,
+  "theme": "Sharing the Planet",
+  "ci": "Human actions change the environment."
+ },
+ {
+  "id": 91,
+  "theme": "How We Organise Ourselves",
+  "ci": "Systems are involved in preparing products for consumers."
+ },
+ {
+  "id": 95,
+  "theme": "Who We Are",
+  "ci": "We learn about ourselves through the games we play."
+ },
+ {
+  "id": 97,
+  "theme": "How We Organise Ourselves",
+  "ci": "Technology can influence the way ecosystems can survive."
+ },
+ {
+  "id": 100,
+  "theme": "Where We Are in Place and Time",
+  "ci": "Journeys can lead to challenges and new understandings."
+ },
+ {
+  "id": 102,
+  "theme": "How We Express Ourselves",
+  "ci": "Methods of communication have different features which impact their effectiveness."
+ },
+ {
+  "id": 106,
+  "theme": "Where We Are in Place and Time",
+  "ci": "Many factors shape the development of cities."
+ },
+ {
+  "id": 110,
+  "theme": "How the World Works",
+  "ci": "Engineers design and build structures using specific features and materials to make them strong, stable and fit for purpose."
+ },
+ {
+  "id": 112,
+  "theme": "Where We Are in Place and Time",
+  "ci": "Exploration and discovery have led to changes that shape the world we live in."
+ },
+ {
+  "id": 114,
+  "theme": "How We Express Ourselves",
+  "ci": "Social norms and stereotypes can influence the way people express themselves."
+ },
+ {
+  "id": 116,
+  "theme": "How the World Works",
+  "ci": "Inventions and initiatives are a response to the changing needs of society."
+ },
+ {
+  "id": 117,
+  "theme": "Sharing the Planet",
+  "ci": "Communities interact with the environment in different ways."
+ },
+ {
+  "id": 122,
+  "theme": "How the World Works",
+  "ci": "The relationships between the Earth, Moon and Sun create predictable patterns that shape life on our planet and are understood through both scientific and cultural perspectives."
+ },
+ {
+  "id": 123,
+  "theme": "Sharing the Planet",
+  "ci": "Peoples' actions affect the balance of nature."
+ }
+]
