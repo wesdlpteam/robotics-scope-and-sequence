@@ -254,12 +254,13 @@ const DRONE = {
     why: 'In Year 6 the drone is one more machine that has to meet a brief. Students plan a mission, use the height reading and show how often it lands where it should. Crews who flew in Year 5 can lead. If your campus is flying for the first time, start with the Year 5 Ground school lesson.',
     skills: [['Sense and measure', 'Use height and distance readings to check the flight matches the plan.'], ['Test and fix', 'Land, stop and talk before changing anything, then change one value.'], ['Work with people', 'Swap safety plans with another crew and improve them.']],
     lessons: [
-      ['Mission brief', 'Put a large map on the floor. Each crew writes where the drone must go, how high, and how close to the pad it must land.', 'Write a flight plan with numbers in it.'],
+      ['Mission brief', 'Put a large map on the floor. Each crew writes where the drone must go, how high, and how close to the pad it must land.', 'Write a flight plan with numbers in it.', 1],
       ['Read the height', 'Hover at a set height and compare the drone\'s height reading with a marker on the wall. How close is it?', 'Use sensor data to check a flight.'],
       ['Land it five times', 'Fly the mission five times and measure how far each landing is from the centre of the pad. Change one value and fly five more.', 'Prove a flight works with evidence.']
     ]
   },
   look: ['Can do each crew job. Runs a take off and landing with support.', 'Codes a flight with height and direction, and lands on or near the pad.', 'Adjusts for drift using results, and improves another crew\'s safety plan.'],
+  first: ['Every crew has done Ground school, the first Year 5 drone lesson. In Year 6, teach it first if they have not flown before.', 'Every pilot can show you how to land and how to do an emergency stop.'],
   before: ['Get permission from your campus first, and check the current CASA rules.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut.', 'Crews of four: pilot, coder, spotter and safety officer. Only a few drones in the air at once.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight.'],
   words: ['hover', 'height', 'drift', 'spotter', 'emergency stop'],
   links: [['CoDrone EDU', 'https://www.robolink.com/products/codrone-edu'], ['CASA drone rules', 'https://www.casa.gov.au/drones']]

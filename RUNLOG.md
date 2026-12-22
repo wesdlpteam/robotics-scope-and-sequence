@@ -11,3 +11,11 @@
 | Design finish review | Impeccable finish reviewer | Sonnet | 8 findings: 6 fixed, 1 already fixed, 1 declined | Declined: a "point at a year to open it" hint, because pointing already opens the panel and extra text risks sitting over robots again |
 | Final verify (layout, interaction and contrast, wording and links, print) | 4 verifier agents in a workflow | Sonnet / high, read-only | 33 findings, Claude re-measured each | Fixed: pin labels kept on screen at every size, focus rings on dark panels and code blocks, same-page links, tap targets, Cafe label contrast, sub nav and skills table at small laptop sizes, print (skills table, campus line, curriculum pairs, CoDrone flow, light covers), 9 wording fixes. Left: "plus CoDrone EDU" wording on Years 5 and 6 (accurate, campus note explains) |
 | Fix check | Claude | Opus 5.5 | Labels and overlaps at 7 sizes, page width at 6 sizes x 8 pages, all sims, print page counts (Prep to Year 4: 4 pages, Years 5 and 6: 6) | |
+
+## 2026-12-22 (branch `lesson-plans`)
+
+| Task | Who | Model / effort | Checked | Notes |
+|---|---|---|---|---|
+| 48 full lesson plans, lesson pages, board with timer, "taught" ticks, "One trip, seven ways to say it" on home | Claude (lead) | Opus 5.6 | Every plan adds to 45 minutes. All 285 board slides at 8 screen sizes, no text on a robot, nothing cut off. Overlaps compared with the live version at 8 sizes: none new. Contrast on all new parts. Timer, ticks, keys, bad links, blocked and broken storage, reduced motion. All 48 plans print on one A4 page | Look and identity kept |
+| Code and content review | Codex | gpt-6.3-astra / medium, read-only | 13 findings, all accepted and fixed, each fix retested | Safety list now on every flying lesson, emergency stop taught in Ground school, blindfold-style demo in Year 3 lesson 5 replaced, Year 3 code on home now checks for obstacles inside the loop, timer after laptop sleep, two open tabs, screen reader names |
+| CoDrone EDU stop procedure | web-fetch helper | read-only | Maker page for the JROTC edition only | Buttons for the school's model not confirmed, so the plan sends teachers to the controller guide |

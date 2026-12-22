@@ -26,7 +26,9 @@ The line from a Prep child pressing one arrow to a Year 6 child tuning a sensor,
 
 - Opened by double-click from SharePoint or Teams. No server, no login, works offline. Links out only when a teacher clicks one.
 - Sits beside the Writing, Maths and Technologies guides.
-- One year can be printed for a planning folder.
+- One year can be printed for a planning folder. One lesson prints on one A4 page.
+- A lesson can be shown on the classroom board. The robot drives along the road as the time runs, so children who cannot read a clock can see how long is left.
+- "Taught" ticks are kept in the browser on that computer only. Nothing is sent anywhere.
 
 ## Capabilities and Constraints
 

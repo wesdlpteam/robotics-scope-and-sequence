@@ -20,7 +20,7 @@ const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 /* One line runs through every year. Each robot draws it in its own language. */
 const INDI = ['#8CC63F', '#FF6FB5', '#FFE14D', '#3BA7E0', '#F7941D', '#22B5A3', '#A678D8'];
 function road(kind, w, big) {
-  const y = 44, col = { 0: '#4F2759', 1: '#4F2759', 2: '#17131A', 3: '#fff', 4: '#fff', 5: '#4F2759', 6: '#FFD157', 7: '#4F2759' }[kind], s = 8;
+  const y = 44, col = { 0: '#4F2759', 1: '#4F2759', 2: '#17131A', 3: '#fff', 4: '#fff', 5: '#4F2759', 6: '#FFD157', 7: '#4F2759', 8: '#4F2759' }[kind], s = 8;
   const line = (d, x = '') => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${s}" stroke-linejoin="round" ${x}/>`;
   const n = u => Math.max(1, Math.round(w / u));
   if (kind === 0) { const k = n(150), p = w / k; let d = `M-2 ${y}`, dots = ''; for (let i = 0; i < k; i++) { const a = i * p; d += `H${a + p * .28}V${y + 28}H${a + p * .72}V${y}H${a + p + 2}`; [[.28, 0], [.28, 28], [.72, 28], [.72, 0]].forEach(([f, v]) => dots += `<rect x="${a + p * f - 8}" y="${y + v - 8}" width="16" height="16" rx="3" fill="${col}"/>`); } return line(d) + dots; }
@@ -30,6 +30,7 @@ function road(kind, w, big) {
   if (kind === 4) { const k = n(170), p = w / k; let d = `M-2 ${y}`, t = ''; for (let i = 0; i < k; i++) { const a = i * p; d += `Q${a + p * .25} ${y - 30} ${a + p * .5} ${y}T${a + p} ${y}`; } for (let x = 8; x < w; x += 17) t += `<path d="M${x} ${y + 36}v${Math.round(x / 17) % 5 ? 8 : 15}" stroke="${col}" stroke-width="2.5"/>`; return line(d + `H${w + 2}`) + t; }
   if (kind === 5) { const k = n(220), p = w / k; let o = ''; for (let i = 0; i < k; i++) { const a = i * p; [[.2, -17], [.34, -25], [.46, -15], [.66, -24], [.8, -16]].forEach(([f, v]) => o += `<circle cx="${a + p * f}" cy="${y + v}" r="7" fill="#fff" stroke="${col}" stroke-width="3"/>`); [[.16, 18], [.3, 26], [.52, 19], [.7, 27], [.86, 18]].forEach(([f, v]) => o += `<rect x="${a + p * f - 6}" y="${y + v - 6}" width="12" height="12" fill="${col}"/>`); } return line(`M-2 ${y}H${w + 2}`) + o; }
   if (kind === 6) { const k = n(210), p = w / k; let d = `M-2 ${y}`, o = ''; const h = [0, -14, 10, -20, 4, -6, 0]; for (let i = 0; i < k; i++) h.forEach((v, j) => { if (!j) return; const x = i * p + p * j / 6; d += `L${x} ${y + v}`; if (j < 6) o += `<circle cx="${x}" cy="${y + v}" r="8" fill="#4F2759" stroke="${col}" stroke-width="4"/>`; }); return line(d + `H${w + 2}`) + o; }
+  if (kind === 8) return `<path d="M4 ${y}H${w}" stroke="${col}" stroke-width="8" stroke-dasharray="1 20" stroke-linecap="round"/>`;
   return line(`M-2 ${y}H${w * .3}`) + `<path d="M${w * .3} ${y}C${w * .46} ${y} ${w * .5} ${y - (big ? 60 : 96)} ${w * .56} ${y - (big ? 120 : 150)}" fill="none" stroke="${col}" stroke-width="6" stroke-dasharray="2 15" stroke-linecap="round"/><ellipse cx="${w * .56}" cy="${y + 8}" rx="${Math.min(90, w * .3)}" ry="9" fill="#4f27592e"/>`;
 }
 const ro = new ResizeObserver(es => es.forEach(e => { const w = e.contentRect.width; if (w > 4) { const s = e.target.firstElementChild; s.setAttribute('viewBox', `0 0 ${w} 88`); s.innerHTML = road(+e.target.dataset.road, w, e.target.classList.contains('herol')); } }));
@@ -48,15 +49,16 @@ function home() {
     <span class="say"><b class="sr">${y.label}. </b><strong>${y.head}</strong><span>${y.idea}</span><i class="btn" style="font-style:normal">Open ${y.label} ${ic('go')}</i></span>
     <span class="nm">${i === 5 ? 'LEGO CS & AI' : i === 6 ? 'SPIKE Prime' : y.robot}${y.plus ? '<small>, plus CoDrone EDU</small>' : ''}</span></a>`).join('')}
   </section>
+  <section class="tripw" aria-labelledby="triph"><div class="wrap"><div class="head"><h2 id="triph">One trip, seven ways to say it</h2><p>The robot always has to get to the library. What grows is the thinking the child does before it moves.</p></div></div><div class="trip" id="trip"></div></section>
   <section class="wrap"><div class="head"><h2>The whole sequence, top to bottom</h2><p>Each year adds one new idea to the year before. By Year 6, students use all of them in one machine.</p></div>
     <div class="gl-h" aria-hidden="true"><span>Year</span><span>Robot</span><span>The big idea</span><span>New this year</span><span>They finish by</span></div>
     <div class="glance">${YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}"><span class="n"><span class="sr">${i ? 'Year ' : 'Prep '}</span>${y.short}</span><img src="${IMG['r' + i]}" alt=""><span class="bi"><b>${y.head}</b><small>${y.robot}${y.plus ? ', plus ' + y.plus : ''}</small></span><span class="fresh">${y.fresh}</span><span class="cap">${y.end}</span></a>`).join('')}</div>
-    <div class="three"><div><h3>Teaching it this week?</h3><p>Open your year. Try the robot on screen first, then go straight to the six lessons.</p></div>
+    <div class="three"><div><h3>Teaching it this week?</h3><p>Open your year and try the robot on screen. Each lesson has a full 45-minute plan, with slides for your board.</p></div>
     <div><h3>Planning a unit?</h3><p><a href="#units">Units and timing</a> shows where robots fit your campus programme, term by term.</p></div>
     <div><h3>New to all this?</h3><p>Start with <a href="#teaching">Teaching well</a>. You do not need to be a coder to teach any year in this guide.</p></div></div>
   </section>`;
   const ps = $$('.panel'), on = p => ps.forEach(x => x.classList.toggle('on', x === p));
-  fitPanels();
+  fitPanels(); stopSim = [trip($('#trip'))];
   ps.forEach(p => {
     p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(p); });
     p.addEventListener('focus', () => { if (p.matches(':focus-visible')) on(p); });
@@ -106,13 +108,20 @@ function droneSection(i) {
   return `<section class="dsec" id="drone" style="${vars(D)}"><div class="wrap">
     <div class="dh"><div><h2>${T.head}</h2><p class="yr">Also in ${YEARS[i].label}: CoDrone EDU</p><p class="why">${T.why}</p></div>
       <div class="fig dfig"><img class="drone" src="${IMG.r7}" alt="A CoDrone EDU drone">${pins(D)}</div></div>
-    <div class="dgrid"><div><h3>Three drone lessons</h3><ol class="road mini" style="${dd}">${T.lessons.map((l, n) => `<li><span class="stop" aria-hidden="true">${n + 1}</span><div><h3>${l[0]}${l[3] ? '<span class="none">No drone needed</span>' : ''}</h3><p>${l[1]}</p><p class="can">Students can: ${l[2].charAt(0).toLowerCase() + l[2].slice(1)}</p></div></li>`).join('')}</ol></div>
+    <div class="dgrid"><div><h3>Three drone lessons</h3><ol class="road mini" style="${dd}">${roadItems(lessonSet(i, true))}</ol></div>
       <div><h3>What flying adds</h3><dl class="dsk">${T.skills.map(s => `<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>
       <h3>Before anyone flies</h3><ul class="ticks">${D.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul></div></div>
     ${i === 5 ? `<h3 class="dsimh">${SIMS[7].title}</h3><p class="dlead">${SIMS[7].lead}</p><div class="sim" id="dsim"></div>` : `<p class="dlead">Want a practice flight first? <a href="#y5/drone">Try the drone on the Year 5 page</a>.</p>`}
     <div class="dwhen"><div><h3>When to fly it</h3><div id="dseg">${campusSeg()}</div></div><div id="dfits"></div></div>
     <p class="links">${D.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p>
   </div></section>`;
+}
+// Lessons as stops on the road. The robot waits at the first one this class has not done.
+const roadItems = L => L.list.map((l, n) => `<li data-n="${n + 1}"><span class="stop" aria-hidden="true"><span>${n + 1}</span>${ic('tick')}</span><div><h3><a href="${L.at(n + 1)}">${l[0]}</a>${l[3] ? `<span class="none">No ${L.what === 'lesson' ? 'robot' : 'drone'} needed</span>` : ''}</h3><p>${l[1]}</p><p class="can">Students can: ${lower(l[2])}</p><p class="open"><a href="${L.at(n + 1)}" aria-label="Open the full plan: ${l[0]}">Open the full plan ${ic('go')}</a>${tickBox(L.key, n + 1, l[0])}</p></div>${L.what === 'lesson' ? `<span class="here"><img src="${L.img}" alt=""></span>` : ''}</li>`).join('');
+function paintRoad(L, box) {
+  const up = upTo(L.key, L.list.length); $$('li[data-n]', box).forEach(li => { li.classList.toggle('did', taught(L.key).includes(+li.dataset.n)); li.classList.toggle('up', +li.dataset.n === up); });
+  const fin = $('.fin', box); if (fin) fin.classList.toggle('up', up > L.list.length);
+  return up;
 }
 function year(i) {
   const y = YEARS[i], dark = y.light ? '' : ' on-dark', lb = y.light ? y.bg : y.deep, lf = y.light ? y.ink : '#fff';
@@ -128,9 +137,9 @@ function year(i) {
   <section id="skills"><div class="wrap"><div class="head"><h2>What to teach</h2><p>${i ? `Five skills, the same five as ${pr.label}, each one step further on.` : 'Five skills. They stay the same all the way to Year 6, and grow a little each year.'}</p></div>
     ${STRANDS.map(s => `<div class="skill"><h3>${s.name}</h3><p class="do">${y.skills[s.k][0]}</p><p class="see"><b>You might see</b>${y.skills[s.k][1]}</p></div>`).join('')}
     <p class="grow"><a class="btn line" href="#skills">See how each skill grows ${ic('go')}</a></p></div></section>
-  <section class="lessons${dark}" id="lessons" style="--lb:${lb};--lf:${lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${words} lessons, in order</h2><p>Allow about 45 minutes each. The first needs no robot at all. Repeat a lesson before you skip one.</p></div>
-    <ol class="road">${y.lessons.map((l, n) => `<li><span class="stop" aria-hidden="true">${n + 1}</span><div><h3>${l[0]}${l[3] ? '<span class="none">No robot needed</span>' : ''}</h3><p>${l[1]}</p><p class="can">Students can: ${l[2].charAt(0).toLowerCase() + l[2].slice(1)}</p></div></li>`).join('')}
-    <li class="fin" role="presentation"><div><img src="${IMG['r' + i]}" alt=""><p>${y.end}</p></div></li></ol></div></section>
+  <section class="lessons${dark}" id="lessons" style="--lb:${lb};--lf:${lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${words} lessons, in order</h2><p>Allow about 45 minutes each. The first needs no robot at all. Repeat a lesson before you skip one.</p><div class="upto" id="upto" aria-live="polite"></div></div>
+    <ol class="road" id="road">${roadItems(lessonSet(i))}
+    <li class="fin" role="presentation"><div><span class="here"><img src="${IMG['r' + i]}" alt=""></span><p>${y.end}</p></div></li></ol></div></section>
   <section id="when"><div class="wrap"><div class="head"><h2>When to teach it</h2><div id="cseg">${campusSeg()}</div></div><div id="fits"></div><p class="note">Terms come from the 2026 Programme of Inquiry. Check them against your 2027 planner before you book robots.</p></div></section>
   <section class="lookf" id="look"><div class="wrap"><div class="head"><h2>What to look for</h2><p>Watch and listen while groups work. You will learn more from what they say than from where the robot ends up.</p></div>
     <div class="look3"><div><h3>Starting out</h3><p>${y.look[0]}</p></div><div><h3>Got it</h3><p>${y.look[1]}</p></div><div><h3>Ready for more</h3><p>${y.look[2]}</p></div></div>
@@ -142,6 +151,9 @@ function year(i) {
   const paint = () => { const f = FITS.filter(x => x.c === campus && x.y === i && !x.drone); $('#fits').innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p><div class="fits">${f.map(x => fitCard(x, y, f.length === 1)).join('')}</div>`;
     const d = $('#dfits'); if (d) { const g = FITS.filter(x => x.c === campus && x.drone); d.innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p>` + g.map(x => x.y === i ? fitCard(x, DRONE, 1) : `<p class="elsew">At ${CAMPUS[campus]}, the drone unit sits in <a href="#y${x.y}/drone">Year ${x.y}</a>.</p>`).join(''); } };
   paint(); wireCampus($('#cseg'), paint); if ($('#dseg')) wireCampus($('#dseg'), paint);
+  const L = lessonSet(i), keepPlace = () => { const up = paintRoad(L, $('#road')), n = taught(L.key).length; $('#upto').innerHTML = up > L.list.length ? '<p>All six taught. Time to finish inside a unit.</p><a class="btn" href="#y' + i + '/when">See when to teach it ' + ic('go') + '</a>' : `<p>${n ? `Your class is up to lesson ${up}.` : 'Tick each lesson as you teach it, and the robot will keep your place on this computer.'}</p><a class="btn" href="${L.at(up)}">${n ? 'Open' : 'Start with'} lesson ${up} ${ic('go')}</a>`; };
+  keepPlace(); onTick($('#road'), keepPlace);
+  if (DRONE[i]) { const D = lessonSet(i, true), box = $('#drone .road'), air = () => paintRoad(D, box); air(); onTick(box, air); }
   $('#print').onclick = () => { $$('details').forEach(d => d.open = true); print(); };
   requestAnimationFrame(fitPins); document.fonts && document.fonts.ready.then(() => $('.pin') && fitPins()); $$('.fig img, .inbox img').forEach(m => m.complete || m.addEventListener('load', fitPins, { once: true }));
   stopSim = [SIMS[i].mount($('#sim'), y)]; if ($('#dsim')) stopSim.push(SIMS[7].mount($('#dsim'), DRONE));
@@ -190,21 +202,25 @@ function teaching() {
 
 /* ---------- Routing ---------- */
 let last = null;
+const pageOf = h => { const [a, b] = h.split('/'); return LESSON.test(b || '') ? a + '/' + b : a; }; // a lesson is a page of its own, other parts of a year are not
 function draw(h) {
   if (stopSim) { stopSim.forEach(f => f && f()); stopSim = null; } if (spy) { spy.disconnect(); spy = null; } ro.disconnect();
   const [a, b] = h.split('/');
   let t = 'Robotics, Prep to Year 6';
-  if (/^y[0-6]$/.test(a)) { year(+a[1]); t = `${YEARS[+a[1]].label}: ${YEARS[+a[1]].robot}`; } else if (a === 'skills') { skills(b); t = 'Skills map'; } else if (a === 'units') { units(); t = 'Units and timing'; } else if (a === 'teaching') { teaching(); t = 'Teaching well'; } else home();
+  const m = LESSON.exec(b || ''), set = m && /^y[0-6]$/.test(a) && lessonSet(+a[1], m[1] === 'flight');
+  if (set && set.list[m[2] - 1] && (m[1] === 'lesson' || DRONE[a[1]])) { lesson(+a[1], m[1] === 'flight', +m[2]); t = `${set.list[m[2] - 1][0]}, ${set.name}`; }
+  else if (/^y[0-6]$/.test(a)) { year(+a[1]); t = `${YEARS[+a[1]].label}: ${YEARS[+a[1]].robot}`; } else if (a === 'skills') { skills(b); t = 'Skills map'; } else if (a === 'units') { units(); t = 'Units and timing'; } else if (a === 'teaching') { teaching(); t = 'Teaching well'; } else home();
   document.title = t === 'Robotics, Prep to Year 6' ? 'Wesley robotics guide' : t + ' | Wesley robotics guide';
   $$('[data-road]').forEach(x => ro.observe(x));
   $$('.top a').forEach(x => { const on = x.hash === '#' + a && a; on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
 }
 function go() {
   if (/^#y7/.test(location.hash)) { location.replace('#y5/drone'); return; }
-  const h = location.hash.slice(1), [a, b] = h.split('/'), same = last !== null && last.split('/')[0] === a, first = last === null;
+  const h = location.hash.slice(1), [a, b] = h.split('/'), same = last !== null && pageOf(last) === pageOf(h), first = last === null;
   let landed = false;
   const jump = () => { const t = b && a[0] === 'y' && document.getElementById(b); if (t) { t.scrollIntoView(); if (!first) { if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus({ preventScroll: true }); landed = true; } if (!same) Promise.all($$('img', app).map(m => m.decode ? m.decode().catch(() => {}) : 0)).then(() => requestAnimationFrame(() => t.isConnected && t.scrollIntoView({ behavior: 'instant' }))); } else if (!same || !b) scrollTo({ top: 0, behavior: 'instant' }); };
   if (same) { last = h; jump(); return; }
+  const along = LESSON.test(b || '') && !first && LESSON.test(last.split('/')[1] || '') && last.split('/')[0] === a && last.split('/')[1][0] === b[0];
   last = h;
   const next = /^y[0-6]$/.test(a) ? +a[1] : -1;
   const mark = () => { const r = $('.hero .fig img'), f = $('.hero'); if (r) { r.style.viewTransitionName = 'robot'; f.style.viewTransitionName = 'field'; } };
@@ -212,6 +228,9 @@ function go() {
     const p = $(`.panel[href="#y${next}"]`);
     if (p) { p.style.viewTransitionName = 'field'; $('img', p).style.viewTransitionName = 'robot'; } else mark();
     const vt = document.startViewTransition(() => { draw(h); jump(); mark(); }); vt.ready.catch(() => {}); vt.finished.catch(() => {}).then(() => { const r = $('.hero .fig img'), f = $('.hero'); if (r) r.style.viewTransitionName = f.style.viewTransitionName = ''; });
+  } else if (along && document.startViewTransition && !calm) { // from one lesson to the next, the robot drives to its new stop
+    const name = v => { const r = $('.stops .rob'); if (r) r.style.viewTransitionName = v; };
+    name('robot'); const vt = document.startViewTransition(() => { draw(h); jump(); name('robot'); }); vt.ready.catch(() => {}); vt.finished.catch(() => {}).then(() => name(''));
   } else { draw(h); jump(); }
   if (!first && !landed) app.focus({ preventScroll: true });
 }
