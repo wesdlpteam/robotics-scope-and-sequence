@@ -239,9 +239,6 @@ table.runs { width: 100%; border-collapse: collapse; font-size: 15.5px; font-var
 .fits { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 64px; margin-top: 34px; }
 .fit { display: flex; flex-direction: column; gap: 12px; }
 .fit.solo { grid-column: 1 / -1; max-width: 760px; }
-.terms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.terms i { font: 800 14.5px/1 var(--disp); font-style: normal; text-align: center; padding: 10px 2px; background: var(--mist); color: var(--soft); border-radius: 4px; }
-.terms i.on { background: var(--bg); color: var(--fg); }
 .fit h3 { font-size: clamp(23px, 1.9vw, 28px); line-height: 1.14; }
 .fit .theme { font: 800 17.5px/1.3 var(--disp); color: var(--purple); margin-top: -8px; }
 .fit dl { display: grid; gap: 14px; font-size: 18px; }
@@ -336,8 +333,6 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 .leaveh { margin: 40px 0 6px; font-size: 21px; } .uy .nofit + .leaveh { margin-top: 30px; }
 .leave li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4px 40px; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 17px; }
 .leave b { font: 800 17.5px/1.35 var(--disp); }
-.ucal { padding-top: 48px; border-top: 3px solid var(--purple); } .ucal > p { margin: 12px 0 24px; font-size: 18px; }
-.cal td p + p { margin-top: 10px; } .all.cal td a.y { min-height: 64px; } .all.cal { min-width: 820px; }
 
 /* Teaching */
 .th { background: var(--purple); color: #fff; display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
@@ -499,7 +494,6 @@ footer :focus-visible { outline-color: #fff; }
   .sub a, .sub button { padding: 16px 8px 13px; font-size: 15px; }
   table.all { min-width: 940px; font-size: 15px; }
   .gridw::after { content: "Scroll sideways to see all five skills."; display: block; position: sticky; left: 0; padding: 10px 0 0; font: 800 15px/1.3 var(--disp); color: var(--purple); }
-  .ucal .gridw::after { content: "Scroll sideways to see every term."; }
   .stairs { grid-template-columns: 1fr; margin-top: 26px; padding-top: 0; }
   .stair { min-height: 112px; display: grid; grid-template-columns: 118px 1fr; gap: 0 20px; align-items: center; padding: 14px 18px; }
   .stair .si { position: static; height: auto; grid-row: 1 / span 2; }
@@ -610,7 +604,6 @@ footer :focus-visible { outline-color: #fff; }
   .fit, .look3 > *, .mix > *, .skill { break-inside: avoid; }
   h2, h3, .head { break-after: avoid; }
   .uy { display: block; padding: 10pt 0; } .uy > header a { display: block; position: static; padding: 5pt 8pt; margin-bottom: 8pt; break-after: avoid; } .uy > header img { display: none; } .uy > header h2 { font-size: 15pt; } .fits { margin-top: 8pt; gap: 10pt 18pt; } .leaveh { margin: 10pt 0 2pt; } .leave li { padding: 4pt 0; break-inside: avoid; } .leave b { font-size: 10pt; } .fit dl { gap: 5pt; } .fit dt { font-size: 10.5pt; } .fit .do { padding: 6pt 8pt; }
-  .ucal { padding-top: 10pt; } .all.cal { min-width: 0; } .all.cal td, .all.cal td:first-child { position: static; height: auto; } .all.cal td a.y { min-height: 0; height: auto; width: auto; font-size: 13pt; }
   .lego.short .extra { display: none; } .road .lg5 li { padding: 3pt 0; } .lg5 a { font-size: 10.5pt; } .road .lg5 p, .road .lg5 .tag { font-size: 9pt; margin-top: 0; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }
   .tabs, .ask, .stairs { display: none !important; }
@@ -619,7 +612,6 @@ footer :focus-visible { outline-color: #fff; }
   .schools { background: none !important; border-top: 2pt solid #4F2759; } .sch > * { break-inside: avoid; }
   .hero { background: #fff !important; border-top: 7pt solid var(--bg); } .hero, .hero * { color: #2B281F !important; } .hero h1 { color: #4F2759 !important; }
   .th { background: #fff !important; color: #2B281F !important; min-height: 0; grid-template-columns: 1.4fr 1fr; border-top: 7pt solid #4F2759; } .th h1 { color: #4F2759 !important; font-size: 28pt; } .th p { font-size: 11pt; } .th img { min-height: 0; max-height: 60mm; }
-  .terms i.on { font-weight: 900; outline: 1.5pt solid #2B281F; } .dsec .terms i.on { background: #4F2759 !important; color: #fff !important; }
   .inbox { max-width: 110mm; }
   .dsec { background: none !important; border-top: 2pt solid #4F2759; margin-top: 12pt; } .dsec .wrap { padding-top: 10pt; } .dh, .dwhen, .dgrid > div > h3 { break-inside: avoid; } .dgrid > div > h3 { break-after: avoid; }
   .dh { grid-template-columns: 1.6fr 1fr; gap: 14pt; } .dh h2 { font-size: 24pt; } .dh .why { font-size: 10.5pt; margin-top: 6pt; } .dh .yr { font-size: 12pt; margin-top: 4pt; }

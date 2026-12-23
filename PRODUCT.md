@@ -16,7 +16,7 @@ Primary: Wesley College Junior School classroom teachers, Prep to Year 6, across
 
 ## Product Purpose
 
-A robotics scope and sequence for the new robots arriving in 2027. It shows which skills to teach in each year, with which robot, in what order, and when it fits the PYP units of inquiry. Success: a teacher opens their year, understands the one big idea, tries it on screen in under a minute, and leaves with six lessons and a unit to attach them to.
+A robotics scope and sequence for the new robots arriving in 2027. It shows which skills to teach in each year, with which robot, in what order, and which PYP units of inquiry it fits. Success: a teacher opens their year, understands the one big idea, tries it on screen in under a minute, and leaves with six lessons and a unit to attach them to.
 
 ## Positioning
 
@@ -36,7 +36,7 @@ The line from a Prep child pressing one arrow to a Year 6 child tuning a sensor,
 - The older Digital Skills scope and sequence is not used in the school. It is context, not a source of truth.
 - Year 5 follows LEGO's own 30 lessons, linked from the guide. Our three Year 5 lessons are extras (user decision, 2026-12-23).
 - Units: show which fit and why, and which to leave the robot out of. Never force a fit. Only units already in `build/units.json` may appear, because the full unit list stays off the public site.
-- PYP timing comes from the 2026 Programs of Inquiry and must be labelled as 2026 timing.
+- Show units only, never terms or weeks (user decision, 2026-12-23), because the 2027 timetable may differ. Units come from 2026 and must be labelled that way.
 - SPIKE Prime is retired by LEGO (sales ended 30 June 2026, app supported to 30 June 2031). The guide must say so plainly.
 
 ## Brand Commitments
@@ -52,7 +52,7 @@ Maker guides for indi, Ari and LEGO; Victorian Curriculum 2.0 text; the school's
 1. One big idea a year, in words a child could say.
 2. Let the teacher feel the skill before reading about it.
 3. Show where it came from and where it goes next.
-4. Say what we do not know. Timing, specs and research limits are labelled.
+4. Say what we do not know. Unit years, specs and research limits are labelled.
 
 ## Accessibility & Inclusion
 

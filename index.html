@@ -248,9 +248,6 @@ table.runs { width: 100%; border-collapse: collapse; font-size: 15.5px; font-var
 .fits { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 64px; margin-top: 34px; }
 .fit { display: flex; flex-direction: column; gap: 12px; }
 .fit.solo { grid-column: 1 / -1; max-width: 760px; }
-.terms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.terms i { font: 800 14.5px/1 var(--disp); font-style: normal; text-align: center; padding: 10px 2px; background: var(--mist); color: var(--soft); border-radius: 4px; }
-.terms i.on { background: var(--bg); color: var(--fg); }
 .fit h3 { font-size: clamp(23px, 1.9vw, 28px); line-height: 1.14; }
 .fit .theme { font: 800 17.5px/1.3 var(--disp); color: var(--purple); margin-top: -8px; }
 .fit dl { display: grid; gap: 14px; font-size: 18px; }
@@ -345,8 +342,6 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 .leaveh { margin: 40px 0 6px; font-size: 21px; } .uy .nofit + .leaveh { margin-top: 30px; }
 .leave li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4px 40px; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 17px; }
 .leave b { font: 800 17.5px/1.35 var(--disp); }
-.ucal { padding-top: 48px; border-top: 3px solid var(--purple); } .ucal > p { margin: 12px 0 24px; font-size: 18px; }
-.cal td p + p { margin-top: 10px; } .all.cal td a.y { min-height: 64px; } .all.cal { min-width: 820px; }
 
 /* Teaching */
 .th { background: var(--purple); color: #fff; display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
@@ -508,7 +503,6 @@ footer :focus-visible { outline-color: #fff; }
   .sub a, .sub button { padding: 16px 8px 13px; font-size: 15px; }
   table.all { min-width: 940px; font-size: 15px; }
   .gridw::after { content: "Scroll sideways to see all five skills."; display: block; position: sticky; left: 0; padding: 10px 0 0; font: 800 15px/1.3 var(--disp); color: var(--purple); }
-  .ucal .gridw::after { content: "Scroll sideways to see every term."; }
   .stairs { grid-template-columns: 1fr; margin-top: 26px; padding-top: 0; }
   .stair { min-height: 112px; display: grid; grid-template-columns: 118px 1fr; gap: 0 20px; align-items: center; padding: 14px 18px; }
   .stair .si { position: static; height: auto; grid-row: 1 / span 2; }
@@ -619,7 +613,6 @@ footer :focus-visible { outline-color: #fff; }
   .fit, .look3 > *, .mix > *, .skill { break-inside: avoid; }
   h2, h3, .head { break-after: avoid; }
   .uy { display: block; padding: 10pt 0; } .uy > header a { display: block; position: static; padding: 5pt 8pt; margin-bottom: 8pt; break-after: avoid; } .uy > header img { display: none; } .uy > header h2 { font-size: 15pt; } .fits { margin-top: 8pt; gap: 10pt 18pt; } .leaveh { margin: 10pt 0 2pt; } .leave li { padding: 4pt 0; break-inside: avoid; } .leave b { font-size: 10pt; } .fit dl { gap: 5pt; } .fit dt { font-size: 10.5pt; } .fit .do { padding: 6pt 8pt; }
-  .ucal { padding-top: 10pt; } .all.cal { min-width: 0; } .all.cal td, .all.cal td:first-child { position: static; height: auto; } .all.cal td a.y { min-height: 0; height: auto; width: auto; font-size: 13pt; }
   .lego.short .extra { display: none; } .road .lg5 li { padding: 3pt 0; } .lg5 a { font-size: 10.5pt; } .road .lg5 p, .road .lg5 .tag { font-size: 9pt; margin-top: 0; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }
   .tabs, .ask, .stairs { display: none !important; }
@@ -628,7 +621,6 @@ footer :focus-visible { outline-color: #fff; }
   .schools { background: none !important; border-top: 2pt solid #4F2759; } .sch > * { break-inside: avoid; }
   .hero { background: #fff !important; border-top: 7pt solid var(--bg); } .hero, .hero * { color: #2B281F !important; } .hero h1 { color: #4F2759 !important; }
   .th { background: #fff !important; color: #2B281F !important; min-height: 0; grid-template-columns: 1.4fr 1fr; border-top: 7pt solid #4F2759; } .th h1 { color: #4F2759 !important; font-size: 28pt; } .th p { font-size: 11pt; } .th img { min-height: 0; max-height: 60mm; }
-  .terms i.on { font-weight: 900; outline: 1.5pt solid #2B281F; } .dsec .terms i.on { background: #4F2759 !important; color: #fff !important; }
   .inbox { max-width: 110mm; }
   .dsec { background: none !important; border-top: 2pt solid #4F2759; margin-top: 12pt; } .dsec .wrap { padding-top: 10pt; } .dh, .dwhen, .dgrid > div > h3 { break-inside: avoid; } .dgrid > div > h3 { break-after: avoid; }
   .dh { grid-template-columns: 1.6fr 1fr; gap: 14pt; } .dh h2 { font-size: 24pt; } .dh .why { font-size: 10.5pt; margin-top: 6pt; } .dh .yr { font-size: 12pt; margin-top: 4pt; }
@@ -968,93 +960,93 @@ const DRONE = {
 };
 
 // Units where a robot helps with the unit's own questions. fit: good, or part when it only covers some of the unit (limit says what it leaves out).
-// c: campus 0 Elsternwick, 1 Glen Waverley, 2 St Kilda Road. u: id in units.json. t: terms. when: what the 2026 programme says.
+// c: campus 0 Elsternwick, 1 Glen Waverley, 2 St Kilda Road. u: id in units.json. No terms on purpose: the 2027 timetable may differ.
 const FITS = [
-  { c: 0, y: 0, u: 2, t: [], when: 'No term listed', fit: 'good', title: 'Test the trip',
+  { c: 0, y: 0, u: 2, fit: 'good', title: 'Test the trip',
     why: 'Children can predict, test, count and test again. That is the method scientists use, and the squares on the mat show what happened.',
     idea: 'Which goes further, two forward presses or four? Predict first. Run both from the same start and count the squares. Then run them again. Did the same thing happen?' },
-  { c: 0, y: 1, u: 7, t: [4], when: 'Term 4', fit: 'good', title: 'Pattern roads',
+  { c: 0, y: 1, u: 7, fit: 'good', title: 'Pattern roads',
     why: 'A repeating colour pattern becomes a path on the floor. Children can read the pattern, predict the shape and see whether they were right.',
     idea: 'Make a road from a repeating colour pattern. Read it, predict the shape it will draw on the floor, then roll it.' },
-  { c: 0, y: 2, u: 13, t: [3], when: 'Term 3', fit: 'part', title: 'Does it need a push?',
+  { c: 0, y: 2, u: 13, fit: 'part', title: 'Does it need a push?',
     why: 'Children can run the same robot on a flat surface and a slope, time both and talk about the forces at work.', limit: 'It tests one powered robot. The laws of motion need other examples too.',
     idea: 'Use speed codes on a flat line and on a gentle slope. Time both and talk about what slows Ari down.' },
-  { c: 0, y: 3, u: 19, t: [3], when: 'Term 3', fit: 'part', title: 'Test the stopping gap',
+  { c: 0, y: 3, u: 19, fit: 'part', title: 'Test the stopping gap',
     why: 'Students can check a claim about Ari the way a scientist would, by measuring the same thing more than once.', limit: 'It leaves out how scientific discoveries change what people do.',
     idea: 'Code Ari to stop before a box. Predict the gap, run Ari from the same line three times and measure each one. What can you say for sure, and what would you test next?' },
-  { c: 0, y: 4, u: 25, t: [3], when: 'Term 3, weeks 1 to 5', fit: 'good', title: 'One change at a time',
+  { c: 0, y: 4, u: 25, fit: 'good', title: 'One change at a time',
     why: 'BOLT gives students real measurements to graph and argue about, which is what the unit asks them to do with evidence.',
     idea: 'Use BOLT for a full fair test. Change the surface, the time or the speed, but only one. Present the graph, not the opinion.' },
-  { c: 0, y: 4, u: 24, t: [3], when: 'Term 3, weeks 5 to 9', fit: 'good', title: 'The connected city',
+  { c: 0, y: 4, u: 24, fit: 'good', title: 'The connected city',
     why: 'Sharing one floor shows how a change in one part of a system holds up the rest. Students can time it, change it and time it again.',
     idea: 'Each group codes one part of a transport network. All the BOLTs have to share the floor, so timing matters.' },
-  { c: 0, y: 5, u: 31, t: [3], when: 'Term 3', fit: 'good', title: 'Design for the wild',
+  { c: 0, y: 5, u: 31, fit: 'good', title: 'Design for the wild',
     why: 'Students take a design through building, testing and changing it, and the test tells them if it works.',
     idea: 'Build a LEGO device that responds to a natural hazard, such as a gate that closes when the sensor sees a warning colour.' },
-  { c: 0, y: 6, u: 37, t: [2], when: 'Term 2, weeks 6 to 10', fit: 'good', title: 'Follow the energy',
+  { c: 0, y: 6, u: 37, fit: 'good', title: 'Follow the energy',
     why: 'Students can see stored energy turn into movement, then measure what a heavier load does to it.',
     idea: 'Build a SPIKE machine that turns stored energy into movement. Measure how far it travels on the same stored energy when you change the gears or the load.' },
-  { c: 0, y: 6, u: 36, t: [3, 4], when: 'Terms 3 and 4 in 2026. Check the Exhibition dates', fit: 'part', title: 'A working prototype for Exhibition',
+  { c: 0, y: 6, u: 36, fit: 'part', title: 'A working prototype for Exhibition',
     why: 'It fits when a student\'s issue needs something built and tested for a real person. Most will not, and that is fine.',
     idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who just wants to use a robot does not, yet.' },
-  { c: 1, y: 0, u: 43, t: [3], when: 'Term 3', fit: 'good', title: 'Bumpy, smooth, slippery',
+  { c: 1, y: 0, u: 43, fit: 'good', title: 'Bumpy, smooth, slippery',
     why: 'The code stays the same and only the surface changes, so children can see what the material does to the movement.',
     idea: 'Run the same Tale-Bot code over carpet, card, foil and a towel. Count the squares it really moves. Which material changes the trip?' },
-  { c: 1, y: 1, u: 48, t: [2], when: 'Term 2, weeks 4 to 10', fit: 'part', title: 'The bin truck run',
+  { c: 1, y: 1, u: 48, fit: 'part', title: 'The bin truck run',
     why: 'One changed street affects every stop after it, so children can see that the parts of a system depend on each other.', limit: 'It leaves out the people who make a community work.',
     idea: 'Lay a tile road that visits every house once. Change one street and see what happens to the whole system.' },
-  { c: 1, y: 1, u: 49, t: [3], when: 'Term 3, weeks 1 to 4', fit: 'good', title: 'Ramp it up',
+  { c: 1, y: 1, u: 49, fit: 'good', title: 'Ramp it up',
     why: 'Children can change the height of a ramp, predict what will happen and check it with a moving object.',
     idea: 'Roll indi up and down ramps of different heights. Does the yellow tile still slow it enough?' },
-  { c: 1, y: 3, u: 60, t: [1], when: 'Term 1, weeks 5 to 9', fit: 'part', title: 'Ari has something to say',
+  { c: 1, y: 3, u: 60, fit: 'part', title: 'Ari has something to say',
     why: 'Students use code to express an idea, then find out whether other people understand it.', limit: 'It leaves out how texts and images work together.',
-    idea: 'Code Ari to send a message using only movement, light and sound. Another pair says what they think it means. Change one thing and try again. This unit comes early in the year, so keep the code short.' },
-  { c: 1, y: 3, u: 61, t: [4], when: 'Term 4, weeks 3 to 9', fit: 'good', title: 'The helper we need',
+    idea: 'Code Ari to send a message using only movement, light and sound. Another pair says what they think it means. Change one thing and try again. Keep the code short.' },
+  { c: 1, y: 3, u: 61, fit: 'good', title: 'The helper we need',
     why: 'Students start with a real need, build something that answers it and find out whether it helps.',
     idea: 'Find a small annoyance at school. Code Ari as a helper that repeats a job and stops when someone is in the way.' },
-  { c: 1, y: 4, u: 70, t: [2], when: 'Term 2, weeks 1 to 5', fit: 'part', title: 'Plot the voyage',
+  { c: 1, y: 4, u: 70, fit: 'part', title: 'Plot the voyage',
     why: 'Small errors in heading and time add up to a missed landing, which shows why finding the way was so hard for explorers.', limit: 'It leaves out why people explored and what happened because of it.',
     idea: 'BOLT is the ship. Give it headings and times to cross a large map, then work out how far off course it drifted and why that mattered to real explorers.' },
-  { c: 1, y: 4, u: 68, t: [3], when: 'Term 3, weeks 1 to 5', fit: 'part', title: 'Which surface wins?',
+  { c: 1, y: 4, u: 68, fit: 'part', title: 'Which surface wins?',
     why: 'Students measure how each material behaves in use, so they know what each one is good for before they weigh up its cost to nature.', limit: 'The robot cannot show harm to the natural world. That needs other evidence.',
     idea: 'Test paths made of different materials. Compare how well BOLT rolls on each, then weigh that up against what each material costs the planet.' },
-  { c: 1, y: 5, u: 72, t: [3], when: 'Term 3, weeks 1 to 9', fit: 'good', title: 'Made for you',
+  { c: 1, y: 5, u: 72, fit: 'good', title: 'Made for you',
     why: 'There is a real person to design for, and a working model to test with them.',
     idea: 'Interview a younger student and build a LEGO helper for them. Decide which parts follow rules and which parts learn from examples.' },
-  { c: 1, y: 5, u: 74, t: [1, 2, 3, 4], when: 'All year', fit: 'part', title: 'Can it see in the dark?',
+  { c: 1, y: 5, u: 74, fit: 'part', title: 'Can it see in the dark?',
     why: 'The unit looks at how light is used in science and technology. Students can test how much a sensor and a camera depend on it.', limit: 'It leaves out living things, weathering and erosion.',
     idea: 'Code the colour sensor and a pose model from LEGO\'s AI lessons. Try both in bright light, then in dim light. Which one copes, and what does each one need light for?' },
-  { c: 1, y: 6, u: 80, t: [4], when: 'Term 4', fit: 'good', title: 'Prove me wrong',
+  { c: 1, y: 6, u: 80, fit: 'good', title: 'Prove me wrong',
     why: 'The unit is about testing claims. A robot can repeat a test closely enough for another group to check it.',
     idea: 'One group publishes a claim about their SPIKE robot. A second group repeats the test and tries to disprove it. Compare the data.' },
-  { c: 2, y: 2, u: 97, t: [4], when: 'Term 4', fit: 'part', title: 'Safe crossing',
+  { c: 2, y: 2, u: 97, fit: 'part', title: 'Safe crossing',
     why: 'Children can test how speed and road rules change the traffic through a habitat.', limit: 'It cannot show how real animals respond.',
     idea: 'Draw a road through an animal habitat. Use slow codes near the crossings. Is a slow code enough, or should the road move?' },
-  { c: 2, y: 3, u: 106, t: [3], when: 'Term 3', fit: 'part', title: 'The city that thinks',
+  { c: 2, y: 3, u: 106, fit: 'part', title: 'The city that thinks',
     why: 'A blocked street shows how a city\'s layout decides who can reach a hospital or a park.', limit: 'It leaves out how cities grow over time.',
     idea: 'Each group builds a block of a floor city. Ari patrols the streets and stops for things in the way. Plan where the hospital, parks and homes should go, and why.' },
-  { c: 2, y: 3, u: 102, t: [1], when: 'Term 1', fit: 'part', title: 'Say it without words',
+  { c: 2, y: 3, u: 102, fit: 'part', title: 'Say it without words',
     why: 'Children can send a message with only light, sound and movement, then find out what people understood.', limit: 'It leaves out spoken and written language.',
     idea: 'Code Ari to send a message with light, sound and movement. Try it on someone who has not seen the code. What did they understand?' },
-  { c: 2, y: 4, u: 110, t: [2], when: 'Term 2, second half', fit: 'good', title: 'Will it hold?',
+  { c: 2, y: 4, u: 110, fit: 'good', title: 'Will it hold?',
     why: 'BOLT is a moving load that students can repeat at the same speed, so they can tell whether a stronger bridge really is stronger.',
     idea: 'Build a bridge for BOLT. Drive over it at three speeds and record what moves. Strengthen the weak point, then run the same three tests again.' },
-  { c: 2, y: 5, u: 116, t: [3], when: 'Term 3', fit: 'good', title: 'Invent the next one',
+  { c: 2, y: 5, u: 116, fit: 'good', title: 'Invent the next one',
     why: 'Students redesign an invention for a need people have now, then test whether it meets that need.',
     idea: 'Choose an old invention and build the LEGO version that today\'s user needs. Explain what changed: the need, the materials or the technology.' },
-  { c: 2, y: 6, u: 122, t: [1, 2], when: 'End of Term 1 into Term 2', fit: 'part', title: 'A machine that keeps time',
+  { c: 2, y: 6, u: 122, fit: 'part', title: 'A machine that keeps time',
     why: 'A moving model lets students set the timing of the Earth and Moon and compare it with real data.', limit: 'It leaves out how different cultures understand the sky, and it does not explain tides or seasons.',
     idea: 'Build a SPIKE model of the Earth and Moon. Use variables for the speed of each turn, then check the model against real data.' },
-  { c: 2, y: 6, u: 123, t: [2], when: 'Term 2, second half', fit: 'part', title: 'Nature\'s alarm',
+  { c: 2, y: 6, u: 123, fit: 'part', title: 'Nature\'s alarm',
     why: 'Students use real readings to decide when a warning should go off, then ask whether a warning changes what people do.', limit: 'It cannot measure the health of an ecosystem.',
     idea: 'Build a monitor that warns when something is out of balance, such as a bin that is nearly full. Set the limit using real readings.' },
-  { c: 0, y: 5, drone: 1, u: 31, t: [3], when: 'Term 3', fit: 'part', title: 'Drone: the flood route',
+  { c: 0, y: 5, drone: 1, u: 31, fit: 'part', title: 'Drone: the flood route',
     why: 'Crews design a flight path, test it and use what they measured to improve it.', limit: 'It does not show what a drone could do in a real flood.',
     idea: 'Tape a flooded area onto the floor between two landing pads. Crews plan a flight across it, predict where the drone will land, measure how close they came, change one distance and try again.' },
-  { c: 1, y: 6, drone: 1, u: 80, t: [4], when: 'Term 4', fit: 'good', title: 'Drone: test the claim',
+  { c: 1, y: 6, drone: 1, u: 80, fit: 'good', title: 'Drone: test the claim',
     why: 'Crews test a claim with repeated flights, change only one thing and let the measurements decide.',
     idea: 'The claim: longer flights land further from the target. Choose two safe distances and fly each one three times. Measure every landing. Do the results back the claim?' },
-  { c: 2, y: 5, drone: 1, u: 116, t: [3], when: 'Term 3', fit: 'part', title: 'Drone: no ladder needed',
+  { c: 2, y: 5, drone: 1, u: 116, fit: 'part', title: 'Drone: no ladder needed',
     why: 'Crews design for a real need, checking high places without climbing, and test whether their flight does the job.', limit: 'It leaves out the history of inventions and the global goals.',
     idea: 'Mark three points at different heights that someone might need a ladder to check. Crews code a flight that hovers at each one, compare the height readings with the plan and change one thing.' }
 ];
@@ -1106,7 +1098,7 @@ const CHECKS = [
   ['CoDrone EDU', 'Agree on who approves flying at each campus, and check the current CASA rules. Nothing leaves the ground until that is in writing.', 1],
   ['Tale-Bot Pro', 'Our details come from shop listings because the maker\'s guide was not available. When the first one arrives, check that one step matches your mat and that turns are a clean quarter turn.'],
   ['BOLT', 'Sphero now sells BOLT+ in place of the original. Both suit this sequence, but the charging cases are different, so do not mix them.'],
-  ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, use the Units page to spot years that clash.']
+  ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, agree on who has them when before the year starts.']
 ];
 
 const AC = {
@@ -2094,9 +2086,8 @@ function fitPins() {
 }
 
 /* ---------- One year ---------- */
-const terms = f => `<div class="terms" role="img" aria-label="${f.when}">${[1, 2, 3, 4].map(t => `<i class="${f.t.includes(t) ? 'on' : ''}">Term ${t}</i>`).join('')}</div>`;
 // The unit comes first, because that is what a teacher scans for. Then why it fits, then what to do.
-const fitCard = (f, y, solo) => { const u = unit(f.u); return `<article class="fit${solo ? ' solo' : ''}" style="${vars(y)}">${terms(f)}<h3>${u.ci}</h3><p class="theme">${u.theme}. ${f.when}</p>
+const fitCard = (f, y, solo) => { const u = unit(f.u); return `<article class="fit${solo ? ' solo' : ''}" style="${vars(y)}"><h3>${u.ci}</h3><p class="theme">${u.theme}</p>
   <dl><div><dt>${f.fit === 'good' ? 'Why it fits' : 'Why part of it fits'}</dt><dd>${f.why}</dd></div>${f.limit ? `<div><dt>What it leaves out</dt><dd>${f.limit}</dd></div>` : ''}<div class="do"><dt>${f.title}</dt><dd>${f.idea}</dd></div></dl></article>`; };
 const leaveList = L => `<ul class="leave">${L.map(x => `<li><b>${unit(x.u).ci}</b><span>${x.why}</span></li>`).join('')}</ul>`;
 const noFit = i => `<p class="nofit">No match listed for ${YEARS[i].label} at ${CAMPUS[campus]} yet. That is fine. Teach the lessons on their own, and do not bend a unit to suit the robot.</p>`;
@@ -2159,7 +2150,7 @@ function year(i) {
   <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Three extras of ours' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Slot them in beside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each. The first needs no robot at all. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div></div>
     <ol class="road" id="road">${roadItems(lessonSet(i))}
     <li class="fin" role="presentation"><div><span class="here"><img src="${IMG['r' + i]}" alt=""></span><p>${y.end}</p></div></li></ol></div></section>
-  <section id="when"><div class="wrap"><div class="head"><h2>Units that fit, and why</h2><div id="cseg">${campusSeg()}</div></div><div id="fits"></div><p class="note">Terms come from the 2026 Programme of Inquiry. Check them against your 2027 planner before you book robots.</p></div></section>
+  <section id="when"><div class="wrap"><div class="head"><h2>Units that fit, and why</h2><div id="cseg">${campusSeg()}</div></div><div id="fits"></div><p class="note">These are 2026 units, and they may change for 2027. Check your planner first.</p></div></section>
   <section class="lookf" id="look"><div class="wrap"><div class="head"><h2>What to look for</h2><p>Watch and listen while groups work. You will learn more from what they say than from where the robot ends up.</p></div>
     <div class="look3"><div><h3>Starting out</h3><p>${y.look[0]}</p></div><div><h3>Got it</h3><p>${y.look[1]}</p></div><div><h3>Ready for more</h3><p>${y.look[2]}</p></div></div>
     <h3 class="mixh">Two common mix-ups</h3><dl class="mix">${y.mix.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl></div></section>
@@ -2167,8 +2158,8 @@ function year(i) {
   <section id="curriculum"><div class="wrap"><details class="cur"><summary>Curriculum this year covers ${ic('down')}</summary>${y.acNote ? `<p style="padding-bottom:16px">${y.acNote}</p>` : ''}<div class="cur2">${[['Australian Curriculum v9', y.ac], ['Victorian Curriculum 2.0', y.vc]].map(([t, c]) => `<div><h3>${t}</h3><dl>${c.map(k => `<div class="cd"><dt>${k}</dt><dd>${AC[k]}</dd></div>`).join('')}</dl></div>`).join('')}</div></details><p class="links">${y.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></section>
   ${DRONE[i] ? droneSection(i) : ''}
   <nav class="next" aria-label="Other years">${[pr, nx].map((o, k) => o ? `<a class="${!pr || !nx ? 'solo' : ''}" href="#y${o.id}" style="${vars(o)}"><img src="${IMG['r' + o.id]}" alt=""><b>${o.head}</b><span>${k ? 'Next, ' + o.label : 'Before this, ' + o.label}</span></a>` : '').join('')}</nav></div>`;
-  const paint = () => { $('#fits').innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p>${yearFits(i)}`;
-    const d = $('#dfits'); if (d) { const g = FITS.filter(x => x.c === campus && x.drone); d.innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p>` + g.map(x => x.y === i ? fitCard(x, DRONE, 1) : `<p class="elsew">At ${CAMPUS[campus]}, the unit that suits the drone is in <a href="#y${x.y}/drone">Year ${x.y}</a>.</p>`).join(''); } };
+  const paint = () => { $('#fits').innerHTML = `<p class="pcamp">Units at ${CAMPUS[campus]}</p>${yearFits(i)}`;
+    const d = $('#dfits'); if (d) { const g = FITS.filter(x => x.c === campus && x.drone); d.innerHTML = `<p class="pcamp">Units at ${CAMPUS[campus]}</p>` + g.map(x => x.y === i ? fitCard(x, DRONE, 1) : `<p class="elsew">At ${CAMPUS[campus]}, the unit that suits the drone is in <a href="#y${x.y}/drone">Year ${x.y}</a>.</p>`).join(''); } };
   paint(); wireCampus($('#cseg'), paint); if ($('#dseg')) wireCampus($('#dseg'), paint);
   const L = lessonSet(i), keepPlace = () => { const up = paintRoad(L, $('#road')), n = taught(L.key).length; if (i === 5) wireLego(); $('#upto').innerHTML = up > L.list.length ? '<p>All ' + words.toLowerCase() + ' taught. ' + (FITS.some(f => f.c === campus && f.y === i && !f.drone) ? 'Time to finish inside a unit.' : 'Well done.') + '</p><a class="btn" href="#y' + i + '/when">See the units that fit ' + ic('go') + '</a>' : `<p>${n ? i === 5 ? `Next is ${L.list[up - 1][0]}. ${L.list[up - 1][4]}` : `Your class is up to lesson ${up}.` : 'Tick each lesson as you teach it, and the robot will keep your place on this computer.'}</p>${i === 5 ? '' : `<a class="btn" href="${L.at(up)}">${n ? 'Open' : 'Start with'} lesson ${up} ${ic('go')}</a>`}`; };
   keepPlace(); onTick($('#road'), keepPlace);
@@ -2196,12 +2187,11 @@ function skills(k) {
 
 /* ---------- Units that fit ---------- */
 function units() {
-  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Which units fit, and why</h1><p>A robot earns its place when it shows students something about the unit that paper cannot. Teach the robot lessons first, then finish inside one of these.</p></div><div id="cseg">${campusSeg()}</div><div id="pl"></div><p class="note">These matches are our judgement, made from the 2026 Programme of Inquiry. Check them, and the terms, against your 2027 planner. You know your unit best.</p></section>`;
+  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Which units fit, and why</h1><p>A robot earns its place when it shows students something about the unit that paper cannot. Teach the robot lessons first, then finish inside one of these.</p></div><div id="cseg">${campusSeg()}</div><div id="pl"></div><p class="note">These matches are our judgement, made from 2026 units, and those may change for 2027. Check your planner. You know your unit best.</p></section>`;
   const paint = () => {
-    const mine = FITS.filter(f => f.c === campus), slot = (y, t) => mine.filter(f => f.y === y && (t ? f.t.includes(t) : !f.t.length));
-    $('#pl').innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p>
-    <div class="uyrs">${YEARS.map((y, i) => `<section class="uy" id="u${i}" style="${vars(y)}"><header><a href="#y${i}"><img src="${IMG['r' + i]}" alt=""><h2>${y.label}</h2><span>${y.robot}</span></a></header><div>${yearFits(i)}${mine.filter(f => f.y === i && f.drone).map(f => `<div class="udrone"><h3 class="leaveh">For CoDrone EDU</h3>${fitCard(f, DRONE, 1)}</div>`).join('')}</div></section>`).join('')}</div>
-    <div class="ucal"><h2>Across the year</h2><p>Use this to spot terms when two years want the same kit.</p><div class="gridw" tabindex="0" role="region" aria-label="Matches by term"><table class="all cal"><thead><tr><th>Year</th>${['Term 1', 'Term 2', 'Term 3', 'Term 4', 'No term listed'].map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${YEARS.map((y, i) => `<tr style="${vars(y)}"><td><a class="y" href="#y${i}/when" aria-label="${y.label}">${y.short}</a></td>${[1, 2, 3, 4, 0].map(t => `<td>${slot(i, t).map(f => `<p>${f.title}</p>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+    const mine = FITS.filter(f => f.c === campus);
+    $('#pl').innerHTML = `<p class="pcamp">Units at ${CAMPUS[campus]}</p>
+    <div class="uyrs">${YEARS.map((y, i) => `<section class="uy" id="u${i}" style="${vars(y)}"><header><a href="#y${i}"><img src="${IMG['r' + i]}" alt=""><h2>${y.label}</h2><span>${y.robot}</span></a></header><div>${yearFits(i)}${mine.filter(f => f.y === i && f.drone).map(f => `<div class="udrone"><h3 class="leaveh">For CoDrone EDU</h3>${fitCard(f, DRONE, 1)}</div>`).join('')}</div></section>`).join('')}</div>`;
   };
   paint(); wireCampus($('#cseg'), paint);
 }

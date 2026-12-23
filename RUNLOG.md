@@ -29,3 +29,4 @@
 | Code and content review | Codex | gpt-6.3-astra / medium, read-only | 10 findings, all accepted and fixed, retested | Old Year 5 links and ticks carry over, partial fits say so, bridge test repeats after the fix |
 | Print | Claude (lead) | Opus 5.6 | Units page 5 A4 pages, Year 5 8 pages, one lesson 1 page | Units page first hung the browser when printed. Fixed with a simpler print layout |
 | Three more units made public | Claude (lead) | Opus 5.6 | Laptop and phone sizes, both campuses | User said yes on 2026-12-23. Elsternwick Prep (no term in the 2026 programme) and Year 3, Glen Waverley Year 3. 48 units are now public |
+| Terms and year calendar removed, units only | Claude (lead) | Opus 5.6 | Four sizes, all campuses, print | User decision: the 2027 timetable may differ |
