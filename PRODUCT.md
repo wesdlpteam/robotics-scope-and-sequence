@@ -34,6 +34,8 @@ The line from a Prep child pressing one arrow to a Year 6 child tuning a sensor,
 
 - Robots by year (decided 2026-12-17): Prep Tale-Bot Pro, Year 1 Sphero indi, Year 2 and Year 3 Ozobot Ari, Year 4 Sphero BOLT, Year 5 LEGO Education Computer Science & AI (8+), Year 6 LEGO SPIKE Prime. CoDrone EDU is an extra for Years 5 and 6.
 - The older Digital Skills scope and sequence is not used in the school. It is context, not a source of truth.
+- Year 5 follows LEGO's own 30 lessons, linked from the guide. Our three Year 5 lessons are extras (user decision, 2026-12-23).
+- Units: show which fit and why, and which to leave the robot out of. Never force a fit. Only units already in `build/units.json` may appear, because the full unit list stays off the public site.
 - PYP timing comes from the 2026 Programs of Inquiry and must be labelled as 2026 timing.
 - SPIKE Prime is retired by LEGO (sales ended 30 June 2026, app supported to 30 June 2031). The guide must say so plainly.
 

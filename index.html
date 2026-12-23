@@ -251,11 +251,11 @@ table.runs { width: 100%; border-collapse: collapse; font-size: 15.5px; font-var
 .terms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .terms i { font: 800 14.5px/1 var(--disp); font-style: normal; text-align: center; padding: 10px 2px; background: var(--mist); color: var(--soft); border-radius: 4px; }
 .terms i.on { background: var(--bg); color: var(--fg); }
-.fit h3 { font-size: clamp(25px, 2.2vw, 32px); }
+.fit h3 { font-size: clamp(23px, 1.9vw, 28px); line-height: 1.14; }
 .fit .theme { font: 800 17.5px/1.3 var(--disp); color: var(--purple); margin-top: -8px; }
-.fit .idea2 { font-size: 18px; }
-.fit dl { font-size: 16px; color: var(--soft); display: grid; gap: 3px; margin-top: auto; }
-.fit dl b { color: var(--purple); font-family: var(--disp); font-weight: 800; }
+.fit dl { display: grid; gap: 14px; font-size: 18px; }
+.fit dt { font: 900 18px/1.3 var(--disp); color: var(--purple); }
+.fit .do { background: var(--tint); border-radius: 10px; padding: 16px 18px; }
 
 /* Look for */
 .lookf { background: var(--tint); }
@@ -331,28 +331,22 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 .all th:first-child, .all td:first-child { position: sticky; left: calc(var(--pad) * -1); background: #fff; z-index: 1; }
 
 /* Planner */
-.plan { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 44px; margin-top: 34px; align-items: start; }
-.pg { display: grid; gap: 4px; }
-.pr { display: grid; grid-template-columns: 64px repeat(4, minmax(0, 1fr)) minmax(0, .95fr); gap: 4px; }
-.pr.h { font: 900 16px/1.2 var(--disp); color: var(--purple); }
-.pr.h div { padding: 4px 8px; }
-.pr .y { grid-row: 1 / span var(--rows, 2); background: var(--bg); color: var(--fg); display: grid; place-items: center; font: 1000 30px/1 var(--disp); letter-spacing: -.04em; text-decoration: none; min-height: 76px; }
-.pr .y.sm { font-size: 22px; }
-.pr .bgc { grid-row: 1 / span var(--rows, 2); background: var(--mist); }
-.pu { z-index: 1; text-align: left; border: 0; background: var(--tint); color: #33203A; padding: 10px 11px; min-height: 58px; font: 800 15.5px/1.2 var(--disp); border-radius: 0; box-shadow: inset 0 5px 0 var(--bg); transition: background .2s; }
-.pu:hover { background: color-mix(in srgb, var(--bg) 45%, #fff); }
-.pu[aria-pressed="true"] { background: var(--bg); color: var(--fg); }
-.pu small { display: block; font: 400 14px/1.25 var(--body); margin-top: 3px; }
-.det { position: sticky; top: 96px; background: var(--bg); color: var(--fg); border-radius: 14px; overflow: hidden; }
-.det .in { padding: 26px 26px 28px; }
-.det .im { height: 170px; display: grid; place-items: end center; padding: 22px 20px 0; }
-.det .im img { max-height: 148px; max-width: 80%; filter: drop-shadow(0 12px 10px #0000002e); }
-.det h3 { color: inherit; font-size: 30px; line-height: 1.04; letter-spacing: -.02em; margin: 0 0 6px; }
-.det .when { font-weight: 800; margin-bottom: 10px; }
 .pcamp { display: none; }
-.det p { font: 700 18.7px/1.42 var(--disp); }
-.det .why { margin-top: 16px; padding-top: 14px; border-top: 2px solid currentColor; font-size: 18.7px; }
-.det .go { display: inline-block; margin-top: 18px; color: inherit; font: 900 18.7px/1.2 var(--disp); }
+/* Units that fit */
+.uyrs { margin-top: 34px; }
+.uy { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px 56px; padding: 40px 0; border-top: 3px solid var(--purple); }
+.uy > header a { position: sticky; top: 92px; display: grid; gap: 2px; background: var(--bg); color: var(--fg); border-radius: 14px; padding: 18px; text-decoration: none; font: 700 16px/1.3 var(--disp); }
+.uy > header img { height: 104px; width: 100%; object-fit: contain; margin-bottom: 12px; }
+.uy > header h2 { color: inherit; font: 1000 30px/1 var(--disp); letter-spacing: -.02em; }
+.uy > header a:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+.uy .fits { margin-top: 0; } .udrone { margin-top: 10px; }
+.nofit { font: 800 20px/1.4 var(--disp); max-width: 34em; color: var(--purple); }
+#when .nofit { margin-top: 34px; }
+.leaveh { margin: 40px 0 6px; font-size: 21px; } .uy .nofit + .leaveh { margin-top: 30px; }
+.leave li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4px 40px; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 17px; }
+.leave b { font: 800 17.5px/1.35 var(--disp); }
+.ucal { padding-top: 48px; border-top: 3px solid var(--purple); } .ucal > p { margin: 12px 0 24px; font-size: 18px; }
+.cal td p + p { margin-top: 10px; } .all.cal td a.y { min-height: 64px; } .all.cal { min-width: 820px; }
 
 /* Teaching */
 .th { background: var(--purple); color: #fff; display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
@@ -429,6 +423,12 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 
 /* Lesson road: where this class is up to */
 .road h3 a { color: inherit; text-decoration: none; } .road h3 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+/* LEGO's own lessons */
+.road p.slot { font: 900 17.5px/1.4 var(--disp); }
+.lego .seg { margin-top: 24px; background: #ffffff8c; } .lego .side .small { font: 400 17px/1.5 var(--body); }
+.lg5 { margin-top: 14px; } .road .lg5 li { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px 24px; padding: 14px 0; border-top: 1.5px solid #3a184440; } .road .lg5 li::before { content: none; }
+.lg5 a { color: inherit; font: 900 20px/1.3 var(--disp); } .road .lg5 p { font-size: 17px; margin-top: 3px; } .road .lg5 .tag { font: 800 15.5px/1.35 var(--disp); }
+.lego.short .extra { display: none; }
 .road .open { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font: 900 17px/1.2 var(--disp); margin-top: 6px; }
 .road .open a { color: inherit; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; } .road .open a svg { width: 18px; }
 .done { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 800 16.5px/1.2 var(--disp); cursor: pointer; }
@@ -503,14 +503,12 @@ footer :focus-visible { outline-color: #fff; }
   .top { gap: 16px; }
   .pages a { padding: 11px 9px; font-size: 15px; }
   .yrs a { min-width: 36px; height: 36px; font-size: 16px; padding: 0 6px; }
-  .plan { grid-template-columns: 1fr; }
-  .det { position: static; display: grid; grid-template-columns: 220px 1fr; }
-  .det .im { height: 100%; place-items: center; padding: 20px; }
 }
 @media (max-width: 1100px) {
   .sub a, .sub button { padding: 16px 8px 13px; font-size: 15px; }
   table.all { min-width: 940px; font-size: 15px; }
   .gridw::after { content: "Scroll sideways to see all five skills."; display: block; position: sticky; left: 0; padding: 10px 0 0; font: 800 15px/1.3 var(--disp); color: var(--purple); }
+  .ucal .gridw::after { content: "Scroll sideways to see every term."; }
   .stairs { grid-template-columns: 1fr; margin-top: 26px; padding-top: 0; }
   .stair { min-height: 112px; display: grid; grid-template-columns: 118px 1fr; gap: 0 20px; align-items: center; padding: 14px 18px; }
   .stair .si { position: static; height: auto; grid-row: 1 / span 2; }
@@ -577,7 +575,7 @@ footer :focus-visible { outline-color: #fff; }
   .look3 > div { padding: 18px 0 24px; }
   .kit { grid-template-columns: 1fr; } .kit figure { min-height: 0; aspect-ratio: 4 / 3; }
   .next b { max-width: 56%; }
-  .pr, .pr.h { display: none; } .pl { display: grid !important; } .det { display: none; }
+  .uy { grid-template-columns: 1fr; padding: 30px 0; } .uy > header a { position: static; grid-template-columns: 84px 1fr; gap: 0 16px; align-items: center; } .uy > header img { grid-row: 1 / 3; height: 66px; margin: 0; } .uy > header h2 { color: inherit; align-self: end; } .uy > header span { align-self: start; } .leave li { grid-template-columns: 1fr; } .lg5 a { font-size: 19px; }
   .habit { grid-template-columns: 1fr; } .habit .ev { grid-column: 1; }
   .seg { width: 100%; } .seg button { flex: 1; padding: 0 8px; font-size: 15px; }
   .tabs button { font-size: 16px; padding: 0 14px; }
@@ -591,9 +589,6 @@ footer :focus-visible { outline-color: #fff; }
   .board header { flex-wrap: wrap; padding: 12px 16px 0; } .board header .btn { min-height: 44px; padding: 0 14px; } .board [data-b=full] { display: none; } .board .big { padding: 0 18px; } .board .big p, .board .big .l, .board .big .xl { font-size: min(12.5vw, 9vh); } .board .big small { font-size: 20px; }
   .run { height: 150px; } .run .rob { max-width: 84px; } .mk { width: 32px; height: 32px; margin-left: -16px; bottom: 34px; border-width: 4px; } .bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px; } .bar .btn { padding: 0 8px; min-width: 0; justify-content: center; } .tm, .nv { display: contents; } .tm output { min-width: 0; } .tm [data-b=time] { order: 1; grid-column: 1 / -1; } .nv .btn { order: 2; }
 }
-.pl { display: none; gap: 40px; margin-top: 30px; }
-.pl > div > h3 { background: var(--bg); color: var(--fg); padding: 12px 16px; font-size: 24px; margin-bottom: 18px; }
-.pl .fit { margin-bottom: 30px; }
 
 @media (max-width: 400px) {
   .panel .say strong { font-size: 22px; }
@@ -620,9 +615,12 @@ footer :focus-visible { outline-color: #fff; }
   .skill { padding: 7pt 0; grid-template-columns: 100pt 1.2fr 1fr; gap: 12pt; break-inside: avoid; } .skill .do { font-size: 11pt; } .skill .see { font-size: 9.5pt; }
   .lessons { background: none !important; color: var(--ink) !important; } .les { display: block; } .les .side { position: static; margin-bottom: 10pt; } .les .side p { font-size: 10pt; max-width: none; margin-top: 4pt; }
   .road li { padding-bottom: 9pt; grid-template-columns: 30pt 1fr; gap: 10pt; break-inside: avoid; } .road li::before, .road .fin { display: none !important; } .road .stop { width: 28pt; height: 28pt; font-size: 15pt; background: var(--purple); color: #fff; } .road p, .road p.can { font-size: 10pt; margin-top: 2pt; }
-  .lookf { background: none; } .look3 { margin-bottom: 14pt; } .look3 p, .mix dd, .fit .idea2 { font-size: 10pt; } .mix dt { font-size: 11pt; } .kit { display: block; } .kit .kt { padding: 10pt 0; break-inside: avoid; }
+  .lookf { background: none; } .look3 { margin-bottom: 14pt; } .look3 p, .mix dd, .fit dl, .leave li { font-size: 10pt; } .mix dt { font-size: 11pt; } .kit { display: block; } .kit .kt { padding: 10pt 0; break-inside: avoid; }
   .fit, .look3 > *, .mix > *, .skill { break-inside: avoid; }
   h2, h3, .head { break-after: avoid; }
+  .uy { display: block; padding: 10pt 0; } .uy > header a { display: block; position: static; padding: 5pt 8pt; margin-bottom: 8pt; break-after: avoid; } .uy > header img { display: none; } .uy > header h2 { font-size: 15pt; } .fits { margin-top: 8pt; gap: 10pt 18pt; } .leaveh { margin: 10pt 0 2pt; } .leave li { padding: 4pt 0; break-inside: avoid; } .leave b { font-size: 10pt; } .fit dl { gap: 5pt; } .fit dt { font-size: 10.5pt; } .fit .do { padding: 6pt 8pt; }
+  .ucal { padding-top: 10pt; } .all.cal { min-width: 0; } .all.cal td, .all.cal td:first-child { position: static; height: auto; } .all.cal td a.y { min-height: 0; height: auto; width: auto; font-size: 13pt; }
+  .lego.short .extra { display: none; } .road .lg5 li { padding: 3pt 0; } .lg5 a { font-size: 10.5pt; } .road .lg5 p, .road .lg5 .tag { font-size: 9pt; margin-top: 0; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }
   .tabs, .ask, .stairs { display: none !important; }
   .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::after { display: none; } table.all { min-width: 0; width: 100%; font-size: 8.5pt; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
@@ -646,7 +644,7 @@ footer :focus-visible { outline-color: #fff; }
 <header class="top">
   <a class="brand" href="#"><img data-img="lion" alt="Wesley College"><div><b>Robotics<span class="lg">, Prep to Year 6</span></b><span>Scope and sequence, 2027</span></div></a>
   <nav class="yrs" aria-label="Years"></nav>
-  <nav class="pages" aria-label="Guide"><a href="#skills">Skills<span class="lg"> map</span></a><a href="#units">Units<span class="lg"> and timing</span></a><a href="#teaching">Teaching<span class="lg"> well</span></a></nav>
+  <nav class="pages" aria-label="Guide"><a href="#skills">Skills<span class="lg"> map</span></a><a href="#units">Units<span class="lg"> that fit</span></a><a href="#teaching">Teaching<span class="lg"> well</span></a></nav>
 </header>
 <main id="app" tabindex="-1"></main>
 <footer class="on-dark"><div class="f">
@@ -843,21 +841,18 @@ const YEARS = [
     people: ['Ask who a machine might get wrong, and what a person should check.', 'Groups test with people who were not in their training set.']
   },
   lessons: [
-    ['Guess my rule', 'No robot yet. One group sorts picture cards by a secret rule. Another group works out the rule from the examples alone. Then try it with unfair examples.', 'Explain that a pattern depends on the examples you see.', 1],
-    ['Build it, start it', 'Build a small model and make it move when something happens, such as a key press or a colour.', 'Use an event to start a motor.'],
-    ['Keep count', 'Make a variable called score. Add one each time the sensor sees a chosen colour. Show it on screen.', 'Use a variable that changes while the code runs.'],
-    ['Train it', 'Use a lesson from LEGO\'s AI and Data unit. Strike a Pose is a good first one. Collect examples for each group, train the model and try it.', 'Train a model with clear, varied examples.'],
-    ['Break your own model', 'Try to fool it: new people, odd angles, different light. Record right and wrong in a table. Add what was missing and test again.', 'Use results to improve the training data.'],
-    ['Rule or example?', 'Design a helper for someone at school. Decide what should be a rule, what should be learned and where a person must check.', 'Justify when AI is, and is not, the right tool.']
+    ['Guess my rule', 'No robot yet. One group sorts picture cards by a secret rule. Another group works out the rule from the examples alone. Then try it with unfair examples.', 'Explain that a pattern depends on the examples you see.', 1, 'Teach it just before LEGO\'s AI & Data unit.'],
+    ['Break your own model', 'Try to fool it: new people, odd angles, different light. Record right and wrong in a table. Add what was missing and test again.', 'Use results to improve the training data.', 0, 'Teach it straight after Copy That.'],
+    ['Rule or example?', 'Design a helper for someone at school. Decide what should be a rule, what should be learned and where a person must check.', 'Justify when AI is, and is not, the right tool.', 0, 'Teach it last, before a unit project.']
   ],
   look: ['Builds and runs a model with support. Says AI \"just knows\".', 'Trains a model with varied examples, tests it with new ones and explains a mistake using the data.', 'Spots who or what is missing from the examples, and argues when a plain rule would be better.'],
   mix: [['The student thinks the AI understands what it sees.', 'Show it nonsense. It still gives an answer. \"What is it really matching?\"'], ['The student adds more of the same examples.', 'Ask: \"What kind of example have we never shown it?\"']],
   words: ['variable', 'event', 'train', 'example', 'pattern', 'fair'],
   groups: 'Groups of four, one kit. Builder, coder, tester, data keeper.',
-  before: ['Open the Coding Canvas on your school devices before the first lesson.', 'Students join with a PIN. They do not need an account.', 'Set out the first bag of parts in trays. There are 321 pieces in a kit.'],
+  before: ['Make a free LEGO account. All but one of these lessons ask you to log in. Students do not need an account.', 'Open the Coding Canvas on your school devices before the first lesson.', 'Each lesson has a PIN on its slides. Students type it in to open that lesson.', 'Set out the first bag of parts in trays. There are 321 pieces in a kit.'],
   care: 'LEGO says the AI runs on the device and no images are collected. Still, tell students and families what the camera is for.',
   alt: 'Students gather around a laptop and a LEGO model they have built', photoCredit: 'LEGO Education',
-  links: [['LEGO Computer Science & AI lessons', 'https://teach.legoeducation.com/en-au/computer-science'], ['LEGO Education', 'https://education.lego.com/en-au/']],
+  links: [['LEGO Computer Science & AI lessons', 'https://teach.legoeducation.com/en-au/computer-science/lessons'], ['LEGO Education', 'https://education.lego.com/en-au/']],
   ac: ['AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6D02']
 },
 {
@@ -894,6 +889,53 @@ const YEARS = [
 }
 ];
 
+// LEGO's own lessons for the Year 3 to 6 Computer Science & AI kit, checked on the Teacher Portal on 23 December 2026. Goals are in our words.
+// [name, page, goal, 1 if no computer is needed, 1 if it is on the short path]. The fifth in each unit is a design challenge of two 45-minute sessions.
+const LEGO = [
+  ['Basics', 'Break a job into steps, and see how the parts work together.', [
+    ['Castle Quest', 'castle-quest', 'Break a problem into steps and put them in order.', 1, 1],
+    ['Get the Gold', 'get-the-gold', 'Order the steps to finish a task.', 0, 1],
+    ['Choreograph with Colour', 'choreograph-with-color', 'Describe how the parts work together.', 1],
+    ['Dance Designer', 'dance-designer', 'Join the model and the code to make a sequence.', 0],
+    ['Island Explorers', 'island-explorers', 'Design a machine that takes something in and does something back.', 1]
+  ]],
+  ['Events', 'Make something happen when something else happens.', [
+    ['Bee-haviour', 'beehavior', 'Act out how an event works.', 1],
+    ['Buzz and Bloom', 'buzz-and-bloom', 'Use events to start different actions.', 0, 1],
+    ['Spin a Song', 'spin-a-song', 'Fix and code events for keys and colours.', 0],
+    ['Rhythm Rescue', 'rhythm-rescue', 'Find and fix problems in code.', 0],
+    ['Putt and Play', 'putt-and-play', 'Code with events and explain the choices.', 0]
+  ]],
+  ['Loops', 'Repeat code without writing it again.', [
+    ['Gold Patrol', 'gold-patrol', 'Use a forever loop.', 0, 1],
+    ['Dragon Defence', 'dragon-defense', 'Use a repeat loop.', 0],
+    ['Winning Waterslide', 'winning-waterslide', 'Fix and improve code that uses loops.', 0],
+    ['Slide Signal', 'slide-signal', 'Explain how parts of the code send messages to each other.', 0],
+    ['Sensory Symphony', 'sensory-symphony', 'Make a repeating rhythm that more people can enjoy.', 0]
+  ]],
+  ['Conditionals', 'Let the code choose what to do.', [
+    ['Secret Solver', 'secret-solver', 'Use a condition, and link it to keeping things secure.', 0, 1],
+    ['Password Problem', 'password-problem', 'Use if and then to make safer passwords.', 0],
+    ['Sailing to Safety', 'sailing-to-safety', 'Use if and then with the keyboard.', 0],
+    ['All Hands on Deck', 'all-hands-on-deck', 'Add an else to the code.', 0],
+    ['Ride Rush', 'ride-rush', 'Plan a bigger problem in smaller parts.', 0]
+  ]],
+  ['Variables', 'Store a number and change it as the code runs.', [
+    ['Space Scanner', 'space-scanner', 'Store a number and change it.', 0, 1],
+    ['Counting Creatures', 'counting-creatures', 'Use more than one variable and show the data.', 0],
+    ['Feed and Play', 'feed-and-play', 'Change and fix code that uses variables.', 0],
+    ['Happy Pet', 'happy-pet', 'Make a variable from scratch.', 0],
+    ['Dinner Decider', 'dinner-decider', 'Collect data and use feedback to improve.', 0]
+  ]],
+  ['AI & Data', 'Train a small AI model with examples.', [
+    ['Monster Maze', 'monster-maze', 'Use a model that is already trained to start events.', 0],
+    ['Monster Snack Time', 'monster-snack-time', 'Build code around a model that is already trained.', 0],
+    ['Strike a Pose', 'strike-a-pose', 'Train a model with your own poses.', 0, 1],
+    ['Copy That', 'copy-that', 'Train a model, then make it better.', 0, 1],
+    ['Story Studio', 'story-studio', 'Tell a story with AI, using examples the group collected.', 0]
+  ]]
+];
+
 // CoDrone EDU sits inside the Year 5 and Year 6 pages (droneSection in app.js).
 const DRONE = {
   robot: 'CoDrone EDU', bg: '#CBDAFF', ink: '#4F2759', deep: '#7CA3FF', tint: '#E8EEFF',
@@ -925,56 +967,109 @@ const DRONE = {
   links: [['CoDrone EDU', 'https://www.robolink.com/products/codrone-edu'], ['CASA drone rules', 'https://www.casa.gov.au/drones']]
 };
 
-// c: campus 0 Elsternwick, 1 Glen Waverley, 2 St Kilda Road. u: id in the school's unit list. t: terms. when: what the 2026 programme says.
+// Units where a robot helps with the unit's own questions. fit: good, or part when it only covers some of the unit (limit says what it leaves out).
+// c: campus 0 Elsternwick, 1 Glen Waverley, 2 St Kilda Road. u: id in units.json. t: terms. when: what the 2026 programme says.
 const FITS = [
-  { c: 0, y: 0, u: 0, t: [4], when: 'Term 4, and through the year', title: 'The story mat', idea: 'Children choose a story they know and place three pictures on the mat. Tale-Bot visits each one in order. Another group retells the story from the route alone.', best: 1 },
-  { c: 0, y: 0, u: 3, t: [3], when: 'Term 3', title: 'The busy bee', idea: 'Tale-Bot is a bee. Plan a path that visits three flowers and gets home to the hive. Talk about what happens if one flower disappears.' },
-  { c: 0, y: 1, u: 6, t: [], when: 'No term listed', title: 'Help is on the way', idea: 'Build a tile town with a hospital, a fire station and homes. indi is the service vehicle. Which road gets help there with the fewest turns?', best: 1 },
-  { c: 0, y: 1, u: 7, t: [], when: 'No term listed', title: 'Pattern roads', idea: 'Make a road from a repeating colour pattern. Read it, predict the shape it will draw on the floor, then roll it.' },
-  { c: 0, y: 2, u: 15, t: [2], when: 'Term 2, weeks 1 to 5', title: 'A trail of special places', idea: 'Draw a map of places that matter to your community. Ari follows the trail and slows down at each landmark while a child tells its story.', best: 1 },
-  { c: 0, y: 2, u: 13, t: [3], when: 'Term 3', title: 'Does it need a push?', idea: 'Use speed codes on a flat line and on a gentle slope. Time both and talk about what slows Ari down.' },
-  { c: 0, y: 3, u: 18, t: [1], when: 'Term 1, weeks 4 to 10', title: 'Rules a robot can follow', idea: 'Choose a school rule and write it as if, then, otherwise. Code it on Ari. Which rules are easy for a robot, and which ones need a person to judge?', best: 1 },
-  { c: 0, y: 3, u: 21, t: [2], when: 'Term 2, weeks 5 to 10', title: 'Explore the unknown', idea: 'Cover part of a floor map. Ari explores it with its distance sensor and stops when it finds something. Students add each discovery to the map.' },
-  { c: 0, y: 4, u: 25, t: [3], when: 'Term 3, weeks 1 to 5', title: 'One change at a time', idea: 'Use BOLT for a full fair test. Change the surface, the time or the speed, but only one. Present the graph, not the opinion.', best: 1 },
-  { c: 0, y: 4, u: 24, t: [3], when: 'Term 3, weeks 5 to 9', title: 'The connected city', idea: 'Each group codes one part of a transport network. All the BOLTs have to share the floor, so timing matters.' },
-  { c: 0, y: 5, u: 29, t: [1], when: 'Term 1', title: 'Who is it for?', idea: 'Train a model to sort messages or pictures by audience. Then look at who was left out of the examples and how that would change what people see.', best: 1 },
-  { c: 0, y: 5, u: 31, t: [3], when: 'Term 3', title: 'Design for the wild', idea: 'Build a LEGO device that responds to a natural hazard, such as a gate that closes when the sensor sees a warning colour.' },
-  { c: 0, y: 6, u: 37, t: [2], when: 'Term 2, weeks 6 to 10', title: 'Follow the energy', idea: 'Build a SPIKE machine that turns stored energy into movement. Measure how far it travels on the same stored energy when you change the gears or the load.', best: 1 },
-  { c: 0, y: 6, u: 36, t: [3, 4], when: 'Terms 3 and 4 in 2026. Check the Exhibition dates', title: 'A working prototype for Exhibition', idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who just wants to use a robot does not, yet.' },
-
-  { c: 1, y: 0, u: 43, t: [3], when: 'Term 3', title: 'Bumpy, smooth, slippery', idea: 'Run the same Tale-Bot code over carpet, card, foil and a towel. Count the squares it really moves. Which material changes the trip?', best: 1 },
-  { c: 1, y: 0, u: 46, t: [1], when: 'Term 1', title: 'Where do we go for that?', idea: 'Make a floor map of the school. Send Tale-Bot to the person who can help: lost hat, sore knee, new library book.' },
-  { c: 1, y: 1, u: 48, t: [2], when: 'Term 2, weeks 4 to 10', title: 'The bin truck run', idea: 'Lay a tile road that visits every house once. Change one street and see what happens to the whole system.', best: 1 },
-  { c: 1, y: 1, u: 49, t: [3], when: 'Term 3, weeks 1 to 4', title: 'Ramp it up', idea: 'Roll indi up and down ramps of different heights. Does the yellow tile still slow it enough?' },
-  { c: 1, y: 2, u: 54, t: [], when: 'No term listed', title: 'From start to finish', idea: 'Draw a process as an Ari map: milk to cheese, letter to letterbox. Each stop is a step. Take one out and explain why the system fails.', best: 1 },
-  { c: 1, y: 2, u: 53, t: [], when: 'No term listed', title: 'Choose your own ending', idea: 'Draw a story map with two junctions and different endings. Leave one junction without a code so Ari chooses. How does chance change a story?' },
-  { c: 1, y: 3, u: 64, t: [3], when: 'Term 3, weeks 3 to 9', title: 'Read the land', idea: 'Make a large map with symbols and a scale. Code Ari to travel between places, and use the scale to choose each distance.', best: 1 },
-  { c: 1, y: 3, u: 61, t: [4], when: 'Term 4, weeks 3 to 9', title: 'The helper we need', idea: 'Find a small annoyance at school. Code Ari as a helper that repeats a job and stops when someone is in the way.' },
-  { c: 1, y: 4, u: 70, t: [2], when: 'Term 2, weeks 1 to 5', title: 'Plot the voyage', idea: 'BOLT is the ship. Give it headings and times to cross a large map, then work out how far off course it drifted and why that mattered to real explorers.', best: 1 },
-  { c: 1, y: 4, u: 68, t: [3], when: 'Term 3, weeks 1 to 5', title: 'Which surface wins?', idea: 'Test paths made of different materials. Compare how well BOLT rolls on each, then weigh that up against what each material costs the planet.' },
-  { c: 1, y: 5, u: 72, t: [3], when: 'Term 3, weeks 1 to 9', title: 'Made for you', idea: 'Interview a younger student and build a LEGO helper for them. Decide which parts follow rules and which parts learn from examples.', best: 1 },
-  { c: 1, y: 5, u: 74, t: [1, 2, 3, 4], when: 'All year', title: 'Teach it to sort', idea: 'Train a model to tell two materials or living things apart. Test it in bright light and dim light. What was it really looking at?' },
-  { c: 1, y: 6, u: 80, t: [4], when: 'Term 4', title: 'Prove me wrong', idea: 'One group publishes a claim about their SPIKE robot. A second group repeats the test and tries to disprove it. Compare the data.', best: 1 },
-  { c: 1, y: 6, u: 81, t: [1], when: 'Term 1, weeks 4 to 9', title: 'The sorting line', idea: 'Build a machine that sorts packaging by colour or size. Use it to open up the question of what should have been bought in the first place.' },
-
-  { c: 2, y: 0, u: 85, t: [1], when: 'Term 1', title: 'A day on the job', idea: 'Tale-Bot is a postie, a nurse or a crossing supervisor. Children plan the stops in the right order for that job.', best: 1 },
-  { c: 2, y: 0, u: 87, t: [3], when: 'Term 3', title: 'Clean up the creek', idea: 'Put pictures of rubbish on a creek mat. Plan a path that collects all of it without driving over the animals.' },
-  { c: 2, y: 1, u: 95, t: [1, 2, 3, 4], when: 'All year', title: 'Make a game of it', idea: 'Design a floor game where indi is the playing piece and the tiles are the moves. Teach another class to play. What did you learn about taking turns?', best: 1 },
-  { c: 2, y: 1, u: 91, t: [4], when: 'Term 4', title: 'Farm to lunchbox', idea: 'Lay a road from the paddock to the factory to the shop to home. indi carries the product and the group explains each stop.' },
-  { c: 2, y: 2, u: 100, t: [2], when: 'Term 2', title: 'The journey map', idea: 'Draw a real or imagined journey for Ari with a hard choice at each junction. Children explain what each turn would have cost the traveller.', best: 1 },
-  { c: 2, y: 2, u: 97, t: [4], when: 'Term 4', title: 'Safe crossing', idea: 'Draw a road through an animal habitat. Use slow codes near the crossings. Is a slow code enough, or should the road move?' },
-  { c: 2, y: 3, u: 106, t: [3], when: 'Term 3', title: 'The city that thinks', idea: 'Each group builds a block of a floor city. Ari patrols the streets and stops for things in the way. Plan where the hospital, parks and homes should go, and why.', best: 1 },
-  { c: 2, y: 3, u: 102, t: [1], when: 'Term 1', title: 'Say it without words', idea: 'Code Ari to send a message with light, sound and movement. Try it on someone who has not seen the code. What did they understand?' },
-  { c: 2, y: 4, u: 112, t: [3], when: 'Term 3, first half', title: 'Navigate by numbers', idea: 'Cross a floor map using headings and times only. Compare the planned route with the real one, as an explorer\'s log would.', best: 1 },
-  { c: 2, y: 4, u: 110, t: [2], when: 'Term 2, second half', title: 'Will it hold?', idea: 'Build a bridge or a tunnel for BOLT. Drive over it at three speeds, record what moves and strengthen the weak point.' },
-  { c: 2, y: 5, u: 114, t: [1], when: 'Term 1', title: 'Whose normal?', idea: 'Train a model with a narrow set of examples, then test it on everyone. Link what happens to the way stereotypes work in people.', best: 1 },
-  { c: 2, y: 5, u: 116, t: [3], when: 'Term 3', title: 'Invent the next one', idea: 'Choose an old invention and build the LEGO version that today\'s user needs. Explain what changed: the need, the materials or the technology.' },
-  { c: 2, y: 6, u: 122, t: [1, 2], when: 'End of Term 1 into Term 2', title: 'A machine that keeps time', idea: 'Build a SPIKE model of the Earth and Moon. Use variables for the speed of each turn, then check the model against real data.', best: 1 },
-  { c: 2, y: 6, u: 123, t: [2], when: 'Term 2, second half', title: 'Nature\'s alarm', idea: 'Build a monitor that warns when something is out of balance, such as a bin that is nearly full. Set the limit using real readings.' },
-
-  { c: 0, y: 6, drone: 1, u: 38, t: [2], when: 'Term 2, weeks 1 to 5', title: 'Drone: view from above', idea: 'Make a floor map of a local place. Fly over it, hover at three points and describe how people have changed the land.' },
-  { c: 1, y: 5, drone: 1, u: 75, t: [2], when: 'Term 2', title: 'Drone: view from above', idea: 'Make a floor map of a local place. Fly over it, hover at three points and describe how people have changed the land.' },
-  { c: 2, y: 5, drone: 1, u: 117, t: [2], when: 'Term 2, first half', title: 'Drone: view from above', idea: 'Make a floor map of a local place. Fly over it, hover at three points and describe how people have changed the land.' }
+  { c: 0, y: 1, u: 7, t: [], when: 'No term listed', fit: 'good', title: 'Pattern roads',
+    why: 'A repeating colour pattern becomes a path on the floor. Children can read the pattern, predict the shape and see whether they were right.',
+    idea: 'Make a road from a repeating colour pattern. Read it, predict the shape it will draw on the floor, then roll it.' },
+  { c: 0, y: 2, u: 13, t: [3], when: 'Term 3', fit: 'part', title: 'Does it need a push?',
+    why: 'Children can run the same robot on a flat surface and a slope, time both and talk about the forces at work.', limit: 'It tests one powered robot. The laws of motion need other examples too.',
+    idea: 'Use speed codes on a flat line and on a gentle slope. Time both and talk about what slows Ari down.' },
+  { c: 0, y: 4, u: 25, t: [3], when: 'Term 3, weeks 1 to 5', fit: 'good', title: 'One change at a time',
+    why: 'BOLT gives students real measurements to graph and argue about, which is what the unit asks them to do with evidence.',
+    idea: 'Use BOLT for a full fair test. Change the surface, the time or the speed, but only one. Present the graph, not the opinion.' },
+  { c: 0, y: 4, u: 24, t: [3], when: 'Term 3, weeks 5 to 9', fit: 'good', title: 'The connected city',
+    why: 'Sharing one floor shows how a change in one part of a system holds up the rest. Students can time it, change it and time it again.',
+    idea: 'Each group codes one part of a transport network. All the BOLTs have to share the floor, so timing matters.' },
+  { c: 0, y: 5, u: 31, t: [3], when: 'Term 3', fit: 'good', title: 'Design for the wild',
+    why: 'Students take a design through building, testing and changing it, and the test tells them if it works.',
+    idea: 'Build a LEGO device that responds to a natural hazard, such as a gate that closes when the sensor sees a warning colour.' },
+  { c: 0, y: 6, u: 37, t: [2], when: 'Term 2, weeks 6 to 10', fit: 'good', title: 'Follow the energy',
+    why: 'Students can see stored energy turn into movement, then measure what a heavier load does to it.',
+    idea: 'Build a SPIKE machine that turns stored energy into movement. Measure how far it travels on the same stored energy when you change the gears or the load.' },
+  { c: 0, y: 6, u: 36, t: [3, 4], when: 'Terms 3 and 4 in 2026. Check the Exhibition dates', fit: 'part', title: 'A working prototype for Exhibition',
+    why: 'It fits when a student\'s issue needs something built and tested for a real person. Most will not, and that is fine.',
+    idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who just wants to use a robot does not, yet.' },
+  { c: 1, y: 0, u: 43, t: [3], when: 'Term 3', fit: 'good', title: 'Bumpy, smooth, slippery',
+    why: 'The code stays the same and only the surface changes, so children can see what the material does to the movement.',
+    idea: 'Run the same Tale-Bot code over carpet, card, foil and a towel. Count the squares it really moves. Which material changes the trip?' },
+  { c: 1, y: 1, u: 48, t: [2], when: 'Term 2, weeks 4 to 10', fit: 'part', title: 'The bin truck run',
+    why: 'One changed street affects every stop after it, so children can see that the parts of a system depend on each other.', limit: 'It leaves out the people who make a community work.',
+    idea: 'Lay a tile road that visits every house once. Change one street and see what happens to the whole system.' },
+  { c: 1, y: 1, u: 49, t: [3], when: 'Term 3, weeks 1 to 4', fit: 'good', title: 'Ramp it up',
+    why: 'Children can change the height of a ramp, predict what will happen and check it with a moving object.',
+    idea: 'Roll indi up and down ramps of different heights. Does the yellow tile still slow it enough?' },
+  { c: 1, y: 3, u: 61, t: [4], when: 'Term 4, weeks 3 to 9', fit: 'good', title: 'The helper we need',
+    why: 'Students start with a real need, build something that answers it and find out whether it helps.',
+    idea: 'Find a small annoyance at school. Code Ari as a helper that repeats a job and stops when someone is in the way.' },
+  { c: 1, y: 4, u: 70, t: [2], when: 'Term 2, weeks 1 to 5', fit: 'part', title: 'Plot the voyage',
+    why: 'Small errors in heading and time add up to a missed landing, which shows why finding the way was so hard for explorers.', limit: 'It leaves out why people explored and what happened because of it.',
+    idea: 'BOLT is the ship. Give it headings and times to cross a large map, then work out how far off course it drifted and why that mattered to real explorers.' },
+  { c: 1, y: 4, u: 68, t: [3], when: 'Term 3, weeks 1 to 5', fit: 'part', title: 'Which surface wins?',
+    why: 'Students measure how each material behaves in use, so they know what each one is good for before they weigh up its cost to nature.', limit: 'The robot cannot show harm to the natural world. That needs other evidence.',
+    idea: 'Test paths made of different materials. Compare how well BOLT rolls on each, then weigh that up against what each material costs the planet.' },
+  { c: 1, y: 5, u: 72, t: [3], when: 'Term 3, weeks 1 to 9', fit: 'good', title: 'Made for you',
+    why: 'There is a real person to design for, and a working model to test with them.',
+    idea: 'Interview a younger student and build a LEGO helper for them. Decide which parts follow rules and which parts learn from examples.' },
+  { c: 1, y: 5, u: 74, t: [1, 2, 3, 4], when: 'All year', fit: 'part', title: 'Can it see in the dark?',
+    why: 'The unit looks at how light is used in science and technology. Students can test how much a sensor and a camera depend on it.', limit: 'It leaves out living things, weathering and erosion.',
+    idea: 'Code the colour sensor and a pose model from LEGO\'s AI lessons. Try both in bright light, then in dim light. Which one copes, and what does each one need light for?' },
+  { c: 1, y: 6, u: 80, t: [4], when: 'Term 4', fit: 'good', title: 'Prove me wrong',
+    why: 'The unit is about testing claims. A robot can repeat a test closely enough for another group to check it.',
+    idea: 'One group publishes a claim about their SPIKE robot. A second group repeats the test and tries to disprove it. Compare the data.' },
+  { c: 2, y: 2, u: 97, t: [4], when: 'Term 4', fit: 'part', title: 'Safe crossing',
+    why: 'Children can test how speed and road rules change the traffic through a habitat.', limit: 'It cannot show how real animals respond.',
+    idea: 'Draw a road through an animal habitat. Use slow codes near the crossings. Is a slow code enough, or should the road move?' },
+  { c: 2, y: 3, u: 106, t: [3], when: 'Term 3', fit: 'part', title: 'The city that thinks',
+    why: 'A blocked street shows how a city\'s layout decides who can reach a hospital or a park.', limit: 'It leaves out how cities grow over time.',
+    idea: 'Each group builds a block of a floor city. Ari patrols the streets and stops for things in the way. Plan where the hospital, parks and homes should go, and why.' },
+  { c: 2, y: 3, u: 102, t: [1], when: 'Term 1', fit: 'part', title: 'Say it without words',
+    why: 'Children can send a message with only light, sound and movement, then find out what people understood.', limit: 'It leaves out spoken and written language.',
+    idea: 'Code Ari to send a message with light, sound and movement. Try it on someone who has not seen the code. What did they understand?' },
+  { c: 2, y: 4, u: 110, t: [2], when: 'Term 2, second half', fit: 'good', title: 'Will it hold?',
+    why: 'BOLT is a moving load that students can repeat at the same speed, so they can tell whether a stronger bridge really is stronger.',
+    idea: 'Build a bridge for BOLT. Drive over it at three speeds and record what moves. Strengthen the weak point, then run the same three tests again.' },
+  { c: 2, y: 5, u: 116, t: [3], when: 'Term 3', fit: 'good', title: 'Invent the next one',
+    why: 'Students redesign an invention for a need people have now, then test whether it meets that need.',
+    idea: 'Choose an old invention and build the LEGO version that today\'s user needs. Explain what changed: the need, the materials or the technology.' },
+  { c: 2, y: 6, u: 122, t: [1, 2], when: 'End of Term 1 into Term 2', fit: 'part', title: 'A machine that keeps time',
+    why: 'A moving model lets students set the timing of the Earth and Moon and compare it with real data.', limit: 'It leaves out how different cultures understand the sky, and it does not explain tides or seasons.',
+    idea: 'Build a SPIKE model of the Earth and Moon. Use variables for the speed of each turn, then check the model against real data.' },
+  { c: 2, y: 6, u: 123, t: [2], when: 'Term 2, second half', fit: 'part', title: 'Nature\'s alarm',
+    why: 'Students use real readings to decide when a warning should go off, then ask whether a warning changes what people do.', limit: 'It cannot measure the health of an ecosystem.',
+    idea: 'Build a monitor that warns when something is out of balance, such as a bin that is nearly full. Set the limit using real readings.' },
+  { c: 0, y: 5, drone: 1, u: 31, t: [3], when: 'Term 3', fit: 'part', title: 'Drone: the flood route',
+    why: 'Crews design a flight path, test it and use what they measured to improve it.', limit: 'It does not show what a drone could do in a real flood.',
+    idea: 'Tape a flooded area onto the floor between two landing pads. Crews plan a flight across it, predict where the drone will land, measure how close they came, change one distance and try again.' },
+  { c: 1, y: 6, drone: 1, u: 80, t: [4], when: 'Term 4', fit: 'good', title: 'Drone: test the claim',
+    why: 'Crews test a claim with repeated flights, change only one thing and let the measurements decide.',
+    idea: 'The claim: longer flights land further from the target. Choose two safe distances and fly each one three times. Measure every landing. Do the results back the claim?' },
+  { c: 2, y: 5, drone: 1, u: 116, t: [3], when: 'Term 3', fit: 'part', title: 'Drone: no ladder needed',
+    why: 'Crews design for a real need, checking high places without climbing, and test whether their flight does the job.', limit: 'It leaves out the history of inventions and the global goals.',
+    idea: 'Mark three points at different heights that someone might need a ladder to check. Crews code a flight that hovers at each one, compare the height readings with the plan and change one thing.' }
+];
+// Units we looked at where the robot would only be decoration, and why.
+const LEAVE = [
+  { c: 0, y: 0, u: 0, why: 'Children can put pictures in order and retell the story on paper. The robot adds movement, but nothing about how stories are shared.' },
+  { c: 0, y: 0, u: 3, why: 'The unit is about what living things do in nature. Garden time and close looking will teach more than a route on a mat.' },
+  { c: 0, y: 1, u: 6, why: 'Children need to meet the people behind local services. A route to the hospital works just as well on paper.' },
+  { c: 0, y: 2, u: 15, why: 'The stories and the places matter here. A paper map and someone to tell the story do the whole job.' },
+  { c: 0, y: 3, u: 18, why: 'Rules, rights and responsibilities are about people and judgement. Children can discuss them without any code.' },
+  { c: 0, y: 3, u: 21, why: 'The unit asks why people explore and what changed because of it. Finding an object under a sheet does not help answer that.' },
+  { c: 0, y: 5, u: 29, why: 'Students need to look closely at real messages and who they are aimed at. Sorting examples works on paper.' },
+  { c: 1, y: 0, u: 46, why: 'Children learn who helps them by walking around the school and meeting them.' },
+  { c: 1, y: 2, u: 54, why: 'Picture cards show what happens when a step goes missing, and they are quicker to change than a robot\'s path.' },
+  { c: 1, y: 2, u: 53, why: 'The unit is about how words, pictures and other methods carry meaning. A paper story map can branch just as well.' },
+  { c: 1, y: 3, u: 64, why: 'The unit is about how people see and value places, including First Nations connections to Country. Driving across a map does not help with that.' },
+  { c: 1, y: 6, u: 81, why: 'The questions are about what we buy and who it affects. Sorting packages with a machine does not answer them.' },
+  { c: 2, y: 0, u: 85, why: 'Children learn more from talking to the people who do these jobs. Picture cards cover the order of a day.' },
+  { c: 2, y: 0, u: 87, why: 'A real clean-up, or a look at a real creek, teaches this better than a robot on a mat.' },
+  { c: 2, y: 1, u: 95, why: 'The unit is about feelings, friends and fairness in games. Any good game will bring those out.' },
+  { c: 2, y: 1, u: 91, why: 'A picture path from farm to shop shows the same steps, with more time to talk about each one.' },
+  { c: 2, y: 2, u: 100, why: 'The unit is about what people learn from their journeys. Stories and conversation do that better than a drawn road.' },
+  { c: 2, y: 4, u: 112, why: 'The big questions are why people explored and what it meant for the people already there. Steering BOLT does not help with those.' },
+  { c: 2, y: 5, u: 114, why: 'Unfair examples in AI make a good comparison, but the unit is about people. Keep it for a conversation, and teach the AI lessons on their own.' }
 ];
 const CAMPUS = ['Elsternwick', 'Glen Waverley', 'St Kilda Road'];
 
@@ -1002,7 +1097,7 @@ const CHECKS = [
   ['CoDrone EDU', 'Agree on who approves flying at each campus, and check the current CASA rules. Nothing leaves the ground until that is in writing.', 1],
   ['Tale-Bot Pro', 'Our details come from shop listings because the maker\'s guide was not available. When the first one arrives, check that one step matches your mat and that turns are a clean quarter turn.'],
   ['BOLT', 'Sphero now sells BOLT+ in place of the original. Both suit this sequence, but the charging cases are different, so do not mix them.'],
-  ['Time with the robots', 'Six lessons fill about half a term. If campuses share kits, use the Units page to spot years that clash.']
+  ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, use the Units page to spot years that clash.']
 ];
 
 const AC = {
@@ -1332,34 +1427,7 @@ const PLANS = {
       [5, 'Learning from examples', `Explain that some computer programs learn this way. They get examples, and nobody tells them the rule.`, `It only knows what it has seen.`]],
     ask: `Could a different rule fit the same examples?`,
     stuck: `Use a rule you can see straight away, such as legs or no legs.`, more: `Find the smallest set of examples that still gives the rule away.` },
-  { need: ['One LEGO kit and one device for each group of four', 'The Coding Canvas open', 'The first bag of parts set out in trays'],
-    steps: [
-      [5, 'Meet the parts', `Find the motor and the colour sensor. Ask what each one could do for a machine.`, `Which part moves? Which part notices?`],
-      [15, 'Build something small', `Groups build a small model with one moving part. Keep it quick, because today is about the code.`, `Build something small that moves.`],
-      [10, 'When this happens', `Show one event joined to a motor. Press the key and watch. Then change what starts it.`, `When this happens, do that.`],
-      [10, 'Make it react', `Groups choose their own event, such as a key press or a colour, and make the model respond.`, `What starts your machine?`],
-      [5, 'Events everywhere', `Ask for events in daily life, such as a doorbell, a lift button or a phone alarm.`, `What starts a doorbell?`]],
-    ask: `What is the machine waiting for?`,
-    stuck: `Give them a finished model and start with the code.`, more: `Use two different events to do two different things.` },
-  { need: ['Kits, devices and the models from last lesson', 'Bricks in a few different colours'],
-    steps: [
-      [5, 'Who was counting?', `Clap a few times without warning, then ask how many. Talk about keeping a number in your head.`, `How many claps was that?`],
-      [10, 'A box with a name', `Make a variable called score. Set it to 0, then add 1. Ask what it holds after each step.`, `Score starts at 0. Add 1. What is it now?`],
-      [15, 'Count the colour', `Groups add one to the score each time the sensor sees their colour, and show the score on screen.`, `Add 1 every time it sees your colour.`],
-      [10, 'Why is it too high?', `Some scores may race away because the sensor sees the same brick again and again. Ask how to count it only once.`, `One brick. Why does it say 14?`],
-      [5, 'Worth counting', `List counters that would be useful at school, such as laps run or books returned.`, `What is worth counting here?`]],
-    ask: `What does score hold right now?`,
-    stuck: `Change the score with a key press before using the sensor.`, more: `Make something happen when the score reaches five.` },
-  { need: ['LEGO\'s AI and Data unit, open at your chosen lesson', 'Kits and devices', 'Clear space in front of each camera'],
-    steps: [
-      [5, 'What the camera is for', `Tell students what the camera is for, and that LEGO says no images are collected. Anyone who would rather not be on camera can be the data keeper.`, `Today we teach a machine by showing it.`],
-      [10, 'Two groups', `Model it with two clear groups, such as arms up and arms down. Collect a few examples of each, then train.`, `Arms up. Arms down. Show it both.`],
-      [15, 'Collect and train', `Groups collect examples for two groups of their own. The data keeper counts them and checks that they are not all of the same person.`, `Show it lots of different examples.`],
-      [10, 'Try it', `Test the model with something it has not seen. Keep a tally of right and wrong.`, `Does it get new ones right?`],
-      [5, 'What did it learn?', `Ask what the model is matching. It has no idea what an arm is.`, `What does it really know?`]],
-    ask: `How is this example different from the last one?`,
-    stuck: `Choose two poses that look nothing alike.`, more: `Add a third group and see what happens to the mistakes.` },
-  { need: ['The model each group trained last lesson', 'A results table: what we showed it, what it said, right or wrong', 'A few volunteers who were not in the examples'],
+  { need: ['The model each group trained in Copy That', 'A results table: what we showed it, what it said, right or wrong', 'A few volunteers who were not in the examples'],
     steps: [
       [5, 'Try to fool it', `Take one group's model and show it something silly. It will still give an answer.`, `Can we fool it?`],
       [15, 'Test it properly', `Groups test with new people, odd angles and different light, ten tries in all. Every result goes in the table.`, `New people. New angles. Write down every result.`],
@@ -1827,14 +1895,16 @@ function trip(el) {
 }
 
 // One lesson on its own page, and the same lesson on the classroom board. Plans come from lessons.js.
-const LESSON = /^(lesson|flight)-([1-9])$/;
+// Year 5 calls its own lessons extras, because LEGO's lessons are the main course there.
+const LESSON = /^(lesson|flight|extra)-([1-9])$/;
 const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 /* Which lessons this class has done. Kept in this browser only, so the page must work without it. */
 const TKEY = 'wes-robot-taught'; let memo = {};
-const tidy = o => { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const k in o) if (Array.isArray(o[k])) r[k] = [...new Set(o[k].filter(n => Number.isInteger(n) && n > 0 && n < 10))].sort(); return r; };
+const tidy = o => { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const k in o) if (Array.isArray(o[k])) r[k] = [...new Set(o[k].filter(n => Number.isInteger(n) && n > 0 && n < 31))].sort(); return r; };
 // Read the saved copy every time, so two open tabs do not wipe each other's ticks. If saving is blocked, memo carries on until the page closes.
-const taughtAll = () => { const s = store.get(TKEY); if (s) { try { memo = tidy(JSON.parse(s)); } catch { memo = {}; } } return memo; };
+// Year 5 had six lessons of ours until December 2026, so old y5 ticks carry over to the three we kept.
+const taughtAll = () => { const s = store.get(TKEY); if (s) { try { memo = tidy(JSON.parse(s)); if (memo.y5 && !memo.y5own) memo.y5own = [1, 5, 6].flatMap((o, k) => memo.y5.includes(o) ? [k + 1] : []); } catch { memo = {}; } } return memo; };
 const taught = k => taughtAll()[k] || [];
 function setTaught(k, n, on) { const s = new Set(taught(k)); on ? s.add(n) : s.delete(n); memo[k] = [...s].sort(); store.set(TKEY, JSON.stringify(memo)); }
 const upTo = (k, len) => { for (let n = 1; n <= len; n++) if (!taught(k).includes(n)) return n; return len + 1; };
@@ -1843,20 +1913,21 @@ const upTo = (k, len) => { for (let n = 1; n <= len; n++) if (!taught(k).include
 function lessonSet(i, flight) {
   const y = YEARS[i], d = flight && DRONE[i];
   return d ? { key: 'd' + i, list: d.lessons, plans: PLANS['d' + i], y: DRONE, dark: false, lb: DRONE.bg, lf: DRONE.ink, img: IMG.r7, robot: DRONE.robot, road: 8, words: DRONE.words, at: n => `#y${i}/flight-${n}`, back: `#y${i}/drone`, all: `All ${d.lessons.length === 3 ? 'three' : d.lessons.length} drone lessons`, when: `#y${i}/drone`, name: y.label, what: 'drone lesson' }
-    : { key: 'y' + i, list: y.lessons, plans: PLANS[i], y, dark: !y.light, lb: y.light ? y.bg : y.deep, lf: y.light ? y.ink : '#fff', img: IMG['r' + i], robot: y.robot, road: i, words: y.words, at: n => `#y${i}/lesson-${n}`, back: `#y${i}/lessons`, all: `All six ${y.label} lessons`, when: `#y${i}/when`, name: y.label, what: 'lesson' };
+    : { key: i === 5 ? 'y5own' : 'y' + i, list: y.lessons, plans: PLANS[i], y, dark: !y.light, lb: y.light ? y.bg : y.deep, lf: y.light ? y.ink : '#fff', img: IMG['r' + i], robot: y.robot, road: i, words: y.words, at: n => `#y${i}/${i === 5 ? 'extra' : 'lesson'}-${n}`, back: i === 5 ? '#y5/extras' : `#y${i}/lessons`, all: i === 5 ? 'All three Year 5 extras' : `All ${COUNT[y.lessons.length].toLowerCase()} ${y.label} lessons`, when: `#y${i}/when`, name: y.label, what: 'lesson' };
 }
+const COUNT = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 const look = L => vars(L.y) + `;--lb:${L.lb};--lf:${L.lf}`;
 const tickBox = (k, n, name) => `<label class="done"><input type="checkbox" data-done="${k}:${n}" ${taught(k).includes(n) ? 'checked' : ''}><span>Taught<span class="sr">: ${name}</span></span></label>`;
 
 function lesson(i, flight, n) {
   const L = lessonSet(i, flight), l = L.list[n - 1], P = L.plans[n - 1], N = L.list.length, dark = L.dark ? ' on-dark' : '';
   const side = (m, k) => { const o = L.list[m - 1]; return o ? `<a href="${L.at(m)}" class="${k}"><span>${k === 'nx' ? 'Next' : 'Before this'}: ${L.what} ${m}</span><b>${o[0]}</b></a>` : ''; };
-  const best = !flight && n === N ? FITS.filter(f => f.c === campus && f.y === i && !f.drone).sort((a, b) => (b.best || 0) - (a.best || 0))[0] : null;
+  const best = !flight && n === N ? FITS.filter(f => f.c === campus && f.y === i && !f.drone).sort((a, b) => (b.fit === 'good') - (a.fit === 'good'))[0] : null;
   app.innerHTML = `<div class="lpage" style="${look(L)}">
   <section class="lhero${dark}"><div class="lh"><div>
       <a class="backto" href="${L.back}">${ic('back')}${L.all}</a>
       <h1>${l[0]}</h1><p class="yr">${L.name}, ${L.what} ${n} of ${N}, ${l[3] ? `no ${flight ? 'drone' : 'robot'} needed` : 'with ' + L.robot}</p>
-      <p class="idea">Students can ${lower(l[2])}</p>
+      <p class="idea">Students can ${lower(l[2])}</p>${l[4] ? `<p class="idea">${l[4]}</p>` : ''}
       <div class="acts"><button type="button" class="btn" data-board="0">Show it on the board ${ic('play')}</button><button type="button" class="btn line" id="print">Print this plan ${ic('print')}</button>${tickBox(L.key, n, l[0])}</div></div>
     <div class="ready"><h2>Have ready</h2><ul>${P.need.map(x => `<li>${ic('tick')}${x}</li>`).join('')}</ul></div></div>
     <nav class="stops" aria-label="${L.all}" style="--n:${N}">${roadBox(L.road, 'srl')}<img class="rob" src="${L.img}" alt="" style="--at:${n}">
@@ -1866,7 +1937,7 @@ function lesson(i, flight, n) {
     <ol class="mins">${P.steps.map((s, k) => `<li><p class="m"><b>${s[0]}</b> min</p><div class="tx"><h3>${s[1]}</h3><p>${s[2]}</p></div><button type="button" class="slide1${dark}" data-board="${k + 1}" aria-label="Show on the board: ${s[3].replace(/"/g, '&quot;')}"><span>${s[3]}</span></button></li>`).join('')}</ol></div></section>
   <section class="roam"><div class="wrap"><h2>While they work</h2><div class="r3"><div><h3>Ask every group</h3><p class="q">${P.ask}</p></div><div><h3>If they are stuck</h3><p>${P.stuck}</p></div><div><h3>If they are ready for more</h3><p>${P.more}</p></div></div>
     <p class="kw"><b>Words to use out loud</b>${L.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
-  ${best ? `<section class="wrap fitin"><h2>Finish inside a unit</h2><p>At ${CAMPUS[campus]}, <b>${best.title}</b> fits ${unit(best.u).theme}. ${best.idea}</p><p><a class="btn line" href="${L.when}">See when to teach it ${ic('go')}</a></p></section>` : ''}
+  ${best ? `<section class="wrap fitin"><h2>Finish inside a unit</h2><p>At ${CAMPUS[campus]}, <b>${best.title}</b> fits ${best.fit === 'good' ? 'the unit' : 'part of the unit'} "${unit(best.u).ci.replace(/\.$/, '')}". ${best.why} ${best.idea}${best.limit ? ' <b>What it leaves out.</b> ' + best.limit : ''}</p><p><a class="btn line" href="${L.when}">See the units that fit ${ic('go')}</a></p></section>` : ''}
   <nav class="lnext${dark}" aria-label="Other lessons">${side(n - 1, 'pv')}${side(n + 1, 'nx') || `<a href="${L.back}" class="nx"><span>That was the last one</span><b>Back to ${L.name}</b></a>`}</nav></div>`;
   $('#print').onclick = () => print();
   $$('[data-board]').forEach(b => b.onclick = () => openBoard(L, n, +b.dataset.board, b));
@@ -1971,8 +2042,8 @@ function home() {
   <section class="wrap"><div class="head"><h2>The whole sequence, top to bottom</h2><p>Each year adds one new idea to the year before. By Year 6, students use all of them in one machine.</p></div>
     <div class="gl-h" aria-hidden="true"><span>Year</span><span>Robot</span><span>The big idea</span><span>New this year</span><span>They finish by</span></div>
     <div class="glance">${YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}"><span class="n"><span class="sr">${i ? 'Year ' : 'Prep '}</span>${y.short}</span><img src="${IMG['r' + i]}" alt=""><span class="bi"><b>${y.head}</b><small>${y.robot}${y.plus ? ', plus ' + y.plus : ''}</small></span><span class="fresh">${y.fresh}</span><span class="cap">${y.end}</span></a>`).join('')}</div>
-    <div class="three"><div><h3>Teaching it this week?</h3><p>Open your year and try the robot on screen. Each lesson has a full 45-minute plan, with slides for your board.</p></div>
-    <div><h3>Planning a unit?</h3><p><a href="#units">Units and timing</a> shows where robots fit your campus programme, term by term.</p></div>
+    <div class="three"><div><h3>Teaching it this week?</h3><p>Open your year and try the robot on screen. Each of our lessons has a full 45-minute plan, with slides for your board. Year 5 follows LEGO's lessons.</p></div>
+    <div><h3>Planning a unit?</h3><p><a href="#units">Units that fit</a> shows which units a robot helps at your campus, and why. It also says when to leave the robot out.</p></div>
     <div><h3>New to all this?</h3><p>Start with <a href="#teaching">Teaching well</a>. You do not need to be a coder to teach any year in this guide.</p></div></div>
   </section>`;
   const ps = $$('.panel'), on = p => ps.forEach(x => x.classList.toggle('on', x === p));
@@ -2015,7 +2086,13 @@ function fitPins() {
 
 /* ---------- One year ---------- */
 const terms = f => `<div class="terms" role="img" aria-label="${f.when}">${[1, 2, 3, 4].map(t => `<i class="${f.t.includes(t) ? 'on' : ''}">Term ${t}</i>`).join('')}</div>`;
-const fitCard = (f, y, solo) => { const u = unit(f.u); return `<article class="fit${solo ? ' solo' : ''}" style="${vars(y)}">${terms(f)}<h3>${f.title}</h3><p class="theme">${u.theme}</p><p class="idea2">${f.idea}</p><dl><div><b>Central idea.</b> ${u.ci}</div><div>${f.when}${f.best && !solo ? '. Our first pick.' : ''}</div></dl></article>`; };
+// The unit comes first, because that is what a teacher scans for. Then why it fits, then what to do.
+const fitCard = (f, y, solo) => { const u = unit(f.u); return `<article class="fit${solo ? ' solo' : ''}" style="${vars(y)}">${terms(f)}<h3>${u.ci}</h3><p class="theme">${u.theme}. ${f.when}</p>
+  <dl><div><dt>${f.fit === 'good' ? 'Why it fits' : 'Why part of it fits'}</dt><dd>${f.why}</dd></div>${f.limit ? `<div><dt>What it leaves out</dt><dd>${f.limit}</dd></div>` : ''}<div class="do"><dt>${f.title}</dt><dd>${f.idea}</dd></div></dl></article>`; };
+const leaveList = L => `<ul class="leave">${L.map(x => `<li><b>${unit(x.u).ci}</b><span>${x.why}</span></li>`).join('')}</ul>`;
+const noFit = i => `<p class="nofit">No match listed for ${YEARS[i].label} at ${CAMPUS[campus]} yet. That is fine. Teach the lessons on their own, and do not bend a unit to suit the robot.</p>`;
+// Every match and near miss for one year at the chosen campus.
+const yearFits = i => { const f = FITS.filter(x => x.c === campus && x.y === i && !x.drone), no = LEAVE.filter(x => x.c === campus && x.y === i); return `${f.length ? `<div class="fits">${f.map(x => fitCard(x, YEARS[i], f.length === 1)).join('')}</div>` : noFit(i)}${no.length ? `<h3 class="leaveh">Leave the robot out of ${no.length > 1 ? 'these' : 'this one'}</h3>${leaveList(no)}` : ''}`; };
 const campusSeg = () => `<div class="seg" role="group" aria-label="Campus">${CAMPUS.map((c, i) => `<button type="button" data-campus="${i}" aria-pressed="${i === campus}">${c}</button>`).join('')}</div>`;
 const pins = y => y.pins.map(p => `<span class="pin ${p.side}" data-side="${p.side}" style="--x:${p.x};--y:${p.y}${p.l ? ';--l:' + p.l : ''}${p.o ? ';--o:' + p.o : ''}${p.w ? `;--w:${p.w}px` : ''}"><span>${p.t}</span></span>`).join('');
 const HW = ['600px', '620px', '470px', '440px', '500px', '600px', '690px', '650px'];
@@ -2035,30 +2112,45 @@ function droneSection(i) {
   </div></section>`;
 }
 // Lessons as stops on the road. The robot waits at the first one this class has not done.
-const roadItems = L => L.list.map((l, n) => `<li data-n="${n + 1}"><span class="stop" aria-hidden="true"><span>${n + 1}</span>${ic('tick')}</span><div><h3><a href="${L.at(n + 1)}">${l[0]}</a>${l[3] ? `<span class="none">No ${L.what === 'lesson' ? 'robot' : 'drone'} needed</span>` : ''}</h3><p>${l[1]}</p><p class="can">Students can: ${lower(l[2])}</p><p class="open"><a href="${L.at(n + 1)}" aria-label="Open the full plan: ${l[0]}">Open the full plan ${ic('go')}</a>${tickBox(L.key, n + 1, l[0])}</p></div>${L.what === 'lesson' ? `<span class="here"><img src="${L.img}" alt=""></span>` : ''}</li>`).join('');
+const roadItems = L => L.list.map((l, n) => `<li data-n="${n + 1}"><span class="stop" aria-hidden="true"><span>${n + 1}</span>${ic('tick')}</span><div><h3><a href="${L.at(n + 1)}">${l[0]}</a>${l[3] ? `<span class="none">No ${L.what === 'lesson' ? 'robot' : 'drone'} needed</span>` : ''}</h3>${l[4] ? `<p class="slot">${l[4]}</p>` : ''}<p>${l[1]}</p><p class="can">Students can: ${lower(l[2])}</p><p class="open"><a href="${L.at(n + 1)}" aria-label="Open the full plan: ${l[0]}">Open the full plan ${ic('go')}</a>${tickBox(L.key, n + 1, l[0])}</p></div>${L.what === 'lesson' ? `<span class="here"><img src="${L.img}" alt=""></span>` : ''}</li>`).join('');
 function paintRoad(L, box) {
   const up = upTo(L.key, L.list.length); $$('li[data-n]', box).forEach(li => { li.classList.toggle('did', taught(L.key).includes(+li.dataset.n)); li.classList.toggle('up', +li.dataset.n === up); });
   const fin = $('.fin', box); if (fin) fin.classList.toggle('up', up > L.list.length);
   return up;
 }
+// Year 5 follows LEGO's own lessons. The list links straight to each one.
+function legoSection() {
+  let n = 0; const all = LEGO.flatMap(u => u[2]);
+  return `<section class="lessons lego" id="lessons" style="--lb:${YEARS[5].bg};--lf:${YEARS[5].ink};--stop:${STOP[5]}"><div class="wrap les"><div class="side"><h2>Follow LEGO's lessons</h2><p>LEGO wrote ${all.length} lessons for this kit, and they are the main course for Year 5. Go through the units in order, because each one builds on the last.</p>
+    <div class="seg" role="group" aria-label="How many lessons to show"><button type="button" data-path="all" aria-pressed="true">All ${all.length}</button><button type="button" data-path="short" aria-pressed="false">Short path of ${all.filter(l => l[4]).length}</button></div>
+    <p class="pathn" aria-live="polite"></p><p class="small">You will need a free LEGO account to open them. Strike a Pose opens without one, so look there first.</p></div>
+    <ol class="road">${LEGO.map((u, k) => `<li><span class="stop" aria-hidden="true"><span>${k + 1}</span></span><div><h3>${u[0]}</h3><p>${u[1]}</p><ul class="lg5">${u[2].map((l, m) => { n++; return `<li class="${l[4] ? 'core' : 'extra'}"><div><a href="https://teach.legoeducation.com/en-au/computer-science/lesson/${l[1]}" target="_blank" rel="noopener">${l[0]}</a><p>${l[2]}</p>${l[3] || m === 4 ? `<p class="tag">${[m === 4 ? 'Design challenge, two sessions' : '', l[3] ? 'No computer needed' : ''].filter(Boolean).join('. ')}</p>` : ''}</div>${tickBox('lego', n, l[0])}</li>`; }).join('')}</ul></div></li>`).join('')}</ol></div></section>`;
+}
+function wireLego() {
+  const box = $('.lego'), say = { all: 'Allow 36 sessions of 45 minutes. That is most of a year at one a week.', short: 'Our pick if time is tight: eight sessions that touch every unit. LEGO has not set this path, so check each lesson still makes sense without the ones you skip.' };
+  const show = k => { box.classList.toggle('short', k === 'short'); $('.pathn', box).textContent = say[k]; $$('[data-path]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.path === k)); store.set('wes-robot-lego', k); };
+  $('.seg', box).onclick = e => { const b = e.target.closest('[data-path]'); if (b) show(b.dataset.path); };
+  show(store.get('wes-robot-lego') === 'short' ? 'short' : 'all'); onTick(box, () => {});
+}
 function year(i) {
   const y = YEARS[i], dark = y.light ? '' : ' on-dark', lb = y.light ? y.bg : y.deep, lf = y.light ? y.ink : '#fff';
   const pr = i > 0 ? YEARS[i - 1] : null, nx = YEARS[i + 1];
-  const words = ['', '', '', '', 'Four', 'Five', 'Six'][y.lessons.length];
+  const words = COUNT[y.lessons.length], own = i === 5 ? 'extras' : 'lessons';
   app.innerHTML = `<div style="${vars(y)}">
   <section class="hero${dark}"><span class="big" aria-hidden="true">${y.short}</span>${roadBox(i, 'herol')}
     <div class="txt"><h1>${y.head}</h1><p class="yr">${y.label} with ${y.robot}${y.plus ? ', plus ' + y.plus : ''}</p><p class="idea">${y.idea}</p><p class="intro">${y.intro}</p>
-      <div class="acts"><a class="btn" href="#y${i}/try">Try it yourself ${ic('down')}</a><a class="btn line" href="#y${i}/lessons">See the ${words.toLowerCase()} lessons</a></div></div>
+      <div class="acts"><a class="btn" href="#y${i}/try">Try it yourself ${ic('down')}</a><a class="btn line" href="#y${i}/lessons">See ${i === 5 ? "LEGO's" : 'the ' + words.toLowerCase()} lessons</a></div></div>
     <div class="bot"><div class="fig" style="--hw:${HW[i]}"><img src="${i === 5 ? IMG.r5 : IMG['r' + i]}" alt="${y.robot}">${i === 5 ? '' : pins(y)}</div></div></section>
-  <nav class="sub" aria-label="On this page"><a href="#y${i}/try">Try it</a><a href="#y${i}/skills">What to teach</a><a href="#y${i}/lessons">${words} lessons</a><a href="#y${i}/when">When to teach it</a><a href="#y${i}/look">What to look for</a><a href="#y${i}/kit">Robot know-how</a><a href="#y${i}/curriculum">Curriculum</a>${DRONE[i] ? `<a href="#y${i}/drone">CoDrone</a>` : ''}<button type="button" id="print">${ic('print')}Print</button></nav>
+  <nav class="sub" aria-label="On this page"><a href="#y${i}/try">Try it</a><a href="#y${i}/skills">What to teach</a><a href="#y${i}/lessons">${i === 5 ? 'LEGO lessons' : words + ' lessons'}</a>${i === 5 ? '<a href="#y5/extras">Our extras</a>' : ''}<a href="#y${i}/when">Units that fit</a><a href="#y${i}/look">What to look for</a><a href="#y${i}/kit">Robot know-how</a><a href="#y${i}/curriculum">Curriculum</a>${DRONE[i] ? `<a href="#y${i}/drone">CoDrone</a>` : ''}<button type="button" id="print">${ic('print')}Print</button></nav>
   <section class="try" id="try"><div class="wrap"><div class="head"><h2>${SIMS[i].title}</h2><p>${SIMS[i].lead}</p></div><div class="sim" id="sim"></div><div class="learnt"><b>${SIMS[i].word}</b><p>${SIMS[i].means}</p></div></div></section>
   <section id="skills"><div class="wrap"><div class="head"><h2>What to teach</h2><p>${i ? `Five skills, the same five as ${pr.label}, each one step further on.` : 'Five skills. They stay the same all the way to Year 6, and grow a little each year.'}</p></div>
     ${STRANDS.map(s => `<div class="skill"><h3>${s.name}</h3><p class="do">${y.skills[s.k][0]}</p><p class="see"><b>You might see</b>${y.skills[s.k][1]}</p></div>`).join('')}
     <p class="grow"><a class="btn line" href="#skills">See how each skill grows ${ic('go')}</a></p></div></section>
-  <section class="lessons${dark}" id="lessons" style="--lb:${lb};--lf:${lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${words} lessons, in order</h2><p>Allow about 45 minutes each. The first needs no robot at all. Repeat a lesson before you skip one.</p><div class="upto" id="upto" aria-live="polite"></div></div>
+  ${i === 5 ? legoSection() : ''}
+  <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Three extras of ours' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Slot them in beside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each. The first needs no robot at all. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div></div>
     <ol class="road" id="road">${roadItems(lessonSet(i))}
     <li class="fin" role="presentation"><div><span class="here"><img src="${IMG['r' + i]}" alt=""></span><p>${y.end}</p></div></li></ol></div></section>
-  <section id="when"><div class="wrap"><div class="head"><h2>When to teach it</h2><div id="cseg">${campusSeg()}</div></div><div id="fits"></div><p class="note">Terms come from the 2026 Programme of Inquiry. Check them against your 2027 planner before you book robots.</p></div></section>
+  <section id="when"><div class="wrap"><div class="head"><h2>Units that fit, and why</h2><div id="cseg">${campusSeg()}</div></div><div id="fits"></div><p class="note">Terms come from the 2026 Programme of Inquiry. Check them against your 2027 planner before you book robots.</p></div></section>
   <section class="lookf" id="look"><div class="wrap"><div class="head"><h2>What to look for</h2><p>Watch and listen while groups work. You will learn more from what they say than from where the robot ends up.</p></div>
     <div class="look3"><div><h3>Starting out</h3><p>${y.look[0]}</p></div><div><h3>Got it</h3><p>${y.look[1]}</p></div><div><h3>Ready for more</h3><p>${y.look[2]}</p></div></div>
     <h3 class="mixh">Two common mix-ups</h3><dl class="mix">${y.mix.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl></div></section>
@@ -2066,10 +2158,10 @@ function year(i) {
   <section id="curriculum"><div class="wrap"><details class="cur"><summary>Curriculum this year covers ${ic('down')}</summary>${y.acNote ? `<p style="padding-bottom:16px">${y.acNote}</p>` : ''}<div class="cur2">${[['Australian Curriculum v9', y.ac], ['Victorian Curriculum 2.0', y.vc]].map(([t, c]) => `<div><h3>${t}</h3><dl>${c.map(k => `<div class="cd"><dt>${k}</dt><dd>${AC[k]}</dd></div>`).join('')}</dl></div>`).join('')}</div></details><p class="links">${y.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></section>
   ${DRONE[i] ? droneSection(i) : ''}
   <nav class="next" aria-label="Other years">${[pr, nx].map((o, k) => o ? `<a class="${!pr || !nx ? 'solo' : ''}" href="#y${o.id}" style="${vars(o)}"><img src="${IMG['r' + o.id]}" alt=""><b>${o.head}</b><span>${k ? 'Next, ' + o.label : 'Before this, ' + o.label}</span></a>` : '').join('')}</nav></div>`;
-  const paint = () => { const f = FITS.filter(x => x.c === campus && x.y === i && !x.drone); $('#fits').innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p><div class="fits">${f.map(x => fitCard(x, y, f.length === 1)).join('')}</div>`;
-    const d = $('#dfits'); if (d) { const g = FITS.filter(x => x.c === campus && x.drone); d.innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p>` + g.map(x => x.y === i ? fitCard(x, DRONE, 1) : `<p class="elsew">At ${CAMPUS[campus]}, the drone unit sits in <a href="#y${x.y}/drone">Year ${x.y}</a>.</p>`).join(''); } };
+  const paint = () => { $('#fits').innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p>${yearFits(i)}`;
+    const d = $('#dfits'); if (d) { const g = FITS.filter(x => x.c === campus && x.drone); d.innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p>` + g.map(x => x.y === i ? fitCard(x, DRONE, 1) : `<p class="elsew">At ${CAMPUS[campus]}, the unit that suits the drone is in <a href="#y${x.y}/drone">Year ${x.y}</a>.</p>`).join(''); } };
   paint(); wireCampus($('#cseg'), paint); if ($('#dseg')) wireCampus($('#dseg'), paint);
-  const L = lessonSet(i), keepPlace = () => { const up = paintRoad(L, $('#road')), n = taught(L.key).length; $('#upto').innerHTML = up > L.list.length ? '<p>All six taught. Time to finish inside a unit.</p><a class="btn" href="#y' + i + '/when">See when to teach it ' + ic('go') + '</a>' : `<p>${n ? `Your class is up to lesson ${up}.` : 'Tick each lesson as you teach it, and the robot will keep your place on this computer.'}</p><a class="btn" href="${L.at(up)}">${n ? 'Open' : 'Start with'} lesson ${up} ${ic('go')}</a>`; };
+  const L = lessonSet(i), keepPlace = () => { const up = paintRoad(L, $('#road')), n = taught(L.key).length; if (i === 5) wireLego(); $('#upto').innerHTML = up > L.list.length ? '<p>All ' + words.toLowerCase() + ' taught. ' + (FITS.some(f => f.c === campus && f.y === i && !f.drone) ? 'Time to finish inside a unit.' : 'Well done.') + '</p><a class="btn" href="#y' + i + '/when">See the units that fit ' + ic('go') + '</a>' : `<p>${n ? i === 5 ? `Next is ${L.list[up - 1][0]}. ${L.list[up - 1][4]}` : `Your class is up to lesson ${up}.` : 'Tick each lesson as you teach it, and the robot will keep your place on this computer.'}</p>${i === 5 ? '' : `<a class="btn" href="${L.at(up)}">${n ? 'Open' : 'Start with'} lesson ${up} ${ic('go')}</a>`}`; };
   keepPlace(); onTick($('#road'), keepPlace);
   if (DRONE[i]) { const D = lessonSet(i, true), box = $('#drone .road'), air = () => paintRoad(D, box); air(); onTick(box, air); }
   $('#print').onclick = () => { $$('details').forEach(d => d.open = true); print(); };
@@ -2093,21 +2185,16 @@ function skills(k) {
   $('.tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = STRANDS.find(s => s.k === b.dataset.s); $$('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); history.replaceState(null, '', '#skills/' + cur.k); paint(); };
 }
 
-/* ---------- Units and timing ---------- */
+/* ---------- Units that fit ---------- */
 function units() {
-  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Where robots fit your units</h1><p>Two good matches for every year at your campus, plus a drone idea in Year 5 or 6. Choose one per year. Teach the robot lessons first, then use the idea as the finish.</p></div><div id="cseg">${campusSeg()}</div><div id="pl"></div><p class="note">Terms come from the 2026 Programme of Inquiry, so check them against your 2027 planner. Units marked \"No term listed\" had no dates in the 2026 documents.</p></section>`;
-  let sel = null;
+  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Which units fit, and why</h1><p>A robot earns its place when it shows students something about the unit that paper cannot. Teach the robot lessons first, then finish inside one of these.</p></div><div id="cseg">${campusSeg()}</div><div id="pl"></div><p class="note">These matches are our judgement, made from the 2026 Programme of Inquiry. Check them, and the terms, against your 2027 planner. You know your unit best.</p></section>`;
   const paint = () => {
-    const fs = FITS.filter(f => f.c === campus); if (!fs.includes(sel)) sel = fs[0];
-    const span = f => f.t.length ? f.t : [5], lanes = r => { const L = []; return r.map(f => { let n = L.findIndex(u => !u.some(t => span(f).includes(t))); if (n < 0) { n = L.length; L.push([]); } L[n].push(...span(f)); return n; }); };
-    const cell = (f, y, row) => { const a = f.t.length ? f.t[0] + 1 : 6, n = f.t.length ? f.t[f.t.length - 1] - f.t[0] + 1 : 1; return `<button type="button" class="pu" data-f="${FITS.indexOf(f)}" aria-pressed="${f === sel}" style="${f.drone ? vars(DRONE) : vars(y)};grid-column:${a} / span ${n};grid-row:${row}">${f.title}<small>${unit(f.u).theme}</small></button>`; };
-    $('#pl').innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p><div class="plan"><div class="pg"><div class="pr h"><div>Year</div><div>Term 1</div><div>Term 2</div><div>Term 3</div><div>Term 4</div><div>No term listed</div></div>${YEARS.map((y, i) => { const r = fs.filter(f => f.y === i); if (!r.length) return ''; const ln = lanes(r), R = Math.max(...ln) + 1, rows = Math.max(2, R); return `<div class="pr" style="${vars(y)};--rows:${rows}"><a class="y" href="#y${i}" aria-label="${y.label}">${y.short}</a>${[2, 3, 4, 5, 6].map(c => `<span class="bgc" style="grid-column:${c}"></span>`).join('')}${r.map((f, n) => cell(f, y, R === 1 ? '1 / span 2' : ln[n] + 1)).join('')}</div>`; }).join('')}</div><aside class="det" aria-live="polite"></aside></div>
-    <div class="pl">${YEARS.map((y, i) => { const r = fs.filter(f => f.y === i); return r.length ? `<div style="${vars(y)}"><h3>${y.label}</h3>${r.map(f => fitCard(f, f.drone ? DRONE : y)).join('')}</div>` : ''; }).join('')}</div>`;
-    det();
+    const mine = FITS.filter(f => f.c === campus), slot = (y, t) => mine.filter(f => f.y === y && (t ? f.t.includes(t) : !f.t.length));
+    $('#pl').innerHTML = `<p class="pcamp">Timing for ${CAMPUS[campus]}, from the 2026 Programme of Inquiry.</p>
+    <div class="uyrs">${YEARS.map((y, i) => `<section class="uy" id="u${i}" style="${vars(y)}"><header><a href="#y${i}"><img src="${IMG['r' + i]}" alt=""><h2>${y.label}</h2><span>${y.robot}</span></a></header><div>${yearFits(i)}${mine.filter(f => f.y === i && f.drone).map(f => `<div class="udrone"><h3 class="leaveh">For CoDrone EDU</h3>${fitCard(f, DRONE, 1)}</div>`).join('')}</div></section>`).join('')}</div>
+    <div class="ucal"><h2>Across the year</h2><p>Use this to spot terms when two years want the same kit.</p><div class="gridw" tabindex="0" role="region" aria-label="Matches by term"><table class="all cal"><thead><tr><th>Year</th>${['Term 1', 'Term 2', 'Term 3', 'Term 4', 'No term listed'].map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${YEARS.map((y, i) => `<tr style="${vars(y)}"><td><a class="y" href="#y${i}/when" aria-label="${y.label}">${y.short}</a></td>${[1, 2, 3, 4, 0].map(t => `<td>${slot(i, t).map(f => `<p>${f.title}</p>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
   };
-  const det = () => { const y = YEARS[sel.y], dr = sel.drone, u = unit(sel.u), d = $('.det'); d.style.cssText = dr ? vars(DRONE) : vars(y); d.className = 'det' + (y.light || dr ? '' : ' on-dark'); d.innerHTML = `<div class="im"><img src="${IMG[dr ? 'r7' : 'r' + y.id]}" alt=""></div><div class="in"><h3>${sel.title}</h3><p class="when">${y.label}${dr ? ', CoDrone EDU' : ''}, ${sel.when}</p><p>${sel.idea}</p><p class="why">${u.theme}: ${u.ci}</p><a class="go" href="#y${y.id}${dr ? '/drone' : ''}">Open ${y.label}</a></div>`; };
   paint(); wireCampus($('#cseg'), paint);
-  $('#pl').onclick = e => { const b = e.target.closest('.pu'); if (!b) return; sel = FITS[+b.dataset.f]; $$('.pu').forEach(x => x.setAttribute('aria-pressed', x === b)); det(); };
 }
 
 /* ---------- Teaching well ---------- */
@@ -2126,13 +2213,14 @@ function draw(h) {
   const [a, b] = h.split('/');
   let t = 'Robotics, Prep to Year 6';
   const m = LESSON.exec(b || ''), set = m && /^y[0-6]$/.test(a) && lessonSet(+a[1], m[1] === 'flight');
-  if (set && set.list[m[2] - 1] && (m[1] === 'lesson' || DRONE[a[1]])) { lesson(+a[1], m[1] === 'flight', +m[2]); t = `${set.list[m[2] - 1][0]}, ${set.name}`; }
-  else if (/^y[0-6]$/.test(a)) { year(+a[1]); t = `${YEARS[+a[1]].label}: ${YEARS[+a[1]].robot}`; } else if (a === 'skills') { skills(b); t = 'Skills map'; } else if (a === 'units') { units(); t = 'Units and timing'; } else if (a === 'teaching') { teaching(); t = 'Teaching well'; } else home();
+  if (set && set.list[m[2] - 1] && (m[1] !== 'flight' || DRONE[a[1]])) { lesson(+a[1], m[1] === 'flight', +m[2]); t = `${set.list[m[2] - 1][0]}, ${set.name}`; }
+  else if (/^y[0-6]$/.test(a)) { year(+a[1]); t = `${YEARS[+a[1]].label}: ${YEARS[+a[1]].robot}`; } else if (a === 'skills') { skills(b); t = 'Skills map'; } else if (a === 'units') { units(); t = 'Units that fit'; } else if (a === 'teaching') { teaching(); t = 'Teaching well'; } else home();
   document.title = t === 'Robotics, Prep to Year 6' ? 'Wesley robotics guide' : t + ' | Wesley robotics guide';
   $$('[data-road]').forEach(x => ro.observe(x));
   $$('.top a').forEach(x => { const on = x.hash === '#' + a && a; on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
 }
 function go() {
+  const old = /^#y5\/lesson-(\d)/.exec(location.hash); if (old) { location.replace({ 1: '#y5/extra-1', 5: '#y5/extra-2', 6: '#y5/extra-3' }[old[1]] || '#y5/lessons'); return; }
   if (/^#y7/.test(location.hash)) { location.replace('#y5/drone'); return; }
   const h = location.hash.slice(1), [a, b] = h.split('/'), same = last !== null && pageOf(last) === pageOf(h), first = last === null;
   let landed = false;

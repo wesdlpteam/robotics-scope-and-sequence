@@ -184,21 +184,18 @@ const YEARS = [
     people: ['Ask who a machine might get wrong, and what a person should check.', 'Groups test with people who were not in their training set.']
   },
   lessons: [
-    ['Guess my rule', 'No robot yet. One group sorts picture cards by a secret rule. Another group works out the rule from the examples alone. Then try it with unfair examples.', 'Explain that a pattern depends on the examples you see.', 1],
-    ['Build it, start it', 'Build a small model and make it move when something happens, such as a key press or a colour.', 'Use an event to start a motor.'],
-    ['Keep count', 'Make a variable called score. Add one each time the sensor sees a chosen colour. Show it on screen.', 'Use a variable that changes while the code runs.'],
-    ['Train it', 'Use a lesson from LEGO\'s AI and Data unit. Strike a Pose is a good first one. Collect examples for each group, train the model and try it.', 'Train a model with clear, varied examples.'],
-    ['Break your own model', 'Try to fool it: new people, odd angles, different light. Record right and wrong in a table. Add what was missing and test again.', 'Use results to improve the training data.'],
-    ['Rule or example?', 'Design a helper for someone at school. Decide what should be a rule, what should be learned and where a person must check.', 'Justify when AI is, and is not, the right tool.']
+    ['Guess my rule', 'No robot yet. One group sorts picture cards by a secret rule. Another group works out the rule from the examples alone. Then try it with unfair examples.', 'Explain that a pattern depends on the examples you see.', 1, 'Teach it just before LEGO\'s AI & Data unit.'],
+    ['Break your own model', 'Try to fool it: new people, odd angles, different light. Record right and wrong in a table. Add what was missing and test again.', 'Use results to improve the training data.', 0, 'Teach it straight after Copy That.'],
+    ['Rule or example?', 'Design a helper for someone at school. Decide what should be a rule, what should be learned and where a person must check.', 'Justify when AI is, and is not, the right tool.', 0, 'Teach it last, before a unit project.']
   ],
   look: ['Builds and runs a model with support. Says AI \"just knows\".', 'Trains a model with varied examples, tests it with new ones and explains a mistake using the data.', 'Spots who or what is missing from the examples, and argues when a plain rule would be better.'],
   mix: [['The student thinks the AI understands what it sees.', 'Show it nonsense. It still gives an answer. \"What is it really matching?\"'], ['The student adds more of the same examples.', 'Ask: \"What kind of example have we never shown it?\"']],
   words: ['variable', 'event', 'train', 'example', 'pattern', 'fair'],
   groups: 'Groups of four, one kit. Builder, coder, tester, data keeper.',
-  before: ['Open the Coding Canvas on your school devices before the first lesson.', 'Students join with a PIN. They do not need an account.', 'Set out the first bag of parts in trays. There are 321 pieces in a kit.'],
+  before: ['Make a free LEGO account. All but one of these lessons ask you to log in. Students do not need an account.', 'Open the Coding Canvas on your school devices before the first lesson.', 'Each lesson has a PIN on its slides. Students type it in to open that lesson.', 'Set out the first bag of parts in trays. There are 321 pieces in a kit.'],
   care: 'LEGO says the AI runs on the device and no images are collected. Still, tell students and families what the camera is for.',
   alt: 'Students gather around a laptop and a LEGO model they have built', photoCredit: 'LEGO Education',
-  links: [['LEGO Computer Science & AI lessons', 'https://teach.legoeducation.com/en-au/computer-science'], ['LEGO Education', 'https://education.lego.com/en-au/']],
+  links: [['LEGO Computer Science & AI lessons', 'https://teach.legoeducation.com/en-au/computer-science/lessons'], ['LEGO Education', 'https://education.lego.com/en-au/']],
   ac: ['AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6D02']
 },
 {
@@ -235,6 +232,53 @@ const YEARS = [
 }
 ];
 
+// LEGO's own lessons for the Year 3 to 6 Computer Science & AI kit, checked on the Teacher Portal on 23 December 2026. Goals are in our words.
+// [name, page, goal, 1 if no computer is needed, 1 if it is on the short path]. The fifth in each unit is a design challenge of two 45-minute sessions.
+const LEGO = [
+  ['Basics', 'Break a job into steps, and see how the parts work together.', [
+    ['Castle Quest', 'castle-quest', 'Break a problem into steps and put them in order.', 1, 1],
+    ['Get the Gold', 'get-the-gold', 'Order the steps to finish a task.', 0, 1],
+    ['Choreograph with Colour', 'choreograph-with-color', 'Describe how the parts work together.', 1],
+    ['Dance Designer', 'dance-designer', 'Join the model and the code to make a sequence.', 0],
+    ['Island Explorers', 'island-explorers', 'Design a machine that takes something in and does something back.', 1]
+  ]],
+  ['Events', 'Make something happen when something else happens.', [
+    ['Bee-haviour', 'beehavior', 'Act out how an event works.', 1],
+    ['Buzz and Bloom', 'buzz-and-bloom', 'Use events to start different actions.', 0, 1],
+    ['Spin a Song', 'spin-a-song', 'Fix and code events for keys and colours.', 0],
+    ['Rhythm Rescue', 'rhythm-rescue', 'Find and fix problems in code.', 0],
+    ['Putt and Play', 'putt-and-play', 'Code with events and explain the choices.', 0]
+  ]],
+  ['Loops', 'Repeat code without writing it again.', [
+    ['Gold Patrol', 'gold-patrol', 'Use a forever loop.', 0, 1],
+    ['Dragon Defence', 'dragon-defense', 'Use a repeat loop.', 0],
+    ['Winning Waterslide', 'winning-waterslide', 'Fix and improve code that uses loops.', 0],
+    ['Slide Signal', 'slide-signal', 'Explain how parts of the code send messages to each other.', 0],
+    ['Sensory Symphony', 'sensory-symphony', 'Make a repeating rhythm that more people can enjoy.', 0]
+  ]],
+  ['Conditionals', 'Let the code choose what to do.', [
+    ['Secret Solver', 'secret-solver', 'Use a condition, and link it to keeping things secure.', 0, 1],
+    ['Password Problem', 'password-problem', 'Use if and then to make safer passwords.', 0],
+    ['Sailing to Safety', 'sailing-to-safety', 'Use if and then with the keyboard.', 0],
+    ['All Hands on Deck', 'all-hands-on-deck', 'Add an else to the code.', 0],
+    ['Ride Rush', 'ride-rush', 'Plan a bigger problem in smaller parts.', 0]
+  ]],
+  ['Variables', 'Store a number and change it as the code runs.', [
+    ['Space Scanner', 'space-scanner', 'Store a number and change it.', 0, 1],
+    ['Counting Creatures', 'counting-creatures', 'Use more than one variable and show the data.', 0],
+    ['Feed and Play', 'feed-and-play', 'Change and fix code that uses variables.', 0],
+    ['Happy Pet', 'happy-pet', 'Make a variable from scratch.', 0],
+    ['Dinner Decider', 'dinner-decider', 'Collect data and use feedback to improve.', 0]
+  ]],
+  ['AI & Data', 'Train a small AI model with examples.', [
+    ['Monster Maze', 'monster-maze', 'Use a model that is already trained to start events.', 0],
+    ['Monster Snack Time', 'monster-snack-time', 'Build code around a model that is already trained.', 0],
+    ['Strike a Pose', 'strike-a-pose', 'Train a model with your own poses.', 0, 1],
+    ['Copy That', 'copy-that', 'Train a model, then make it better.', 0, 1],
+    ['Story Studio', 'story-studio', 'Tell a story with AI, using examples the group collected.', 0]
+  ]]
+];
+
 // CoDrone EDU sits inside the Year 5 and Year 6 pages (droneSection in app.js).
 const DRONE = {
   robot: 'CoDrone EDU', bg: '#CBDAFF', ink: '#4F2759', deep: '#7CA3FF', tint: '#E8EEFF',
@@ -266,56 +310,109 @@ const DRONE = {
   links: [['CoDrone EDU', 'https://www.robolink.com/products/codrone-edu'], ['CASA drone rules', 'https://www.casa.gov.au/drones']]
 };
 
-// c: campus 0 Elsternwick, 1 Glen Waverley, 2 St Kilda Road. u: id in the school's unit list. t: terms. when: what the 2026 programme says.
+// Units where a robot helps with the unit's own questions. fit: good, or part when it only covers some of the unit (limit says what it leaves out).
+// c: campus 0 Elsternwick, 1 Glen Waverley, 2 St Kilda Road. u: id in units.json. t: terms. when: what the 2026 programme says.
 const FITS = [
-  { c: 0, y: 0, u: 0, t: [4], when: 'Term 4, and through the year', title: 'The story mat', idea: 'Children choose a story they know and place three pictures on the mat. Tale-Bot visits each one in order. Another group retells the story from the route alone.', best: 1 },
-  { c: 0, y: 0, u: 3, t: [3], when: 'Term 3', title: 'The busy bee', idea: 'Tale-Bot is a bee. Plan a path that visits three flowers and gets home to the hive. Talk about what happens if one flower disappears.' },
-  { c: 0, y: 1, u: 6, t: [], when: 'No term listed', title: 'Help is on the way', idea: 'Build a tile town with a hospital, a fire station and homes. indi is the service vehicle. Which road gets help there with the fewest turns?', best: 1 },
-  { c: 0, y: 1, u: 7, t: [], when: 'No term listed', title: 'Pattern roads', idea: 'Make a road from a repeating colour pattern. Read it, predict the shape it will draw on the floor, then roll it.' },
-  { c: 0, y: 2, u: 15, t: [2], when: 'Term 2, weeks 1 to 5', title: 'A trail of special places', idea: 'Draw a map of places that matter to your community. Ari follows the trail and slows down at each landmark while a child tells its story.', best: 1 },
-  { c: 0, y: 2, u: 13, t: [3], when: 'Term 3', title: 'Does it need a push?', idea: 'Use speed codes on a flat line and on a gentle slope. Time both and talk about what slows Ari down.' },
-  { c: 0, y: 3, u: 18, t: [1], when: 'Term 1, weeks 4 to 10', title: 'Rules a robot can follow', idea: 'Choose a school rule and write it as if, then, otherwise. Code it on Ari. Which rules are easy for a robot, and which ones need a person to judge?', best: 1 },
-  { c: 0, y: 3, u: 21, t: [2], when: 'Term 2, weeks 5 to 10', title: 'Explore the unknown', idea: 'Cover part of a floor map. Ari explores it with its distance sensor and stops when it finds something. Students add each discovery to the map.' },
-  { c: 0, y: 4, u: 25, t: [3], when: 'Term 3, weeks 1 to 5', title: 'One change at a time', idea: 'Use BOLT for a full fair test. Change the surface, the time or the speed, but only one. Present the graph, not the opinion.', best: 1 },
-  { c: 0, y: 4, u: 24, t: [3], when: 'Term 3, weeks 5 to 9', title: 'The connected city', idea: 'Each group codes one part of a transport network. All the BOLTs have to share the floor, so timing matters.' },
-  { c: 0, y: 5, u: 29, t: [1], when: 'Term 1', title: 'Who is it for?', idea: 'Train a model to sort messages or pictures by audience. Then look at who was left out of the examples and how that would change what people see.', best: 1 },
-  { c: 0, y: 5, u: 31, t: [3], when: 'Term 3', title: 'Design for the wild', idea: 'Build a LEGO device that responds to a natural hazard, such as a gate that closes when the sensor sees a warning colour.' },
-  { c: 0, y: 6, u: 37, t: [2], when: 'Term 2, weeks 6 to 10', title: 'Follow the energy', idea: 'Build a SPIKE machine that turns stored energy into movement. Measure how far it travels on the same stored energy when you change the gears or the load.', best: 1 },
-  { c: 0, y: 6, u: 36, t: [3, 4], when: 'Terms 3 and 4 in 2026. Check the Exhibition dates', title: 'A working prototype for Exhibition', idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who just wants to use a robot does not, yet.' },
-
-  { c: 1, y: 0, u: 43, t: [3], when: 'Term 3', title: 'Bumpy, smooth, slippery', idea: 'Run the same Tale-Bot code over carpet, card, foil and a towel. Count the squares it really moves. Which material changes the trip?', best: 1 },
-  { c: 1, y: 0, u: 46, t: [1], when: 'Term 1', title: 'Where do we go for that?', idea: 'Make a floor map of the school. Send Tale-Bot to the person who can help: lost hat, sore knee, new library book.' },
-  { c: 1, y: 1, u: 48, t: [2], when: 'Term 2, weeks 4 to 10', title: 'The bin truck run', idea: 'Lay a tile road that visits every house once. Change one street and see what happens to the whole system.', best: 1 },
-  { c: 1, y: 1, u: 49, t: [3], when: 'Term 3, weeks 1 to 4', title: 'Ramp it up', idea: 'Roll indi up and down ramps of different heights. Does the yellow tile still slow it enough?' },
-  { c: 1, y: 2, u: 54, t: [], when: 'No term listed', title: 'From start to finish', idea: 'Draw a process as an Ari map: milk to cheese, letter to letterbox. Each stop is a step. Take one out and explain why the system fails.', best: 1 },
-  { c: 1, y: 2, u: 53, t: [], when: 'No term listed', title: 'Choose your own ending', idea: 'Draw a story map with two junctions and different endings. Leave one junction without a code so Ari chooses. How does chance change a story?' },
-  { c: 1, y: 3, u: 64, t: [3], when: 'Term 3, weeks 3 to 9', title: 'Read the land', idea: 'Make a large map with symbols and a scale. Code Ari to travel between places, and use the scale to choose each distance.', best: 1 },
-  { c: 1, y: 3, u: 61, t: [4], when: 'Term 4, weeks 3 to 9', title: 'The helper we need', idea: 'Find a small annoyance at school. Code Ari as a helper that repeats a job and stops when someone is in the way.' },
-  { c: 1, y: 4, u: 70, t: [2], when: 'Term 2, weeks 1 to 5', title: 'Plot the voyage', idea: 'BOLT is the ship. Give it headings and times to cross a large map, then work out how far off course it drifted and why that mattered to real explorers.', best: 1 },
-  { c: 1, y: 4, u: 68, t: [3], when: 'Term 3, weeks 1 to 5', title: 'Which surface wins?', idea: 'Test paths made of different materials. Compare how well BOLT rolls on each, then weigh that up against what each material costs the planet.' },
-  { c: 1, y: 5, u: 72, t: [3], when: 'Term 3, weeks 1 to 9', title: 'Made for you', idea: 'Interview a younger student and build a LEGO helper for them. Decide which parts follow rules and which parts learn from examples.', best: 1 },
-  { c: 1, y: 5, u: 74, t: [1, 2, 3, 4], when: 'All year', title: 'Teach it to sort', idea: 'Train a model to tell two materials or living things apart. Test it in bright light and dim light. What was it really looking at?' },
-  { c: 1, y: 6, u: 80, t: [4], when: 'Term 4', title: 'Prove me wrong', idea: 'One group publishes a claim about their SPIKE robot. A second group repeats the test and tries to disprove it. Compare the data.', best: 1 },
-  { c: 1, y: 6, u: 81, t: [1], when: 'Term 1, weeks 4 to 9', title: 'The sorting line', idea: 'Build a machine that sorts packaging by colour or size. Use it to open up the question of what should have been bought in the first place.' },
-
-  { c: 2, y: 0, u: 85, t: [1], when: 'Term 1', title: 'A day on the job', idea: 'Tale-Bot is a postie, a nurse or a crossing supervisor. Children plan the stops in the right order for that job.', best: 1 },
-  { c: 2, y: 0, u: 87, t: [3], when: 'Term 3', title: 'Clean up the creek', idea: 'Put pictures of rubbish on a creek mat. Plan a path that collects all of it without driving over the animals.' },
-  { c: 2, y: 1, u: 95, t: [1, 2, 3, 4], when: 'All year', title: 'Make a game of it', idea: 'Design a floor game where indi is the playing piece and the tiles are the moves. Teach another class to play. What did you learn about taking turns?', best: 1 },
-  { c: 2, y: 1, u: 91, t: [4], when: 'Term 4', title: 'Farm to lunchbox', idea: 'Lay a road from the paddock to the factory to the shop to home. indi carries the product and the group explains each stop.' },
-  { c: 2, y: 2, u: 100, t: [2], when: 'Term 2', title: 'The journey map', idea: 'Draw a real or imagined journey for Ari with a hard choice at each junction. Children explain what each turn would have cost the traveller.', best: 1 },
-  { c: 2, y: 2, u: 97, t: [4], when: 'Term 4', title: 'Safe crossing', idea: 'Draw a road through an animal habitat. Use slow codes near the crossings. Is a slow code enough, or should the road move?' },
-  { c: 2, y: 3, u: 106, t: [3], when: 'Term 3', title: 'The city that thinks', idea: 'Each group builds a block of a floor city. Ari patrols the streets and stops for things in the way. Plan where the hospital, parks and homes should go, and why.', best: 1 },
-  { c: 2, y: 3, u: 102, t: [1], when: 'Term 1', title: 'Say it without words', idea: 'Code Ari to send a message with light, sound and movement. Try it on someone who has not seen the code. What did they understand?' },
-  { c: 2, y: 4, u: 112, t: [3], when: 'Term 3, first half', title: 'Navigate by numbers', idea: 'Cross a floor map using headings and times only. Compare the planned route with the real one, as an explorer\'s log would.', best: 1 },
-  { c: 2, y: 4, u: 110, t: [2], when: 'Term 2, second half', title: 'Will it hold?', idea: 'Build a bridge or a tunnel for BOLT. Drive over it at three speeds, record what moves and strengthen the weak point.' },
-  { c: 2, y: 5, u: 114, t: [1], when: 'Term 1', title: 'Whose normal?', idea: 'Train a model with a narrow set of examples, then test it on everyone. Link what happens to the way stereotypes work in people.', best: 1 },
-  { c: 2, y: 5, u: 116, t: [3], when: 'Term 3', title: 'Invent the next one', idea: 'Choose an old invention and build the LEGO version that today\'s user needs. Explain what changed: the need, the materials or the technology.' },
-  { c: 2, y: 6, u: 122, t: [1, 2], when: 'End of Term 1 into Term 2', title: 'A machine that keeps time', idea: 'Build a SPIKE model of the Earth and Moon. Use variables for the speed of each turn, then check the model against real data.', best: 1 },
-  { c: 2, y: 6, u: 123, t: [2], when: 'Term 2, second half', title: 'Nature\'s alarm', idea: 'Build a monitor that warns when something is out of balance, such as a bin that is nearly full. Set the limit using real readings.' },
-
-  { c: 0, y: 6, drone: 1, u: 38, t: [2], when: 'Term 2, weeks 1 to 5', title: 'Drone: view from above', idea: 'Make a floor map of a local place. Fly over it, hover at three points and describe how people have changed the land.' },
-  { c: 1, y: 5, drone: 1, u: 75, t: [2], when: 'Term 2', title: 'Drone: view from above', idea: 'Make a floor map of a local place. Fly over it, hover at three points and describe how people have changed the land.' },
-  { c: 2, y: 5, drone: 1, u: 117, t: [2], when: 'Term 2, first half', title: 'Drone: view from above', idea: 'Make a floor map of a local place. Fly over it, hover at three points and describe how people have changed the land.' }
+  { c: 0, y: 1, u: 7, t: [], when: 'No term listed', fit: 'good', title: 'Pattern roads',
+    why: 'A repeating colour pattern becomes a path on the floor. Children can read the pattern, predict the shape and see whether they were right.',
+    idea: 'Make a road from a repeating colour pattern. Read it, predict the shape it will draw on the floor, then roll it.' },
+  { c: 0, y: 2, u: 13, t: [3], when: 'Term 3', fit: 'part', title: 'Does it need a push?',
+    why: 'Children can run the same robot on a flat surface and a slope, time both and talk about the forces at work.', limit: 'It tests one powered robot. The laws of motion need other examples too.',
+    idea: 'Use speed codes on a flat line and on a gentle slope. Time both and talk about what slows Ari down.' },
+  { c: 0, y: 4, u: 25, t: [3], when: 'Term 3, weeks 1 to 5', fit: 'good', title: 'One change at a time',
+    why: 'BOLT gives students real measurements to graph and argue about, which is what the unit asks them to do with evidence.',
+    idea: 'Use BOLT for a full fair test. Change the surface, the time or the speed, but only one. Present the graph, not the opinion.' },
+  { c: 0, y: 4, u: 24, t: [3], when: 'Term 3, weeks 5 to 9', fit: 'good', title: 'The connected city',
+    why: 'Sharing one floor shows how a change in one part of a system holds up the rest. Students can time it, change it and time it again.',
+    idea: 'Each group codes one part of a transport network. All the BOLTs have to share the floor, so timing matters.' },
+  { c: 0, y: 5, u: 31, t: [3], when: 'Term 3', fit: 'good', title: 'Design for the wild',
+    why: 'Students take a design through building, testing and changing it, and the test tells them if it works.',
+    idea: 'Build a LEGO device that responds to a natural hazard, such as a gate that closes when the sensor sees a warning colour.' },
+  { c: 0, y: 6, u: 37, t: [2], when: 'Term 2, weeks 6 to 10', fit: 'good', title: 'Follow the energy',
+    why: 'Students can see stored energy turn into movement, then measure what a heavier load does to it.',
+    idea: 'Build a SPIKE machine that turns stored energy into movement. Measure how far it travels on the same stored energy when you change the gears or the load.' },
+  { c: 0, y: 6, u: 36, t: [3, 4], when: 'Terms 3 and 4 in 2026. Check the Exhibition dates', fit: 'part', title: 'A working prototype for Exhibition',
+    why: 'It fits when a student\'s issue needs something built and tested for a real person. Most will not, and that is fine.',
+    idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who just wants to use a robot does not, yet.' },
+  { c: 1, y: 0, u: 43, t: [3], when: 'Term 3', fit: 'good', title: 'Bumpy, smooth, slippery',
+    why: 'The code stays the same and only the surface changes, so children can see what the material does to the movement.',
+    idea: 'Run the same Tale-Bot code over carpet, card, foil and a towel. Count the squares it really moves. Which material changes the trip?' },
+  { c: 1, y: 1, u: 48, t: [2], when: 'Term 2, weeks 4 to 10', fit: 'part', title: 'The bin truck run',
+    why: 'One changed street affects every stop after it, so children can see that the parts of a system depend on each other.', limit: 'It leaves out the people who make a community work.',
+    idea: 'Lay a tile road that visits every house once. Change one street and see what happens to the whole system.' },
+  { c: 1, y: 1, u: 49, t: [3], when: 'Term 3, weeks 1 to 4', fit: 'good', title: 'Ramp it up',
+    why: 'Children can change the height of a ramp, predict what will happen and check it with a moving object.',
+    idea: 'Roll indi up and down ramps of different heights. Does the yellow tile still slow it enough?' },
+  { c: 1, y: 3, u: 61, t: [4], when: 'Term 4, weeks 3 to 9', fit: 'good', title: 'The helper we need',
+    why: 'Students start with a real need, build something that answers it and find out whether it helps.',
+    idea: 'Find a small annoyance at school. Code Ari as a helper that repeats a job and stops when someone is in the way.' },
+  { c: 1, y: 4, u: 70, t: [2], when: 'Term 2, weeks 1 to 5', fit: 'part', title: 'Plot the voyage',
+    why: 'Small errors in heading and time add up to a missed landing, which shows why finding the way was so hard for explorers.', limit: 'It leaves out why people explored and what happened because of it.',
+    idea: 'BOLT is the ship. Give it headings and times to cross a large map, then work out how far off course it drifted and why that mattered to real explorers.' },
+  { c: 1, y: 4, u: 68, t: [3], when: 'Term 3, weeks 1 to 5', fit: 'part', title: 'Which surface wins?',
+    why: 'Students measure how each material behaves in use, so they know what each one is good for before they weigh up its cost to nature.', limit: 'The robot cannot show harm to the natural world. That needs other evidence.',
+    idea: 'Test paths made of different materials. Compare how well BOLT rolls on each, then weigh that up against what each material costs the planet.' },
+  { c: 1, y: 5, u: 72, t: [3], when: 'Term 3, weeks 1 to 9', fit: 'good', title: 'Made for you',
+    why: 'There is a real person to design for, and a working model to test with them.',
+    idea: 'Interview a younger student and build a LEGO helper for them. Decide which parts follow rules and which parts learn from examples.' },
+  { c: 1, y: 5, u: 74, t: [1, 2, 3, 4], when: 'All year', fit: 'part', title: 'Can it see in the dark?',
+    why: 'The unit looks at how light is used in science and technology. Students can test how much a sensor and a camera depend on it.', limit: 'It leaves out living things, weathering and erosion.',
+    idea: 'Code the colour sensor and a pose model from LEGO\'s AI lessons. Try both in bright light, then in dim light. Which one copes, and what does each one need light for?' },
+  { c: 1, y: 6, u: 80, t: [4], when: 'Term 4', fit: 'good', title: 'Prove me wrong',
+    why: 'The unit is about testing claims. A robot can repeat a test closely enough for another group to check it.',
+    idea: 'One group publishes a claim about their SPIKE robot. A second group repeats the test and tries to disprove it. Compare the data.' },
+  { c: 2, y: 2, u: 97, t: [4], when: 'Term 4', fit: 'part', title: 'Safe crossing',
+    why: 'Children can test how speed and road rules change the traffic through a habitat.', limit: 'It cannot show how real animals respond.',
+    idea: 'Draw a road through an animal habitat. Use slow codes near the crossings. Is a slow code enough, or should the road move?' },
+  { c: 2, y: 3, u: 106, t: [3], when: 'Term 3', fit: 'part', title: 'The city that thinks',
+    why: 'A blocked street shows how a city\'s layout decides who can reach a hospital or a park.', limit: 'It leaves out how cities grow over time.',
+    idea: 'Each group builds a block of a floor city. Ari patrols the streets and stops for things in the way. Plan where the hospital, parks and homes should go, and why.' },
+  { c: 2, y: 3, u: 102, t: [1], when: 'Term 1', fit: 'part', title: 'Say it without words',
+    why: 'Children can send a message with only light, sound and movement, then find out what people understood.', limit: 'It leaves out spoken and written language.',
+    idea: 'Code Ari to send a message with light, sound and movement. Try it on someone who has not seen the code. What did they understand?' },
+  { c: 2, y: 4, u: 110, t: [2], when: 'Term 2, second half', fit: 'good', title: 'Will it hold?',
+    why: 'BOLT is a moving load that students can repeat at the same speed, so they can tell whether a stronger bridge really is stronger.',
+    idea: 'Build a bridge for BOLT. Drive over it at three speeds and record what moves. Strengthen the weak point, then run the same three tests again.' },
+  { c: 2, y: 5, u: 116, t: [3], when: 'Term 3', fit: 'good', title: 'Invent the next one',
+    why: 'Students redesign an invention for a need people have now, then test whether it meets that need.',
+    idea: 'Choose an old invention and build the LEGO version that today\'s user needs. Explain what changed: the need, the materials or the technology.' },
+  { c: 2, y: 6, u: 122, t: [1, 2], when: 'End of Term 1 into Term 2', fit: 'part', title: 'A machine that keeps time',
+    why: 'A moving model lets students set the timing of the Earth and Moon and compare it with real data.', limit: 'It leaves out how different cultures understand the sky, and it does not explain tides or seasons.',
+    idea: 'Build a SPIKE model of the Earth and Moon. Use variables for the speed of each turn, then check the model against real data.' },
+  { c: 2, y: 6, u: 123, t: [2], when: 'Term 2, second half', fit: 'part', title: 'Nature\'s alarm',
+    why: 'Students use real readings to decide when a warning should go off, then ask whether a warning changes what people do.', limit: 'It cannot measure the health of an ecosystem.',
+    idea: 'Build a monitor that warns when something is out of balance, such as a bin that is nearly full. Set the limit using real readings.' },
+  { c: 0, y: 5, drone: 1, u: 31, t: [3], when: 'Term 3', fit: 'part', title: 'Drone: the flood route',
+    why: 'Crews design a flight path, test it and use what they measured to improve it.', limit: 'It does not show what a drone could do in a real flood.',
+    idea: 'Tape a flooded area onto the floor between two landing pads. Crews plan a flight across it, predict where the drone will land, measure how close they came, change one distance and try again.' },
+  { c: 1, y: 6, drone: 1, u: 80, t: [4], when: 'Term 4', fit: 'good', title: 'Drone: test the claim',
+    why: 'Crews test a claim with repeated flights, change only one thing and let the measurements decide.',
+    idea: 'The claim: longer flights land further from the target. Choose two safe distances and fly each one three times. Measure every landing. Do the results back the claim?' },
+  { c: 2, y: 5, drone: 1, u: 116, t: [3], when: 'Term 3', fit: 'part', title: 'Drone: no ladder needed',
+    why: 'Crews design for a real need, checking high places without climbing, and test whether their flight does the job.', limit: 'It leaves out the history of inventions and the global goals.',
+    idea: 'Mark three points at different heights that someone might need a ladder to check. Crews code a flight that hovers at each one, compare the height readings with the plan and change one thing.' }
+];
+// Units we looked at where the robot would only be decoration, and why.
+const LEAVE = [
+  { c: 0, y: 0, u: 0, why: 'Children can put pictures in order and retell the story on paper. The robot adds movement, but nothing about how stories are shared.' },
+  { c: 0, y: 0, u: 3, why: 'The unit is about what living things do in nature. Garden time and close looking will teach more than a route on a mat.' },
+  { c: 0, y: 1, u: 6, why: 'Children need to meet the people behind local services. A route to the hospital works just as well on paper.' },
+  { c: 0, y: 2, u: 15, why: 'The stories and the places matter here. A paper map and someone to tell the story do the whole job.' },
+  { c: 0, y: 3, u: 18, why: 'Rules, rights and responsibilities are about people and judgement. Children can discuss them without any code.' },
+  { c: 0, y: 3, u: 21, why: 'The unit asks why people explore and what changed because of it. Finding an object under a sheet does not help answer that.' },
+  { c: 0, y: 5, u: 29, why: 'Students need to look closely at real messages and who they are aimed at. Sorting examples works on paper.' },
+  { c: 1, y: 0, u: 46, why: 'Children learn who helps them by walking around the school and meeting them.' },
+  { c: 1, y: 2, u: 54, why: 'Picture cards show what happens when a step goes missing, and they are quicker to change than a robot\'s path.' },
+  { c: 1, y: 2, u: 53, why: 'The unit is about how words, pictures and other methods carry meaning. A paper story map can branch just as well.' },
+  { c: 1, y: 3, u: 64, why: 'The unit is about how people see and value places, including First Nations connections to Country. Driving across a map does not help with that.' },
+  { c: 1, y: 6, u: 81, why: 'The questions are about what we buy and who it affects. Sorting packages with a machine does not answer them.' },
+  { c: 2, y: 0, u: 85, why: 'Children learn more from talking to the people who do these jobs. Picture cards cover the order of a day.' },
+  { c: 2, y: 0, u: 87, why: 'A real clean-up, or a look at a real creek, teaches this better than a robot on a mat.' },
+  { c: 2, y: 1, u: 95, why: 'The unit is about feelings, friends and fairness in games. Any good game will bring those out.' },
+  { c: 2, y: 1, u: 91, why: 'A picture path from farm to shop shows the same steps, with more time to talk about each one.' },
+  { c: 2, y: 2, u: 100, why: 'The unit is about what people learn from their journeys. Stories and conversation do that better than a drawn road.' },
+  { c: 2, y: 4, u: 112, why: 'The big questions are why people explored and what it meant for the people already there. Steering BOLT does not help with those.' },
+  { c: 2, y: 5, u: 114, why: 'Unfair examples in AI make a good comparison, but the unit is about people. Keep it for a conversation, and teach the AI lessons on their own.' }
 ];
 const CAMPUS = ['Elsternwick', 'Glen Waverley', 'St Kilda Road'];
 
@@ -343,7 +440,7 @@ const CHECKS = [
   ['CoDrone EDU', 'Agree on who approves flying at each campus, and check the current CASA rules. Nothing leaves the ground until that is in writing.', 1],
   ['Tale-Bot Pro', 'Our details come from shop listings because the maker\'s guide was not available. When the first one arrives, check that one step matches your mat and that turns are a clean quarter turn.'],
   ['BOLT', 'Sphero now sells BOLT+ in place of the original. Both suit this sequence, but the charging cases are different, so do not mix them.'],
-  ['Time with the robots', 'Six lessons fill about half a term. If campuses share kits, use the Units page to spot years that clash.']
+  ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, use the Units page to spot years that clash.']
 ];
 
 const AC = {

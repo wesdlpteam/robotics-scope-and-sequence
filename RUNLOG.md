@@ -19,3 +19,12 @@
 | 48 full lesson plans, lesson pages, board with timer, "taught" ticks, "One trip, seven ways to say it" on home | Claude (lead) | Opus 5.6 | Every plan adds to 45 minutes. All 285 board slides at 8 screen sizes, no text on a robot, nothing cut off. Overlaps compared with the live version at 8 sizes: none new. Contrast on all new parts. Timer, ticks, keys, bad links, blocked and broken storage, reduced motion. All 48 plans print on one A4 page | Look and identity kept |
 | Code and content review | Codex | gpt-6.3-astra / medium, read-only | 13 findings, all accepted and fixed, each fix retested | Safety list now on every flying lesson, emergency stop taught in Ground school, blindfold-style demo in Year 3 lesson 5 replaced, Year 3 code on home now checks for obstacles inside the loop, timer after laptop sleep, two open tabs, screen reader names |
 | CoDrone EDU stop procedure | web-fetch helper | read-only | Maker page for the JROTC edition only | Buttons for the school's model not confirmed, so the plan sends teachers to the controller guide |
+
+## 2026-12-23 (branch `units-and-lego`, includes `research-wording`)
+
+| Task | Who | Model / effort | Checked | Notes |
+|---|---|---|---|---|
+| "Units that fit, and why" page and year sections | Claude (lead) | Opus 5.6 | 1440, 1024, 768 and 390 wide, all campuses: no sideways scroll, nothing cut off, no errors | Replaces the planned lesson maker. Starting point was its AI run on every unit, then rewritten by Claude. 19 forced matches moved to "Leave the robot out". Drone map ideas replaced |
+| LEGO's 30 lessons as the main Year 5 course | Claude (lead) | Opus 5.6 | Names, goals, lengths and links read on LEGO's Teacher Portal | Three of our lessons that repeated LEGO's removed, three kept as extras. The eight-lesson short path is ours, not LEGO's |
+| Code and content review | Codex | gpt-6.3-astra / medium, read-only | 10 findings, all accepted and fixed, retested | Old Year 5 links and ticks carry over, partial fits say so, bridge test repeats after the fix |
+| Print | Claude (lead) | Opus 5.6 | Units page 5 A4 pages, Year 5 8 pages, one lesson 1 page | Units page first hung the browser when printed. Fixed with a simpler print layout |

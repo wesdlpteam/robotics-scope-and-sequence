@@ -1,12 +1,14 @@
 // One lesson on its own page, and the same lesson on the classroom board. Plans come from lessons.js.
-const LESSON = /^(lesson|flight)-([1-9])$/;
+// Year 5 calls its own lessons extras, because LEGO's lessons are the main course there.
+const LESSON = /^(lesson|flight|extra)-([1-9])$/;
 const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 /* Which lessons this class has done. Kept in this browser only, so the page must work without it. */
 const TKEY = 'wes-robot-taught'; let memo = {};
-const tidy = o => { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const k in o) if (Array.isArray(o[k])) r[k] = [...new Set(o[k].filter(n => Number.isInteger(n) && n > 0 && n < 10))].sort(); return r; };
+const tidy = o => { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const k in o) if (Array.isArray(o[k])) r[k] = [...new Set(o[k].filter(n => Number.isInteger(n) && n > 0 && n < 31))].sort(); return r; };
 // Read the saved copy every time, so two open tabs do not wipe each other's ticks. If saving is blocked, memo carries on until the page closes.
-const taughtAll = () => { const s = store.get(TKEY); if (s) { try { memo = tidy(JSON.parse(s)); } catch { memo = {}; } } return memo; };
+// Year 5 had six lessons of ours until December 2026, so old y5 ticks carry over to the three we kept.
+const taughtAll = () => { const s = store.get(TKEY); if (s) { try { memo = tidy(JSON.parse(s)); if (memo.y5 && !memo.y5own) memo.y5own = [1, 5, 6].flatMap((o, k) => memo.y5.includes(o) ? [k + 1] : []); } catch { memo = {}; } } return memo; };
 const taught = k => taughtAll()[k] || [];
 function setTaught(k, n, on) { const s = new Set(taught(k)); on ? s.add(n) : s.delete(n); memo[k] = [...s].sort(); store.set(TKEY, JSON.stringify(memo)); }
 const upTo = (k, len) => { for (let n = 1; n <= len; n++) if (!taught(k).includes(n)) return n; return len + 1; };
@@ -15,20 +17,21 @@ const upTo = (k, len) => { for (let n = 1; n <= len; n++) if (!taught(k).include
 function lessonSet(i, flight) {
   const y = YEARS[i], d = flight && DRONE[i];
   return d ? { key: 'd' + i, list: d.lessons, plans: PLANS['d' + i], y: DRONE, dark: false, lb: DRONE.bg, lf: DRONE.ink, img: IMG.r7, robot: DRONE.robot, road: 8, words: DRONE.words, at: n => `#y${i}/flight-${n}`, back: `#y${i}/drone`, all: `All ${d.lessons.length === 3 ? 'three' : d.lessons.length} drone lessons`, when: `#y${i}/drone`, name: y.label, what: 'drone lesson' }
-    : { key: 'y' + i, list: y.lessons, plans: PLANS[i], y, dark: !y.light, lb: y.light ? y.bg : y.deep, lf: y.light ? y.ink : '#fff', img: IMG['r' + i], robot: y.robot, road: i, words: y.words, at: n => `#y${i}/lesson-${n}`, back: `#y${i}/lessons`, all: `All six ${y.label} lessons`, when: `#y${i}/when`, name: y.label, what: 'lesson' };
+    : { key: i === 5 ? 'y5own' : 'y' + i, list: y.lessons, plans: PLANS[i], y, dark: !y.light, lb: y.light ? y.bg : y.deep, lf: y.light ? y.ink : '#fff', img: IMG['r' + i], robot: y.robot, road: i, words: y.words, at: n => `#y${i}/${i === 5 ? 'extra' : 'lesson'}-${n}`, back: i === 5 ? '#y5/extras' : `#y${i}/lessons`, all: i === 5 ? 'All three Year 5 extras' : `All ${COUNT[y.lessons.length].toLowerCase()} ${y.label} lessons`, when: `#y${i}/when`, name: y.label, what: 'lesson' };
 }
+const COUNT = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 const look = L => vars(L.y) + `;--lb:${L.lb};--lf:${L.lf}`;
 const tickBox = (k, n, name) => `<label class="done"><input type="checkbox" data-done="${k}:${n}" ${taught(k).includes(n) ? 'checked' : ''}><span>Taught<span class="sr">: ${name}</span></span></label>`;
 
 function lesson(i, flight, n) {
   const L = lessonSet(i, flight), l = L.list[n - 1], P = L.plans[n - 1], N = L.list.length, dark = L.dark ? ' on-dark' : '';
   const side = (m, k) => { const o = L.list[m - 1]; return o ? `<a href="${L.at(m)}" class="${k}"><span>${k === 'nx' ? 'Next' : 'Before this'}: ${L.what} ${m}</span><b>${o[0]}</b></a>` : ''; };
-  const best = !flight && n === N ? FITS.filter(f => f.c === campus && f.y === i && !f.drone).sort((a, b) => (b.best || 0) - (a.best || 0))[0] : null;
+  const best = !flight && n === N ? FITS.filter(f => f.c === campus && f.y === i && !f.drone).sort((a, b) => (b.fit === 'good') - (a.fit === 'good'))[0] : null;
   app.innerHTML = `<div class="lpage" style="${look(L)}">
   <section class="lhero${dark}"><div class="lh"><div>
       <a class="backto" href="${L.back}">${ic('back')}${L.all}</a>
       <h1>${l[0]}</h1><p class="yr">${L.name}, ${L.what} ${n} of ${N}, ${l[3] ? `no ${flight ? 'drone' : 'robot'} needed` : 'with ' + L.robot}</p>
-      <p class="idea">Students can ${lower(l[2])}</p>
+      <p class="idea">Students can ${lower(l[2])}</p>${l[4] ? `<p class="idea">${l[4]}</p>` : ''}
       <div class="acts"><button type="button" class="btn" data-board="0">Show it on the board ${ic('play')}</button><button type="button" class="btn line" id="print">Print this plan ${ic('print')}</button>${tickBox(L.key, n, l[0])}</div></div>
     <div class="ready"><h2>Have ready</h2><ul>${P.need.map(x => `<li>${ic('tick')}${x}</li>`).join('')}</ul></div></div>
     <nav class="stops" aria-label="${L.all}" style="--n:${N}">${roadBox(L.road, 'srl')}<img class="rob" src="${L.img}" alt="" style="--at:${n}">
@@ -38,7 +41,7 @@ function lesson(i, flight, n) {
     <ol class="mins">${P.steps.map((s, k) => `<li><p class="m"><b>${s[0]}</b> min</p><div class="tx"><h3>${s[1]}</h3><p>${s[2]}</p></div><button type="button" class="slide1${dark}" data-board="${k + 1}" aria-label="Show on the board: ${s[3].replace(/"/g, '&quot;')}"><span>${s[3]}</span></button></li>`).join('')}</ol></div></section>
   <section class="roam"><div class="wrap"><h2>While they work</h2><div class="r3"><div><h3>Ask every group</h3><p class="q">${P.ask}</p></div><div><h3>If they are stuck</h3><p>${P.stuck}</p></div><div><h3>If they are ready for more</h3><p>${P.more}</p></div></div>
     <p class="kw"><b>Words to use out loud</b>${L.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
-  ${best ? `<section class="wrap fitin"><h2>Finish inside a unit</h2><p>At ${CAMPUS[campus]}, <b>${best.title}</b> fits ${unit(best.u).theme}. ${best.idea}</p><p><a class="btn line" href="${L.when}">See when to teach it ${ic('go')}</a></p></section>` : ''}
+  ${best ? `<section class="wrap fitin"><h2>Finish inside a unit</h2><p>At ${CAMPUS[campus]}, <b>${best.title}</b> fits ${best.fit === 'good' ? 'the unit' : 'part of the unit'} "${unit(best.u).ci.replace(/\.$/, '')}". ${best.why} ${best.idea}${best.limit ? ' <b>What it leaves out.</b> ' + best.limit : ''}</p><p><a class="btn line" href="${L.when}">See the units that fit ${ic('go')}</a></p></section>` : ''}
   <nav class="lnext${dark}" aria-label="Other lessons">${side(n - 1, 'pv')}${side(n + 1, 'nx') || `<a href="${L.back}" class="nx"><span>That was the last one</span><b>Back to ${L.name}</b></a>`}</nav></div>`;
   $('#print').onclick = () => print();
   $$('[data-board]').forEach(b => b.onclick = () => openBoard(L, n, +b.dataset.board, b));
