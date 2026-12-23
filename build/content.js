@@ -313,12 +313,18 @@ const DRONE = {
 // Units where a robot helps with the unit's own questions. fit: good, or part when it only covers some of the unit (limit says what it leaves out).
 // c: campus 0 Elsternwick, 1 Glen Waverley, 2 St Kilda Road. u: id in units.json. t: terms. when: what the 2026 programme says.
 const FITS = [
+  { c: 0, y: 0, u: 2, t: [], when: 'No term listed', fit: 'good', title: 'Test the trip',
+    why: 'Children can predict, test, count and test again. That is the method scientists use, and the squares on the mat show what happened.',
+    idea: 'Which goes further, two forward presses or four? Predict first. Run both from the same start and count the squares. Then run them again. Did the same thing happen?' },
   { c: 0, y: 1, u: 7, t: [], when: 'No term listed', fit: 'good', title: 'Pattern roads',
     why: 'A repeating colour pattern becomes a path on the floor. Children can read the pattern, predict the shape and see whether they were right.',
     idea: 'Make a road from a repeating colour pattern. Read it, predict the shape it will draw on the floor, then roll it.' },
   { c: 0, y: 2, u: 13, t: [3], when: 'Term 3', fit: 'part', title: 'Does it need a push?',
     why: 'Children can run the same robot on a flat surface and a slope, time both and talk about the forces at work.', limit: 'It tests one powered robot. The laws of motion need other examples too.',
     idea: 'Use speed codes on a flat line and on a gentle slope. Time both and talk about what slows Ari down.' },
+  { c: 0, y: 3, u: 19, t: [3], when: 'Term 3', fit: 'part', title: 'Test the stopping gap',
+    why: 'Students can check a claim about Ari the way a scientist would, by measuring the same thing more than once.', limit: 'It leaves out how scientific discoveries change what people do.',
+    idea: 'Code Ari to stop before a box. Predict the gap, run Ari from the same line three times and measure each one. What can you say for sure, and what would you test next?' },
   { c: 0, y: 4, u: 25, t: [3], when: 'Term 3, weeks 1 to 5', fit: 'good', title: 'One change at a time',
     why: 'BOLT gives students real measurements to graph and argue about, which is what the unit asks them to do with evidence.',
     idea: 'Use BOLT for a full fair test. Change the surface, the time or the speed, but only one. Present the graph, not the opinion.' },
@@ -343,6 +349,9 @@ const FITS = [
   { c: 1, y: 1, u: 49, t: [3], when: 'Term 3, weeks 1 to 4', fit: 'good', title: 'Ramp it up',
     why: 'Children can change the height of a ramp, predict what will happen and check it with a moving object.',
     idea: 'Roll indi up and down ramps of different heights. Does the yellow tile still slow it enough?' },
+  { c: 1, y: 3, u: 60, t: [1], when: 'Term 1, weeks 5 to 9', fit: 'part', title: 'Ari has something to say',
+    why: 'Students use code to express an idea, then find out whether other people understand it.', limit: 'It leaves out how texts and images work together.',
+    idea: 'Code Ari to send a message using only movement, light and sound. Another pair says what they think it means. Change one thing and try again. This unit comes early in the year, so keep the code short.' },
   { c: 1, y: 3, u: 61, t: [4], when: 'Term 4, weeks 3 to 9', fit: 'good', title: 'The helper we need',
     why: 'Students start with a real need, build something that answers it and find out whether it helps.',
     idea: 'Find a small annoyance at school. Code Ari as a helper that repeats a job and stops when someone is in the way.' },

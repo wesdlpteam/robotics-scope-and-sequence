@@ -5,6 +5,11 @@
   "ci": "Stories are shared in different ways."
  },
  {
+  "id": 2,
+  "theme": "How the World Works",
+  "ci": "Scientists follow a method to discover new things."
+ },
+ {
   "id": 3,
   "theme": "Sharing the Planet",
   "ci": "Living things share our world and have an important role in nature."
@@ -33,6 +38,11 @@
   "id": 18,
   "theme": "How We Organise Ourselves",
   "ci": "The rights and responsibilities of citizens are determined by the rules and laws of a community."
+ },
+ {
+  "id": 19,
+  "theme": "How the World Works",
+  "ci": "Humans use their understanding of scientific principles to take action."
  },
  {
   "id": 21,
@@ -103,6 +113,11 @@
   "id": 54,
   "theme": "How We Organise Ourselves",
   "ci": "A sequence of processes enables a system to function."
+ },
+ {
+  "id": 60,
+  "theme": "How We Express Ourselves",
+  "ci": "Creativity allows people to express their understanding of the world."
  },
  {
   "id": 61,
