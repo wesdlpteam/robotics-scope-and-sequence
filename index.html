@@ -310,6 +310,12 @@ details.cur[open] summary svg { rotate: 180deg; }
 .tabs button:hover { background: #4f275914; }
 .tabs button[aria-pressed="true"] { background: var(--purple); color: #fff; }
 .ask { font: 800 clamp(20px, 1.9vw, 27px)/1.3 var(--disp); color: var(--ink); margin: 22px 0 0; }
+.film { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px clamp(26px, 3.4vw, 56px); margin-top: 22px; align-items: start; }
+.film .ask { margin: 0; } .fl { margin-top: 14px; max-width: 34em; }
+.fv video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--purple-d); border-radius: 8px; }
+.fv video::cue { font-family: "Segoe UI", system-ui, sans-serif; background: #2B281FE6; }
+.film details.cur { margin-top: 24px; } .film details.cur summary { padding: 16px 0; font-size: 19px; }
+.fw { max-height: 300px; overflow: auto; padding-bottom: 14px; } .fw p + p { margin-top: 10px; }
 .stairs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; margin-top: 64px; padding-top: 40px; }
 .stair { position: relative; min-height: calc(236px + var(--i) * 40px); background: var(--bg); color: var(--fg); padding: 16px 12px 18px 14px; text-decoration: none; display: block; transition: min-height .6s var(--ease); }
 .stair:hover .si img { transform: translateY(-10px); }
@@ -503,6 +509,7 @@ footer :focus-visible { outline-color: #fff; }
   .sub a, .sub button { padding: 16px 8px 13px; font-size: 15px; }
   table.all { min-width: 940px; font-size: 15px; }
   .gridw::after { content: "Scroll sideways to see all five skills."; display: block; position: sticky; left: 0; padding: 10px 0 0; font: 800 15px/1.3 var(--disp); color: var(--purple); }
+  .film { grid-template-columns: 1fr; }
   .stairs { grid-template-columns: 1fr; margin-top: 26px; padding-top: 0; }
   .stair { min-height: 112px; display: grid; grid-template-columns: 118px 1fr; gap: 0 20px; align-items: center; padding: 14px 18px; }
   .stair .si { position: static; height: auto; grid-row: 1 / span 2; }
@@ -615,7 +622,7 @@ footer :focus-visible { outline-color: #fff; }
   .uy { display: block; padding: 10pt 0; } .uy > header a { display: block; position: static; padding: 5pt 8pt; margin-bottom: 8pt; break-after: avoid; } .uy > header img { display: none; } .uy > header h2 { font-size: 15pt; } .fits { margin-top: 8pt; gap: 10pt 18pt; } .leaveh { margin: 10pt 0 2pt; } .leave li { padding: 4pt 0; break-inside: avoid; } .leave b { font-size: 10pt; } .fit dl { gap: 5pt; } .fit dt { font-size: 10.5pt; } .fit .do { padding: 6pt 8pt; }
   .lego.short .extra { display: none; } .road .lg5 li { padding: 3pt 0; } .lg5 a { font-size: 10.5pt; } .road .lg5 p, .road .lg5 .tag { font-size: 9pt; margin-top: 0; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }
-  .tabs, .ask, .stairs { display: none !important; }
+  .tabs, .film, .stairs { display: none !important; }
   .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::after { display: none; } table.all { min-width: 0; width: 100%; font-size: 8.5pt; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
   .cd { break-inside: avoid; } .cur2 { grid-template-columns: 1fr 1fr !important; gap: 4pt 18pt; padding-bottom: 6pt; } .cur2 dt { margin-top: 5pt; font-size: 9pt; } .cur2 dd { font-size: 9pt; } .links { margin-top: 6pt; }
   .schools { background: none !important; border-top: 2pt solid #4F2759; } .sch > * { break-inside: avoid; }
@@ -1988,6 +1995,133 @@ function openBoard(L, n, from, opener) {
   show(from); d.showModal(); ro.observe(q('.brl')); q('[data-b=next]').focus();
 }
 
+/* Narration of the five skill films: [start, end, words, paragraph]. Written by film/captions.py. */
+const FILM = {"steps":{"s":80,"cues":[[0.7,1.66,"Put your shoes on.",0],
+[1.66,2.8,"Now",0],
+[3.06,4.68,"put on your socks.",0],
+[5.92,8.42,"Right steps, wrong order.",1],
+[8.46,11.1,"And order is what this skill is about.",1],
+[11.1,14.54,"Before the robot moves, children work out what should happen,",1],
+[14.54,16.64,"and what should happen first.",1],
+[17.32,19.72,"Say Tale-Bot needs to get to the library.",2],
+[19.72,21.24,"They lay out cards.",2],
+[21.24,24.36,"Forward, forward, turn, forward.",2],
+[24.36,26.44,"They trace the path with a finger.",2],
+[26.44,29.34,"Only then does anyone press a button.",2],
+[32.76,34.12,"Why bother planning?",3],
+[34.12,36.76,"Because a robot won't fix a muddled plan.",3],
+[36.76,38.94,"It does exactly what it's told.",3],
+[39.14,40.68,"Swap two cards,",3],
+[41.32,43.18,"and it ends up in the puddle.",3],
+[45.56,47.08,"You already teach this.",4],
+[47.08,48.94,"It's following a recipe.",4],
+[49.0,52.06,"It's the start, middle and end of a story.",4],
+[52.28,54.54,"It's showing your working in maths.",4],
+[55.24,57.94,"In Prep, it's a few arrows in a row.",5],
+[58.34,61.26,"By Year 4, each part of the route has a direction,",5],
+[61.26,63.2,"a speed and a time.",5],
+[63.6,67.12,"By Year 6, it's a list of what a machine must do for the person",5],
+[67.12,68.26,"who needs it.",5],
+[69.16,71.8,"You don't need to know any code to teach this.",6],
+[71.8,76.22,"Before anyone presses go, just ask: what happens first?",6],
+[76.5,77.8,"And then what?",6]]},"code":{"s":89,"cues":[[0.7,3.66,"Ask your class to line up at the door, and they know what you",0],
+[3.66,7.8,"mean. Ask a robot, and nothing happens.",0],
+[8.64,10.64,"A robot can't guess.",1],
+[10.64,14.12,"So coding is turning your plan into instructions the robot",1],
+[14.12,17.82,"understands. Think of it as translating.",1],
+[18.1,22.98,"Here's one plan. Go, turn right, then go again.",2],
+[23.2,26.3,"In Prep, children say it with buttons.",2],
+[27.78,31.0,"In Year 1, they say it with coloured tiles.",2],
+[32.48,36.02,"By Year 3, they say it with blocks on a screen.",2],
+[37.5,40.32,"Same plan, different language.",2],
+[40.9,42.5,"So what does it teach?",3],
+[42.5,46.12,"It teaches children to say exactly what they mean.",3],
+[46.2,48.92,"If an instruction is missing, the robot shows them straight",3],
+[48.92,50.18,"away.",3],
+[51.62,54.35,"It teaches them to spot patterns, too.",4],
+[54.35,57.68,"To drive in a square, the long way takes eight blocks.",4],
+[57.68,61.83,"Go, turn, go, turn, and so on.",4],
+[61.99,64.91,"Add a repeat, and it takes three.",4],
+[65.87,69.12,"By Year 6, they join all of this into one program,",5],
+[69.12,71.75,"for a machine they built themselves.",5],
+[72.31,74.52,"And you don't have to speak the language.",6],
+[74.52,78.02,"Ask a child to read their code to you, out loud.",6],
+[79.76,83.12,"If they can tell you what each part does, they understand it.",6],
+[83.12,86.02,"If they can't, you know what to teach next.",6]]},"sense":{"s":87,"cues":[[0.9,3.72,"Before you cross the road, you look.",0],
+[4.06,7.2,"What you see decides what you do.",0],
+[7.98,10.7,"A robot can do a small version of that.",1],
+[10.7,14.42,"It has sensors, and each one notices one kind of thing.",1],
+[14.42,16.3,"A colour. A line.",1],
+[16.3,18.68,"How far away something is.",1],
+[19.14,22.38,"Without a sensor, the robot follows its instructions straight",2],
+[22.38,23.96,"into the box.",2],
+[24.58,27.02,"With one, children can give it a rule.",2],
+[27.02,29.84,"If something is close, stop.",2],
+[30.82,33.68,"The other half of this skill is measuring.",3],
+[33.68,36.84,"In Year 4, children roll BOLT for one second,",3],
+[36.84,41.06,"then two, then three, and record how far it goes.",3],
+[41.94,44.12,"The dots make a pattern.",3],
+[44.38,47.68,"So how far will it go in two and a half?",3],
+[48.66,51.48,"They can work that out before it moves.",3],
+[52.26,54.02,"That's why it's worth teaching.",4],
+[54.02,56.74,"Children learn to check instead of guess.",4],
+[56.74,60.44,"They need the same habit in science and in maths.",4],
+[60.62,64.02,"In Prep, it's counting steps, and seeing which way the robot is",5],
+[64.02,67.97,"facing. In Year 3, they put a hand in front of Ari,",5],
+[67.97,73.12,"and it reacts. By Year 6, they test a sensor at five distances",5],
+[73.12,75.23,"before they choose a number.",5],
+[75.69,77.98,"The question to ask is a short one.",6],
+[77.98,82.44,"How do you know? When a child says, because we measured it,",6],
+[82.44,84.46,"this skill is working.",6]]},"fix":{"s":81,"cues":[[2.6,4.6,"The robot went the wrong way.",0],
+[4.6,5.42,"Good.",0],
+[6.4,9.14,"This is the useful part of the lesson.",0],
+[9.42,12.22,"When something goes wrong, children often want to change",1],
+[12.22,13.74,"everything at once.",1],
+[13.74,17.84,"This skill teaches them to slow down, and find out why.",1],
+[18.12,20.88,"Tale-Bot was meant to go to the house.",2],
+[20.88,23.26,"So follow the cards with a finger.",2],
+[23.26,25.9,"Forward. Yes. Forward.",2],
+[25.9,28.46,"Yes. Turn left. There it is.",2],
+[28.46,30.22,"It needed to turn right.",2],
+[30.22,32.96,"Swap that one card, and run it again.",2],
+[36.14,40.06,"Why only one? Because if you change three things and it works,",3],
+[40.06,42.24,"you don't know which one fixed it.",3],
+[42.28,45.78,"Change one thing, and the result tells you something.",3],
+[46.02,48.68,"In science, that's a fair test.",4],
+[49.06,52.42,"In writing, it's rereading your draft to find the sentence that",4],
+[52.42,54.0,"isn't working.",4],
+[54.34,57.04,"In Prep, they swap one card.",5],
+[57.08,59.8,"In Year 4, they run the same code three times,",5],
+[59.8,61.78,"and change one number.",5],
+[61.82,64.94,"By Year 6, they work out whether the problem is the build,",5],
+[64.94,67.24,"the sensor or the code.",5],
+[67.58,70.46,"So when a child tells you it's broken, you don't need to know",6],
+[70.46,74.15,"the answer. Ask, what did you expect?",6],
+[74.15,78.14,"What did it do? Then let them change one thing.",6]]},"people":{"s":75,"cues":[[0.9,3.6,"One robot. Three children.",0],
+[4.0,8.26,"Without a plan, one child drives, and two children watch.",0],
+[8.7,10.8,"So give everyone a job.",1],
+[11.0,12.36,"One reads the plan.",1],
+[12.36,13.88,"One presses the buttons.",1],
+[13.88,16.3,"One watches, and says what happened.",1],
+[16.6,18.78,"After every run, they swap.",1],
+[20.08,22.18,"Now they have to talk to each other.",2],
+[22.2,24.22,"The reader has to be clear.",2],
+[25.16,27.9,"The watcher has to explain what they saw.",2],
+[28.76,31.1,"And you get to hear what they're thinking.",2],
+[31.98,35.36,"The other half of this skill is who the robot is for.",3],
+[35.76,39.3,"In Year 2, children plan a route for a real person.",3],
+[39.8,43.18,"We went past the toilets, because Grandad needs to stop there.",3],
+[43.88,45.16,"It's the same robot.",3],
+[45.16,47.58,"But now there's a reason to get it right.",3],
+[48.48,52.1,"By Year 5, they ask who a machine might get wrong.",4],
+[52.62,55.9,"By Year 6, they report what works, what doesn't,",4],
+[55.9,57.84,"and who it might leave out.",4],
+[58.48,62.22,"People build these machines, and people choose the rules.",5],
+[62.32,65.18,"That's why this belongs in a robotics lesson.",5],
+[65.68,67.9,"There are two questions to ask.",6],
+[67.9,69.44,"What's your job?",6],
+[70.02,71.88,"And who is this for?",6]]}};
+
 // Views and routing. Data comes from content.js, photos from IMG, units from UNITS, robots to play with from sims.js.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $('#app'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2174,13 +2308,27 @@ function year(i) {
 function wireCampus(box, then) { box.addEventListener('click', e => { const b = e.target.closest('[data-campus]'); if (!b) return; campus = +b.dataset.campus; store.set('wes-robot-campus', campus); $$('[data-campus]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.campus === campus)); then(); }); }
 
 /* ---------- Skills map ---------- */
+const LIVE = 'https://wesdlpteam.github.io/robotics-scope-and-sequence/'; // last resort when the page is opened as a single file
+function film(s) {
+  const f = FILM[s.k], v = document.createElement('video'), tr = v.addTextTrack('captions', 'English', 'en-AU');
+  v.controls = v.playsInline = true; v.preload = 'none'; v.poster = IMG['film-' + s.k] || ''; v.setAttribute('aria-label', `Video: ${s.name}`);
+  v.innerHTML = ['', 'guide/', LIVE].map(b => `<source src="${b}videos/${s.k}.mp4" type="video/mp4">`).join('');
+  f.cues.forEach(c => tr.addCue(new VTTCue(c[0], c[1], c[2])));
+  tr.mode = 'hidden';
+  v.lastChild.onerror = () => { $('.fv').innerHTML = '<p class="note">This video needs the internet, or the videos folder that sits beside this page. You can still read the words.</p>'; };
+  $('.fv').replaceChildren(v);
+  $('.fl').textContent = `Watch the ${Math.floor(f.s / 60)} minute ${f.s % 60} second video to see what this skill is, and why it is worth teaching. No coding needed.`;
+  const ps = []; f.cues.forEach(c => { (ps[c[3]] = ps[c[3]] || []).push(c[2]); });
+  $('.fw').innerHTML = ps.map(p => `<p>${p.join(' ')}</p>`).join('');
+}
 function skills(k) {
   let cur = STRANDS.find(s => s.k === k) || STRANDS[0];
-  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Watch a skill grow up</h1><p>Pick a skill. Read left to right to see where your class has come from and where they are heading.</p></div>
-  <div class="tabs" role="group" aria-label="Skill">${STRANDS.map(s => `<button type="button" data-s="${s.k}" aria-pressed="${s === cur}">${s.name}</button>`).join('')}</div><p class="ask" aria-live="polite"></p>
+  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Watch a skill grow up</h1><p>Pick a skill and watch its short video. Then read left to right to see where your class has come from and where they are heading.</p></div>
+  <div class="tabs" role="group" aria-label="Skill">${STRANDS.map(s => `<button type="button" data-s="${s.k}" aria-pressed="${s === cur}">${s.name}</button>`).join('')}</div>
+  <div class="film"><div class="fv"></div><div class="fx"><p class="ask" aria-live="polite"></p><p class="fl"></p><details class="cur"><summary>Read the words ${ic('down')}</summary><div class="fw"></div></details></div></div>
   <div class="stairs">${YEARS.map((y, i) => `<a class="stair" href="#y${i}/skills" style="${vars(y)}"><span class="si"><img src="${IMG['r' + i]}" alt=""></span><b>${y.label}</b><span class="t"></span></a>`).join('')}</div></section>
   <section class="wrap" style="padding-top:0"><div class="head"><h2>All five skills on one page</h2><p>One row for each year. Good for a planning wall.</p></div><div class="gridw" tabindex="0" role="region" aria-label="All skills by year"><table class="all"><thead><tr><th>Year</th>${STRANDS.map(s => `<th>${s.name}</th>`).join('')}</tr></thead><tbody>${YEARS.map((y, i) => `<tr style="${vars(y)}"><td><a class="y" href="#y${i}" aria-label="${y.label}">${y.short}</a></td>${STRANDS.map(s => `<td>${y.skills[s.k][0]}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
-  const paint = () => { $('.ask').textContent = cur.q; $$('.stair .t').forEach((t, i) => { t.textContent = YEARS[i].skills[cur.k][0]; t.classList.remove('new'); void t.offsetWidth; t.classList.add('new'); }); };
+  const paint = () => { $('.ask').textContent = cur.q; film(cur); $$('.stair .t').forEach((t, i) => { t.textContent = YEARS[i].skills[cur.k][0]; t.classList.remove('new'); void t.offsetWidth; t.classList.add('new'); }); };
   paint();
   $('.tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = STRANDS.find(s => s.k === b.dataset.s); $$('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); history.replaceState(null, '', '#skills/' + cur.k); paint(); };
 }

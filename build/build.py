@@ -2,7 +2,7 @@
 import base64, json, pathlib, re
 B = pathlib.Path(__file__).resolve().parent
 OUT = B.parent.parent / 'Wesley_Robotics_Scope_and_Sequence_P-6_Interactive.html'
-SCRIPTS = ('content.js', 'lessons.js', 'sims.js', 'trip.js', 'lesson.js', 'app.js')
+SCRIPTS = ('content.js', 'lessons.js', 'sims.js', 'trip.js', 'lesson.js', 'films.js', 'app.js')
 b64 = lambda p: base64.b64encode(p.read_bytes()).decode()
 T = lambda n: (B / n).read_text(encoding='utf8')
 img = {p.stem: f"data:image/{'png' if p.suffix == '.png' else 'webp'};base64,{b64(p)}" for p in sorted((B / 'img').iterdir())}
