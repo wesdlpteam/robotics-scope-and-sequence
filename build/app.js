@@ -185,6 +185,7 @@ function wireCampus(box, then) { box.addEventListener('click', e => { const b = 
 
 /* ---------- Skills map ---------- */
 const LIVE = 'https://wesdlpteam.github.io/robotics-scope-and-sequence/'; // last resort when the page is opened as a single file
+let lastFilm; // a film taken off the page holds its connection open, which can stall the next film for 15 seconds, so film() empties it
 function film(s) {
   const f = FILM[s.k], v = document.createElement('video'), tr = v.addTextTrack('captions', 'English', 'en-AU');
   v.controls = v.playsInline = true; v.preload = 'none'; v.poster = IMG['film-' + s.k] || ''; v.setAttribute('aria-label', `Video: ${s.name}`);
@@ -193,6 +194,8 @@ function film(s) {
   tr.mode = 'hidden';
   v.lastChild.onerror = () => { if (!v.isConnected) return; const had = document.activeElement === v; $('.fv').innerHTML = '<p class="note" role="status">This video needs the internet, or the videos folder that sits beside this page. You can still read the words.</p>'; if (had) $('.film summary').focus(); };
   $('.fv').replaceChildren(v);
+  if (lastFilm) { lastFilm.pause(); lastFilm.replaceChildren(); lastFilm.load(); }
+  lastFilm = v;
   $('.fl').textContent = `Watch the ${Math.floor(f.s / 60)} minute ${f.s % 60} second video to see what this skill is, and why it is worth teaching. No coding needed.`;
   const ps = []; f.cues.forEach(c => { (ps[c[3]] = ps[c[3]] || []).push(c[2]); });
   $('.fw').innerHTML = ps.map(p => `<p>${p.join(' ')}</p>`).join(''); $('.fw').scrollTop = 0;
