@@ -181,7 +181,7 @@ const YEARS = [
     code: ['Use events, loops, conditions and a variable that keeps count.', 'The score goes up by one each time the colour sensor sees red.'],
     sense: ['Collect varied examples to train a model, then test it with new ones.', 'They keep some examples back so the test is honest.'],
     fix: ['Find a pattern in the mistakes and add the examples that were missing.', '\"It only knew poses with our arms up.\"'],
-    people: ['Ask who a machine might get wrong, and what a person should check.', 'Groups test with people who were not in their training set.']
+    people: ['Ask who they forgot to show the machine, and what a person should check.', 'It only learned from grown-ups, so it might not notice a child.']
   },
   lessons: [
     ['Guess my rule', 'No robot yet. One group sorts picture cards by a secret rule. Another group works out the rule from the examples alone. Then try it with unfair examples.', 'Explain that a pattern depends on the examples you see.', 1, 'Teach it just before LEGO\'s AI & Data unit.'],
@@ -210,7 +210,7 @@ const YEARS = [
     code: ['Combine loops, conditions, variables and your own blocks in one program.', 'Speed and stopping distance each live in a variable, so one change fixes them everywhere.'],
     sense: ['Choose a sensor limit using real readings, not a guess.', 'They read the sensor at five distances before they write the if.'],
     fix: ['Work out whether the build, the sensor or the code is at fault.', 'They roll the robot by hand first. If it drifts then, the code is not the problem.'],
-    people: ['Report what works, what does not and who it might leave out.', 'The final talk includes one honest limit and the next thing they would change.']
+    people: ['Tell the class what their machine does well and what it still gets wrong.', 'The final talk includes one honest limit and the next thing they would change.']
   },
   lessons: [
     ['Write the brief', 'No robot yet. Interview someone with a real need. Write three things the machine must do, with a number in each one.', 'Turn a need into something you can test.', 1],

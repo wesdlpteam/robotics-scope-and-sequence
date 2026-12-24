@@ -191,22 +191,22 @@ function film(s) {
   v.innerHTML = ['', 'guide/', LIVE].map(b => `<source src="${b}videos/${s.k}.mp4" type="video/mp4">`).join('');
   f.cues.forEach(c => tr.addCue(new VTTCue(c[0], c[1], c[2])));
   tr.mode = 'hidden';
-  v.lastChild.onerror = () => { $('.fv').innerHTML = '<p class="note">This video needs the internet, or the videos folder that sits beside this page. You can still read the words.</p>'; };
+  v.lastChild.onerror = () => { if (!v.isConnected) return; const had = document.activeElement === v; $('.fv').innerHTML = '<p class="note" role="status">This video needs the internet, or the videos folder that sits beside this page. You can still read the words.</p>'; if (had) $('.film summary').focus(); };
   $('.fv').replaceChildren(v);
   $('.fl').textContent = `Watch the ${Math.floor(f.s / 60)} minute ${f.s % 60} second video to see what this skill is, and why it is worth teaching. No coding needed.`;
   const ps = []; f.cues.forEach(c => { (ps[c[3]] = ps[c[3]] || []).push(c[2]); });
-  $('.fw').innerHTML = ps.map(p => `<p>${p.join(' ')}</p>`).join('');
+  $('.fw').innerHTML = ps.map(p => `<p>${p.join(' ')}</p>`).join(''); $('.fw').scrollTop = 0;
 }
 function skills(k) {
   let cur = STRANDS.find(s => s.k === k) || STRANDS[0];
   app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Watch a skill grow up</h1><p>Pick a skill and watch its short video. Then read left to right to see where your class has come from and where they are heading.</p></div>
   <div class="tabs" role="group" aria-label="Skill">${STRANDS.map(s => `<button type="button" data-s="${s.k}" aria-pressed="${s === cur}">${s.name}</button>`).join('')}</div>
-  <div class="film"><div class="fv"></div><div class="fx"><p class="ask" aria-live="polite"></p><p class="fl"></p><details class="cur"><summary>Read the words ${ic('down')}</summary><div class="fw"></div></details></div></div>
+  <div class="film"><div class="fv"></div><div class="fx"><p class="ask" aria-live="polite"></p><p class="fl"></p><details class="cur"><summary>Read the words ${ic('down')}</summary><div class="fw" tabindex="0" role="region" aria-label="Words of the video"></div></details></div></div>
   <div class="stairs">${YEARS.map((y, i) => `<a class="stair" href="#y${i}/skills" style="${vars(y)}"><span class="si"><img src="${IMG['r' + i]}" alt=""></span><b>${y.label}</b><span class="t"></span></a>`).join('')}</div></section>
   <section class="wrap" style="padding-top:0"><div class="head"><h2>All five skills on one page</h2><p>One row for each year. Good for a planning wall.</p></div><div class="gridw" tabindex="0" role="region" aria-label="All skills by year"><table class="all"><thead><tr><th>Year</th>${STRANDS.map(s => `<th>${s.name}</th>`).join('')}</tr></thead><tbody>${YEARS.map((y, i) => `<tr style="${vars(y)}"><td><a class="y" href="#y${i}" aria-label="${y.label}">${y.short}</a></td>${STRANDS.map(s => `<td>${y.skills[s.k][0]}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
   const paint = () => { $('.ask').textContent = cur.q; film(cur); $$('.stair .t').forEach((t, i) => { t.textContent = YEARS[i].skills[cur.k][0]; t.classList.remove('new'); void t.offsetWidth; t.classList.add('new'); }); };
   paint();
-  $('.tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = STRANDS.find(s => s.k === b.dataset.s); $$('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); history.replaceState(null, '', '#skills/' + cur.k); paint(); };
+  $('.tabs').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.s === cur.k) return; cur = STRANDS.find(s => s.k === b.dataset.s); $$('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); history.replaceState(null, '', '#skills/' + cur.k); paint(); };
 }
 
 /* ---------- Units that fit ---------- */

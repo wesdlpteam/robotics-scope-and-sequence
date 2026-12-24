@@ -30,3 +30,11 @@
 | Print | Claude (lead) | Opus 5.6 | Units page 5 A4 pages, Year 5 8 pages, one lesson 1 page | Units page first hung the browser when printed. Fixed with a simpler print layout |
 | Three more units made public | Claude (lead) | Opus 5.6 | Laptop and phone sizes, both campuses | User said yes on 2026-12-23. Elsternwick Prep (no term in the 2026 programme) and Year 3, Glen Waverley Year 3. 48 units are now public |
 | Terms and year calendar removed, units only | Claude (lead) | Opus 5.6 | Four sizes, all campuses, print | User decision: the 2027 timetable may differ |
+
+## 2026-12-24 (branch `skill-videos`)
+
+| Task | Who | Model / effort | Checked | Notes |
+|---|---|---|---|---|
+| Five short skill films on the Skills map | Claude (lead), pictures by Codex | Opus 5.6 | Codex watched and listened to all five and called each ready for teachers (8 to 9.5 out of 10). Small fixes followed. Final versions then viewed by Claude at one frame a second, sound levels measured | Codex has not seen the last small fixes. Every film opens and closes with a card naming the skill. Films sit in `videos/`, covers in `build/img/film-*.webp` |
+| Player: captions, "Read the words", fallback to the live page | Claude (lead) | Opus 5.6 | Laptop, tablet and phone sizes, reduced motion, print, missing film | Codex read-only review found 5 small faults, all fixed |
+| Year 5 and Year 6 "Work with people" lines reworded | Claude (lead) | Opus 5.6 | Same meaning as the film | "Who a machine might get wrong" confused a reader, so it now says who they forgot to show it |
