@@ -226,6 +226,7 @@ table.runs { width: 100%; border-collapse: collapse; font-size: 15.5px; font-var
 .road p.can { font: 800 17.5px/1.4 var(--disp); margin-top: 8px; }
 .road .fin { padding-bottom: 0; grid-template-columns: 1fr; }
 .road .fin::before { bottom: auto; height: 50px; }
+.road .fin:not(.up)::before { height: 18px; } /* no robot here yet, so stop short of the words */
 .road .fin > div { display: flex; align-items: center; gap: 24px; padding-top: 30px; }
 .road .fin img { width: 190px; margin-left: -34px; position: relative; flex: none; }
 .road .fin p { font: 900 clamp(20px, 1.9vw, 27px)/1.24 var(--disp); margin: 0; }
@@ -284,6 +285,7 @@ details.cur[open] summary svg { rotate: 180deg; }
 .cur2 h3 { margin-bottom: 10px; }
 .cur2 dt { font: 800 15px/1.3 var(--disp); color: var(--purple); margin-top: 12px; }
 .cur2 dd { font-size: 16.5px; }
+.links a { padding: 3px 0; }
 .links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 26px; font: 800 16px/1.4 var(--disp); }
 
 /* Neighbours */
