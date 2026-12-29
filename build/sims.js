@@ -38,11 +38,11 @@ const SIMS = [
     let c = 0, r = 3, d = 0, busy = false;
     const put = () => at(bot, ...ctr(c, r), d * 90), home = () => { c = 0; r = 3; d = 0; put(); };
     const show = now => strip.innerHTML = P.length ? P.map((m, i) => `<span class="chip${i === now ? ' now' : ''}" style="background:${L[m][1]}" role="img" aria-label="${L[m][2]}">${ic(L[m][0])}</span>`).join('') : '<em>Your moves will line up here</em>';
-    home(); show(); say(el, '', 'Start here', 'Press a move. Add as many as you need. The orange button is go.');
+    home(); show(); say(el, '', 'Start here', 'Press a move. Add up to 12. The orange button is go.');
     el.querySelector('.pad').onclick = async e => {
       const b = e.target.closest('button'); if (!b || busy) return; const m = b.dataset.m;
       if (m === 'x') { P.length = 0; home(); show(); say(el, '', 'All clear', 'On the real robot, hold the cross for more than a second. A quick press only takes away the last move.'); return; }
-      if (m !== 'go') { if (P.length < 12) P.push(m); home(); show(); return; }
+      if (m !== 'go') { if (P.length >= 12) { say(el, 'no', 'That is 12 moves', 'There is no room for more here. Press the cross and look for a shorter path.'); return; } P.push(m); home(); show(); if (P.length === 12) say(el, '', 'That is 12 moves', 'Your code is full. Press go and see where it ends up.'); return; }
       if (!P.length) { say(el, '', 'No moves yet', 'Tale-Bot has nothing to do until you press a move.'); return; }
       busy = true; home();
       for (let i = 0; i < P.length; i++) {
@@ -53,7 +53,7 @@ const SIMS = [
           if (wet.some(w => w[0] === c && w[1] === r)) { say(el, 'no', 'Splash!', `Move ${i + 1} landed in a puddle. Clear it and try a different path.`); busy = false; show(i); return; } }
       }
       busy = false; show();
-      c === goal[0] && r === goal[1] ? say(el, 'ok', 'You made it to the library', `${P.length} moves, in the right order. Now ask a child to say them back to you.`) : say(el, 'no', 'Not there yet', 'Tale-Bot did exactly what you said. What is missing? Press another move and go again.');
+      c === goal[0] && r === goal[1] ? say(el, 'ok', 'You made it to the library', `${P.length} moves, in the right order. Now ask a child to say them back to you.`) : say(el, 'no', 'Not there yet', P.length < 12 ? 'Tale-Bot did exactly what you said. What is missing? Press another move and go again.' : 'Tale-Bot did exactly what you said. Press the cross and look for a shorter path.');
     };
     return () => A.stop();
   } },
@@ -62,13 +62,13 @@ const SIMS = [
 { title: 'Build a road for indi', lead: 'Choose a colour, then tap a square to lay it down. indi reads each tile as it rolls over it.', word: 'That is a signal.', means: 'Each colour always means the same thing, so anyone can read your road. Swap one tile and the whole trip changes.',
   mount(el) {
     const W = 6, H = 4, C = 100, A = animator(), map = {}, K = { p: ['Pink', 'turn left', '#FF8CC4'], b: ['Blue', 'turn right', '#5BB7EE'], y: ['Yellow', 'slow down', '#FFE45C'], v: ['Purple', 'celebrate and stop', '#BFA0EA'], r: ['Red', 'stop', '#FF8069'], x: ['Pick up', 'a tile', '#EFEDED'] };
-    const ctr = (c, r) => [20 + c * C + C / 2, 20 + r * C + C / 2], water = ['0,1', '1,1', '1,2', '2,2', '0,2', '4,2', '5,3'], goal = '5,1'; let cur = 'p', busy = false;
+    const ctr = (c, r) => [20 + c * C + C / 2, 20 + r * C + C / 2], water = ['0,1', '1,1', '1,2', '2,2', '0,2', '4,2', '5,3'], goal = ['5,1', '4,0', '5,0']; let cur = 'p', busy = false;
     el.style.setProperty('--floor', '#E6E2DD');
-    let cells = ''; for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { const k = c + ',' + r, wet = water.includes(k); cells += `<rect data-k="${k}" ${wet || k === '0,3' ? '' : 'tabindex="0" role="button" style="cursor:pointer"'} x="${20 + c * C + 3}" y="${20 + r * C + 3}" width="${C - 6}" height="${C - 6}" rx="9" fill="${wet ? 'none' : '#F6F4F4'}"/>`; }
-    el.innerHTML = shell('Get indi to the house, then celebrate.', 'indi rolls straight ahead until a colour tells it something new.', `<svg viewBox="0 0 640 440" role="group" aria-label="A floor of squares, six across and four down. indi starts bottom left, facing right.">${cells}<g class="t"></g>${water.map(k => ART.puddle(...ctr(...k.split(',').map(Number)), 1.15)).join('')}${ART.house(...ctr(5, 0))}<g class="b">${TOP.indi}</g></svg>`,
+    let cells = ''; for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { const k = c + ',' + r, wet = water.includes(k); cells += `<rect data-k="${k}" ${wet || k === '0,3' ? '' : 'tabindex="0" role="button" style="cursor:pointer"'} x="${20 + c * C + 3}" y="${20 + r * C + 3}" width="${C - 6}" height="${C - 6}" rx="9" fill="${wet ? 'transparent' : '#F6F4F4'}"/>`; }
+    el.innerHTML = shell('Get indi to the house, then celebrate.', 'indi rolls straight ahead until a colour tells it something new.', `<svg viewBox="0 0 640 440" role="group" aria-label="A floor of squares, six across and four down. indi starts bottom left, facing right.">${cells}<g class="t"></g><g style="pointer-events:none">${water.map(k => ART.puddle(...ctr(...k.split(',').map(Number)), 1.15)).join('')}${ART.house(...ctr(5, 0))}<g class="b">${TOP.indi}</g></g></svg>`,
       `<div class="tiles" role="group" aria-label="Tiles">${Object.entries(K).map(([k, v]) => `<button type="button" data-t="${k}" aria-pressed="${k === cur}" style="--c:${v[2]}">${v[0]}<br>${v[1]}</button>`).join('')}</div><div class="row"><button type="button" class="btn" data-go>Roll indi ${ic('go')}</button><button type="button" class="btn line" data-cl>Clear tiles</button></div>`);
     const bot = el.querySelector('.b'), tl = el.querySelector('.t');
-    const name = () => { el.querySelectorAll('[role=button][data-k]').forEach(s => { const k = s.dataset.k, [c, r] = k.split(',').map(Number), t = map[k]; s.setAttribute('aria-label', `Square ${c + 1} across, ${r + 1} down, ${t ? K[t][0].toLowerCase() + ' tile, ' + K[t][1] : 'empty'}${k === goal ? ', beside the house' : ''}`); }); return ''; };
+    const name = () => { el.querySelectorAll('[role=button][data-k]').forEach(s => { const k = s.dataset.k, [c, r] = k.split(',').map(Number), t = map[k]; s.setAttribute('aria-label', `Square ${c + 1} across, ${r + 1} down, ${t ? K[t][0].toLowerCase() + ' tile, ' + K[t][1] : 'empty'}${goal.includes(k) ? (k === '5,0' ? ', at the house' : ', beside the house') : ''}`); }); return ''; };
     const paint = () => tl.innerHTML = [['0,3', '#8CD05A'], ...Object.entries(map).map(([k, v]) => [k, K[v][2]])].map(([k, c]) => { const [x, y] = ctr(...k.split(',').map(Number)); return `<g style="pointer-events:none"><rect x="${x - 43}" y="${y - 43}" width="86" height="86" rx="9" fill="#fff" stroke="#DAD7D1"/><rect x="${x - 34}" y="${y - 34}" width="68" height="68" rx="3" fill="${c}"/></g>`; }).join('') + name();
     const home = () => at(bot, ...ctr(0, 3)); paint(); home(); say(el, '', 'Green means go', 'indi starts on green and heads right. Where should it turn?');
     const tap = t => { const k = t.dataset.k; if (!k || busy || k === '0,3') return; if (water.includes(k)) { say(el, 'no', 'That is the pond', 'Tiles need dry floor.'); return; } if (cur === 'x') delete map[k]; else map[k] = cur; home(); paint(); };
@@ -85,7 +85,7 @@ const SIMS = [
         const t = map[k]; if (t) read++;
         if (t === 'p' || t === 'b') { const s = d; d += t === 'b' ? 1 : -1; turns++; await A.run(320, q => at(bot, x1, y1, (s + (d - s) * io(q)) * 90)); }
         if (t === 'y') ms = 800;
-        if (t === 'r' || t === 'v') { if (t === 'v') await A.run(900, q => at(bot, x1, y1, d * 90 + 720 * eo(q))); busy = false; return k === goal ? (t === 'v' ? say(el, 'ok', 'Special delivery!', `${turns} turns and a party. Cover indi and see if a friend can read your road.`) : say(el, 'ok', 'Home safe', 'It stopped in the right place. Try purple if you want a party.')) : say(el, 'no', 'Stopped too soon', 'The tile worked, but it is in the wrong spot. The house is top right.'); }
+        if (t === 'r' || t === 'v') { if (t === 'v') await A.run(900, q => at(bot, x1, y1, d * 90 + 720 * eo(q))); busy = false; return goal.includes(k) ? (t === 'v' ? say(el, 'ok', 'Special delivery!', `${turns} turns and a party. Cover indi and see if a friend can read your road.`) : say(el, 'ok', 'Home safe', 'It stopped in the right place. Try purple if you want a party.')) : say(el, 'no', 'Stopped too soon', 'The tile worked, but it is in the wrong spot. The house is top right.'); }
       }
       busy = false; say(el, 'no', 'Going in circles', 'indi will do this forever. It needs a tile that tells it to stop.');
     };
@@ -138,10 +138,11 @@ const SIMS = [
       if (busy) return; busy = true; reset(); const t = +sel.value, p = pts(); let d = `M${X0} ${Y0}`, a = -90; const hit = box.checked && n > 1;
       [sel, box, iff].forEach(x => x.disabled = true); const done = () => { busy = false;[sel, box, iff].forEach(x => x.disabled = false); };
       for (let i = 0; i < n; i++) {
-        const [x0, y0] = p[i], [x1, y1] = p[i + 1], stop = hit && i === 1, f = stop ? (iff.checked ? .25 : .4) : 1;
+        const [x0, y0] = p[i], [x1, y1] = p[i + 1], stop = hit && i === 1, f = stop ? .4 : 1;
         await A.run(620 * f, q => { const x = x0 + (x1 - x0) * q * f, y = y0 + (y1 - y0) * q * f; at(bot, x, y, a); tr.setAttribute('d', d + `L${x} ${y}`); });
-        if (stop) { if (iff.checked) { await A.run(700, q => bot.style.opacity = Math.floor(q * 7) % 2 ? .35 : 1); bot.style.opacity = 1; done(); return say(el, 'ok', 'Ari saw it and stopped', 'You did not tell Ari where the box was. The if block let it find out for itself.'); } await A.run(260, q => at(bot, x0 + (x1 - x0) * (f - .05 * Math.sin(q * Math.PI * 3)), y0 + (y1 - y0) * f, a)); done(); return say(el, 'no', 'Crunch', 'Ari hit the box because nothing told it to look. Add the if block and run it again.'); }
+        if (stop) { await A.run(260, q => at(bot, x0 + (x1 - x0) * (f - .05 * Math.sin(q * Math.PI * 3)), y0 + (y1 - y0) * f, a)); done(); return say(el, 'no', 'Crunch', 'Ari hit the box because nothing told it to look. Add the if block and run it again.'); }
         d += `L${x1} ${y1}`; const s = a; await A.run(200, q => at(bot, x1, y1, s + t * io(q))); a += t;
+        if (box.checked && iff.checked) { await A.run(700, q => bot.style.opacity = Math.floor(q * 7) % 2 ? .35 : 1); bot.style.opacity = 1; done(); return say(el, 'ok', 'Ari saw it and stopped', 'You did not tell Ari where the box was. The if block let it find out for itself.'); }
       }
       done(); const closed = n * t === 360;
       if (t === 90 && n === 4) { say(el, 'ok', 'A perfect square', won ? 'Still perfect. Now put a box on the road.' : 'The long way takes eight blocks. You used three. Now put a box on the road.'); won = true; }
@@ -189,7 +190,7 @@ const SIMS = [
     const mg = el.querySelector('.mons'), tg = el.querySelector('.testr'); let tries = 0;
     const name = p => `${p[0] > .5 ? 'spiky' : 'round'} ${p[1] > .5 ? 'coral' : 'teal'}`;
     const paint = () => { mg.innerHTML = pool.map((p, i) => `<button type="button" data-i="${i}" data-l="${lab[i] ?? ''}" aria-label="A ${name(p)} monster, ${lab[i] === null ? 'not used' : nm[lab[i]]}">${mon(p, i)}${lab[i] === null ? 'Not used' : nm[lab[i]]}</button>`).join(''); };
-    const blank = () => tg.innerHTML = test.map((p, i) => `<div>${mon(p, i + 1)}<span>?</span></div>`).join('');
+    const blank = () => tg.innerHTML = test.map((p, i) => `<div>${mon(p, i + 1)}<span class="sr">A ${name(p)} monster, not tested yet</span><span aria-hidden="true">?</span></div>`).join('');
     paint(); blank(); say(el, '', 'Test it as it is', 'Press the button and look closely at what it gets wrong.');
     mg.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; lab[i] = lab[i] === null ? 0 : lab[i] === 0 ? 1 : null; paint(); mg.children[i].focus({ preventScroll: true }); blank(); };
     el.querySelector('[data-rs]').onclick = () => { [0, 0, 0, null, null, 1, 1, 1, null, null].forEach((v, i) => lab[i] = v); paint(); blank(); say(el, '', 'The rushed version', 'Only teal friendly ones and coral grumpy ones.'); };
@@ -197,8 +198,8 @@ const SIMS = [
       const mean = k => { const q = pool.filter((_, i) => lab[i] === k); return q.length ? [0, 1].map(j => q.reduce((a, p) => a + p[j], 0) / q.length) : null; }, f = mean(0), g = mean(1);
       if (!f || !g) return say(el, 'no', 'It needs both kinds', 'Give it at least one friendly and one grumpy monster.');
       tries++; const D = (p, m) => Math.hypot(p[0] - m[0], (p[1] - m[1]) * 1.25); let ok = 0, colour = 0;
-      tg.innerHTML = test.map((p, i) => { const a = D(p, f), b = D(p, g), guess = a <= b ? 0 : 1, truth = p[0] > .5 ? 1 : 0, sure = Math.round(50 + 50 * Math.abs(a - b) / (a + b + .001)); if (guess === truth) ok++; else if ((p[1] > .5) === (guess === 1)) colour++; return `<div class="${guess === truth ? 'y' : 'x'}">${mon(p, i + 1)}<span>${nm[guess]}<br>${sure}% sure<br>${guess === truth ? 'Right' : 'Wrong'}</span></div>`; }).join('');
-      if (ok === 6) say(el, 'ok', 'Six out of six', 'Your examples mixed up the colours, so spikes were the only clue left. That is what varied data does.');
+      tg.innerHTML = test.map((p, i) => { const a = D(p, f), b = D(p, g), guess = a <= b ? 0 : 1, truth = p[0] > .5 ? 1 : 0, sure = Math.round(50 + 50 * Math.abs(a - b) / (a + b + .001)); if (guess === truth) ok++; else if ((p[1] > .5) === (guess === 1)) colour++; return `<div class="${guess === truth ? 'y' : 'x'}">${mon(p, i + 1)}<span class="sr">A ${name(p)} monster. The model says </span><span>${nm[guess]}<br>${sure}% sure<br>${guess === truth ? 'Right' : 'Wrong'}</span></div>`; }).join('');
+      if (ok === 6) say(el, 'ok', 'Six out of six', 'Colour no longer gave the answer away in your examples, so the model had to use the spikes. That is why it matters which examples you choose.');
       else say(el, 'no', `${ok} out of 6`, colour ? 'It is judging by colour, not spikes. Which kinds of monster did nobody show it?' : 'Check the labels on your examples. Has one of them been labelled the wrong way around?');
     };
     return () => {};
@@ -238,16 +239,17 @@ const SIMS = [
     const bot = el.querySelector('.b'), tr = el.querySelector('.tr'), v = k => +el.querySelector(`[data-s=${k}]`).value; let d = '';
     const put = (x, h, r = 0) => { at(bot, X(x), Y(h) - 6, r); if (d) tr.setAttribute('d', d + `L${X(x)} ${Y(h) - 24}`); };
     const paint = () => { el.querySelector('[data-o=u]').textContent = v('u'); el.querySelector('[data-o=f]').textContent = v('f'); if (!busy) { d = ''; tr.setAttribute('d', ''); put(0, 0); } };
-    paint(); el.oninput = paint; say(el, '', 'Check the area first', 'Then read the hoop\'s height on the wall. Remember you are already about 80 cm up.');
+    let told = false; const lock = on => el.querySelectorAll('input').forEach(x => x.disabled = on), end = (...m) => { busy = false; lock(false); told = true; say(el, ...m); };
+    paint(); el.oninput = () => { paint(); if (told) { told = false; say(el, '', 'New flight plan', 'Check the area is clear, then fly it.'); } }; say(el, '', 'Check the area first', 'Then read the hoop\'s height on the wall. Remember you are already about 80 cm up.');
     el.querySelector('[data-go]').onclick = async () => {
-      if (busy) return; busy = true; const u = v('u'), f = v('f'), top = 80 + u; d = `M${X(0)} ${Y(0) - 24}`;
+      if (busy) return; busy = true; lock(true); const u = v('u'), f = v('f'), top = 80 + u; d = `M${X(0)} ${Y(0) - 24}`;
       const leg = async (x0, h0, x1, h1, ms, tilt) => { await A.run(ms, q => { const e = io(q); put(x0 + (x1 - x0) * e, h0 + (h1 - h0) * e + Math.sin(q * 9) * .9, tilt * Math.sin(q * Math.PI)); }); d += `L${X(x1)} ${Y(h1) - 24}`; };
       await leg(0, 0, 0, 80, 1000, 0); if (u) await leg(0, 80, 0, top, 260 + u * 7, 0); const thru = Math.abs(top + 12 - hoop[1]) <= 13 && f >= hoop[0] + 10;
-      if (!thru && f >= hoop[0] + 10 && Math.abs(top + 12 - hoop[1]) < 34) { await leg(0, top, hoop[0] - 22, top, 1000, 7); await leg(hoop[0] - 22, top, hoop[0] - 45, 0, 700, -16); busy = false; return say(el, 'no', 'Clipped the hoop', top + 12 < hoop[1] ? 'A little too low. Go up some more.' : 'A little too high. Bring it down.'); }
-      await leg(0, top, f, top, 500 + f * 5.5, 7); await leg(f, top, f, 0, 300 + top * 7, 0); busy = false; const pad = Math.abs(f - padX) <= 15;
-      if (thru && pad) say(el, 'ok', 'Mission complete', 'Through the hoop and down on the pad. In a real lesson, the safety officer calls all clear before anyone steps forward.');
-      else if (thru) say(el, 'no', 'Good height, wrong spot', f < padX ? 'Through the hoop, but it landed short of the pad.' : 'Through the hoop, but it flew past the pad.');
-      else say(el, 'no', f < hoop[0] + 10 ? 'It never got through the hoop' : 'It missed the hoop', f < hoop[0] + 10 ? 'Fly further forward.' : top + 12 < hoop[1] ? 'The drone flew underneath. Add some height.' : 'The drone flew over the top. Take some height off.');
+      if (!thru && f >= hoop[0] + 10 && Math.abs(top + 12 - hoop[1]) < 34) { await leg(0, top, hoop[0] - 22, top, 1000, 7); await leg(hoop[0] - 22, top, hoop[0] - 45, 0, 700, -16); return end('no', 'Clipped the hoop', top + 12 < hoop[1] ? 'A little too low. Go up some more.' : 'A little too high. Bring it down.'); }
+      await leg(0, top, f, top, 500 + f * 5.5, 7); await leg(f, top, f, 0, 300 + top * 7, 0); const pad = Math.abs(f - padX) <= 15;
+      if (thru && pad) end('ok', 'Mission complete', 'Through the hoop and down on the pad. In a real lesson, the safety officer calls all clear before anyone steps forward.');
+      else if (thru) end('no', 'Good height, wrong spot', f < padX ? 'Through the hoop, but it landed short of the pad.' : 'Through the hoop, but it flew past the pad.');
+      else end('no', f < hoop[0] + 10 ? 'It never got through the hoop' : 'It missed the hoop', f < hoop[0] + 10 ? 'Fly further forward.' : top + 12 < hoop[1] ? 'The drone flew underneath. Add some height.' : 'The drone flew over the top. Take some height off.');
     };
     return () => A.stop();
   } }
