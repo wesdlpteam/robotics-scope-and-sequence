@@ -132,6 +132,7 @@ section[tabindex="-1"]:focus { outline: none; }
 /* In page nav */
 .sub { position: sticky; top: var(--top); z-index: 40; background: #fff; border-bottom: 1px solid var(--rule); display: flex; gap: 2px; padding: 0 calc(var(--pad) - 12px); overflow-x: auto; scrollbar-width: none; }
 .sub::-webkit-scrollbar { display: none; }
+.sub.lt, .sub.rt { --a: 0px; --b: 0px; --fade: linear-gradient(to right, transparent, #000 var(--a), #000 calc(100% - var(--b)), transparent); -webkit-mask-image: var(--fade); mask-image: var(--fade); } .sub.lt { --a: 44px; } .sub.rt { --b: 44px; }
 .sub a, .sub button { padding: 16px 12px 13px; font: 800 15.5px/1.2 var(--disp); color: var(--purple); text-decoration: none; white-space: nowrap; border: 0; background: none; border-bottom: 4px solid transparent; }
 .sub a:hover, .sub button:hover { background: #4f27590d; }
 .sub a.here { border-bottom-color: var(--purple); }
@@ -562,7 +563,6 @@ footer :focus-visible { outline-color: #fff; }
   .hero .fig { width: min(100%, 330px); }
   .hero .big { font-size: 112vw; top: auto; bottom: 60px; translate: 0 0; } .hero .big.sm { font-size: 56vw; bottom: 130px; }
   .blk .step { width: 44px; min-height: 44px; } .blk select { min-height: 44px; } input[type=range] { height: 44px; } .brand { min-height: 40px; }
-  .sub { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
   .sub { padding: 0 8px; } .sub button { margin: 0; }
   .sim { grid-template-columns: 1fr; } .learnt { grid-template-columns: 1fr; }
   .mons { padding: 12px; gap: 5px; } .mons button { font-size: 12.5px; min-height: 96px; padding: 6px 0; } .mons svg { width: 48px; height: 50px; }
@@ -596,7 +596,6 @@ footer :focus-visible { outline-color: #fff; }
   .panel .say strong { font-size: 22px; }
 }
 @media (max-width: 1020px) {
-  .sub { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

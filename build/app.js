@@ -179,8 +179,12 @@ function year(i) {
   $('#print').onclick = () => { $$('details').forEach(d => d.open = true); print(); };
   requestAnimationFrame(fitPins); document.fonts && document.fonts.ready.then(() => $('.pin') && fitPins()); $$('.fig img, .inbox img').forEach(m => m.complete || m.addEventListener('load', fitPins, { once: true }));
   stopSim = [SIMS[i].mount($('#sim'), y)]; if ($('#dsim')) stopSim.push(SIMS[7].mount($('#dsim'), DRONE));
-  const links = $$('.sub a');
-  spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('here', a.hash.endsWith('/' + e.target.id))); }), { rootMargin: '-35% 0px -60% 0px' });
+  const links = $$('.sub a'), sub = $('.sub');
+  // The menu is wider than a phone. Fade only the side that has more, and keep the section you are reading in view.
+  const more = () => { sub.classList.toggle('lt', sub.scrollLeft > 4); sub.classList.toggle('rt', sub.scrollLeft < sub.scrollWidth - sub.clientWidth - 4); };
+  sub.addEventListener('scroll', more, { passive: true }); more(); document.fonts && document.fonts.ready.then(more);
+  const mark = id => links.forEach(a => { const on = a.hash.endsWith('/' + id); a.classList.toggle('here', on); on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); if (on && sub.scrollWidth > sub.clientWidth) sub.scrollTo({ left: a.offsetLeft - (sub.clientWidth - a.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' }); });
+  spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin: '-35% 0px -60% 0px' });
   $$('section[id]').forEach(s => spy.observe(s));
 }
 function wireCampus(box, then) { box.addEventListener('click', e => { const b = e.target.closest('[data-campus]'); if (!b) return; campus = +b.dataset.campus; store.set('wes-robot-campus', campus); $$('[data-campus]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.campus === campus)); then(); }); }
