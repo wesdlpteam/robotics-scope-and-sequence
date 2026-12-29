@@ -449,7 +449,7 @@ const SCHOOLS = [
 ];
 
 const CHECKS = [
-  ['SPIKE Prime for Year 6', 'LEGO stopped selling it directly on 30 June 2026. Count the sets you own, buy any spares soon, and plan on the app working until 30 June 2031. LEGO has not named a direct replacement, but it now points schools to its Computer Science & AI kits.', 1],
+  ['SPIKE Prime for Year 6', 'LEGO stopped selling it directly on 30 June 2026. Count the sets you own and list any missing parts now. LEGO says the spares it keeps are for warranty repairs, so do not count on buying more. The app is supported until 30 June 2031. LEGO has not named a direct replacement, but it now points schools to its Computer Science & AI kits.', 1],
   ['Ari and the WiFi', 'iPads can only reach Ari over WiFi, and the first setup needs a computer. Ari can only join a 2.4 GHz network, so tell ICT that first. Ask them to try one robot on the school network before you buy or hand out the class set.', 1],
   ['CoDrone EDU', 'The maker lists this drone for ages 12 and up, and most Year 5 and 6 students are younger than that. Agree on whether your students will fly it, and who approves flying at each campus. Check the current CASA rules too. Nothing leaves the ground until that is in writing.', 1],
   ['Tale-Bot Pro', 'The maker\'s guide says one step is 10 cm and one turn is a quarter turn, so check that your mats have 10 cm squares. Tale-Bot turns itself off after an hour without use, and it will not run while it is charging.'],
