@@ -1657,13 +1657,13 @@ const SIMS = [
     el.querySelector('.tiles').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.t; el.querySelectorAll('.tiles button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
     el.querySelector('[data-cl]').onclick = () => { if (busy) return; for (const k in map) delete map[k]; paint(); home(); say(el, '', 'Fresh floor', 'indi always starts on green.'); };
     el.querySelector('[data-go]').onclick = async () => {
-      if (busy) return; busy = true; home(); let c = 0, r = 3, d = 0, ms = 420, turns = 0; say(el, '', 'Rolling', 'Read the colours out loud as it goes.');
+      if (busy) return; busy = true; home(); let c = 0, r = 3, d = 0, ms = 420, turns = 0, read = 0; say(el, '', 'Rolling', 'Read the colours out loud as it goes.');
       for (let n = 0; n < 40; n++) {
         const h = ((d % 4) + 4) % 4, nc = c + [1, 0, -1, 0][h], nr = r + [0, 1, 0, -1][h], [x0, y0] = ctr(c, r), [x1, y1] = ctr(nc, nr);
         await A.run(ms, q => at(bot, x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, d * 90)); c = nc; r = nr; const k = c + ',' + r;
         if (c < 0 || r < 0 || c >= W || r >= H) { busy = false; return say(el, 'no', 'indi left the room', 'Nothing told it to turn or stop. Which square needs a tile?'); }
-        if (water.includes(k)) { busy = false; return say(el, 'no', 'Into the pond', 'Find the last tile indi crossed. That is the one to change.'); }
-        const t = map[k];
+        if (water.includes(k)) { busy = false; return say(el, 'no', 'Into the pond', read ? 'Find the last tile indi crossed. Change that one, or add a tile after it.' : 'Green only says go, so indi kept rolling straight. Lay a tile before the pond that tells it to turn.'); }
+        const t = map[k]; if (t) read++;
         if (t === 'p' || t === 'b') { const s = d; d += t === 'b' ? 1 : -1; turns++; await A.run(320, q => at(bot, x1, y1, (s + (d - s) * io(q)) * 90)); }
         if (t === 'y') ms = 800;
         if (t === 'r' || t === 'v') { if (t === 'v') await A.run(900, q => at(bot, x1, y1, d * 90 + 720 * eo(q))); busy = false; return k === goal ? (t === 'v' ? say(el, 'ok', 'Special delivery!', `${turns} turns and a party. Cover indi and see if a friend can read your road.`) : say(el, 'ok', 'Home safe', 'It stopped in the right place. Try purple if you want a party.')) : say(el, 'no', 'Stopped too soon', 'The tile worked, but it is in the wrong spot. The house is top right.'); }
@@ -1801,8 +1801,8 @@ const SIMS = [
     el.querySelectorAll('[data-go]').forEach(b => b.onclick = async () => {
       if (busy) return; busy = true; const lock = on => el.querySelectorAll('input').forEach(x => x.disabled = on); lock(true); const s = v('s'), t = v('t'), k = +b.dataset.go; if (k === 5 || dots.length >= 5) dots = []; plot();
       for (let i = 0; i < k; i++) { const slip = s * .17 + (Math.random() - .5) * s * .075, end = t - slip, crash = end <= 0, to = crash ? 0 : end; place(48, 1); await A.run((k > 1 ? 620 : 1150) * (70 / (s + 25)), q => place(48 + (t - 48) * q, 1)); await A.run(k > 1 ? 170 : 330, q => place(t + (to - t) * eo(q), 1)); if (crash) await A.run(180, q => at(bot, gx(0) + Math.sin(q * Math.PI) * 9, FY)); dots.push(to); plot(); await A.run(k > 1 ? 90 : 10, () => {}); }
-      busy = false; lock(false); const good = dots.filter(d => d >= 5 && d <= 10).length, last = dots[dots.length - 1];
-      if (dots.length >= 5) good >= 4 ? say(el, 'ok', `${good} out of 5. Brief met.`, s <= 45 ? 'Slow and steady. Could you go faster and still pass?' : 'Fast and accurate. Write those two numbers down, with the reason for each.') : say(el, 'no', `${good} out of 5. Not yet.`, last < 5 ? 'Most runs end too close. Change the limit or the speed, but only one.' : 'Most runs stop too early or scatter too much. Change one value and run five more.');
+      busy = false; lock(false); const good = dots.filter(d => d >= 5 && d <= 10).length, near = dots.some(d => d < 5), far = dots.some(d => d > 10), last = dots[dots.length - 1];
+      if (dots.length >= 5) good >= 4 ? say(el, 'ok', `${good} out of 5. Brief met.`, s <= 45 ? 'Slow and steady. Could you go faster and still pass?' : 'Fast and accurate. Write those two numbers down, with the reason for each.') : say(el, 'no', `${good} out of 5. Not yet.`, near && far ? 'Some runs stopped too close and some too far away. A slower robot stops in nearly the same place every time.' : near ? 'The misses were all too close to the wall. Raise the limit or slow down, but change only one.' : 'The misses were all too far from the wall. Try a smaller limit and run five more.');
       else last === 0 ? say(el, 'no', 'It hit the wall', 'At this speed it needs more room to stop.') : last < 5 ? say(el, 'no', `${last.toFixed(1)} cm. Too close.`, 'Give it a bigger limit, or slow down.') : last > 10 ? say(el, 'no', `${last.toFixed(1)} cm. Too far.`, 'It stopped early. Try a smaller limit.') : say(el, '', `${last.toFixed(1)} cm. In the zone.`, 'One good run is not proof. Now run it five times.');
     });
     return () => A.stop();
@@ -1828,7 +1828,7 @@ const SIMS = [
       await leg(0, top, f, top, 500 + f * 5.5, 7); await leg(f, top, f, 0, 300 + top * 7, 0); busy = false; const pad = Math.abs(f - padX) <= 15;
       if (thru && pad) say(el, 'ok', 'Mission complete', 'Through the hoop and down on the pad. In a real lesson, the safety officer calls all clear before anyone steps forward.');
       else if (thru) say(el, 'no', 'Good height, wrong spot', f < padX ? 'Through the hoop, but it landed short of the pad.' : 'Through the hoop, but it flew past the pad.');
-      else say(el, 'no', f < hoop[0] ? 'It never reached the hoop' : 'It missed the hoop', f < hoop[0] ? 'Fly further forward.' : top + 12 < hoop[1] ? 'The drone flew underneath. Add some height.' : 'The drone flew over the top. Take some height off.');
+      else say(el, 'no', f < hoop[0] + 10 ? 'It never got through the hoop' : 'It missed the hoop', f < hoop[0] + 10 ? 'Fly further forward.' : top + 12 < hoop[1] ? 'The drone flew underneath. Add some height.' : 'The drone flew over the top. Take some height off.');
     };
     return () => A.stop();
   } }
