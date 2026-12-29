@@ -192,8 +192,8 @@ const YEARS = [
   mix: [['The student thinks the AI understands what it sees.', 'Show it nonsense. It still gives an answer. \"What is it really matching?\"'], ['The student adds more of the same examples.', 'Ask: \"What kind of example have we never shown it?\"']],
   words: ['variable', 'event', 'train', 'example', 'pattern', 'fair'],
   groups: 'Groups of four, one kit. Builder, coder, tester, data keeper.',
-  before: ['Make a free LEGO account. All but one of these lessons ask you to log in. Students do not need an account.', 'Open the Coding Canvas on your school devices before the first lesson.', 'Each lesson has a PIN on its slides. Students type it in to open that lesson.', 'Set out the first bag of parts in trays. There are 321 pieces in a kit.'],
-  care: 'LEGO says the AI runs on the device and no images are collected. Still, tell students and families what the camera is for.',
+  before: ['Make a free LEGO account. All but one of these lessons ask you to log in. Students do not need an account.', 'Each group needs one device: an iPad with the Coding Canvas app, or a laptop with Chrome or Edge. It needs Bluetooth, and a camera for the AI lessons. Try it before the first lesson.', 'Each lesson has a PIN on its slides. Students type it in to open that lesson.', 'Charge the motor and the colour sensor. A full charge takes up to 40 minutes and lasts at least two lessons in a row. A red flash means it needs charging.', 'Set out the first bag of parts in trays. There are 321 pieces in a kit.'],
+  care: 'LEGO says the AI runs on the device, deletes the camera images straight away and collects no personal data. Still, tell students and families what the camera is for.',
   alt: 'Students gather around a laptop and a LEGO model they have built', photoCredit: 'LEGO Education',
   links: [['LEGO Computer Science & AI lessons', 'https://teach.legoeducation.com/en-au/computer-science/lessons'], ['LEGO Education', 'https://education.lego.com/en-au/']],
   ac: ['AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6D02']
@@ -225,7 +225,7 @@ const YEARS = [
   words: ['brief', 'system', 'variable', 'limit', 'evidence', 'trade-off'],
   groups: 'Groups of three: engineer, coder, tester.',
   before: ['Update the hub and the app a week ahead.', 'Number the kits and check the motors and sensors are all there.', 'Leave half-built models on a labelled shelf. Rebuilding eats lessons.'],
-  care: 'Good news and bad news on this kit. LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and spare parts until 30 June 2028, so the sets you own have years left in them.',
+  care: 'Good news and bad news on this kit. LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and the lessons stay online until then, so the sets you own have years left in them. LEGO is keeping spare parts until 30 June 2028, but it says those are for warranty repairs, so do not count on buying them.',
   alt: 'Two students laugh as they test a robotic arm built from LEGO SPIKE Prime', photoCredit: 'LEGO Education',
   links: [['LEGO\'s SPIKE update', 'https://education.lego.com/en-au/spike-update-2026/'], ['SPIKE lessons', 'https://education.lego.com/en-au/lessons/']],
   ac: ['AC9TDI6P01', 'AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C01', 'VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6S01']

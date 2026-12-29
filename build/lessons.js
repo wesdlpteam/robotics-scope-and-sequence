@@ -292,7 +292,7 @@ const PLANS = {
       [5, 'Learning from examples', `Explain that some computer programs learn this way. They get examples, and nobody tells them the rule.`, `It only knows what it has seen.`]],
     ask: `Could a different rule fit the same examples?`,
     stuck: `Use a rule you can see straight away, such as legs or no legs.`, more: `Find the smallest set of examples that still gives the rule away.` },
-  { need: ['The model each group trained in Copy That', 'A results table: what we showed it, what it said, right or wrong', 'A few volunteers who were not in the examples'],
+  { need: ['The model each group trained in Copy That, on a device with a camera', 'A results table: what we showed it, what it said, right or wrong', 'A few volunteers who were not in the examples'],
     steps: [
       [5, 'Try to fool it', `Take one group's model and show it something silly. It will still give an answer.`, `Can we fool it?`],
       [15, 'Test it properly', `Groups test with new people, odd angles and different light, ten tries in all. Every result goes in the table.`, `New people. New angles. Write down every result.`],
