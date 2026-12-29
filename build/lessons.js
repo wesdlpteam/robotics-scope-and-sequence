@@ -7,7 +7,7 @@ const PLANS = {
     steps: [
       [5, 'Robot on the loose', `You are the robot. Let the class steer you to the door with any words they like, and get stuck on purpose when the words are vague.`, `I am a robot. How do I get to the door?`],
       [10, 'Three words only', `Show the three arrow cards and stand up together. Say each word and do it. Forward is one square. A turn stays on the spot. Repeat until nobody takes a step when they turn.`, `Forward. Turn left. Turn right.`],
-      [15, 'Drive your friend', `In threes, on taped squares. One child is the robot, one gives the words and one watches for mistakes. Swap after every trip.`, `Drive your friend to the star.`],
+      [15, 'Drive your friend', `In threes, on taped squares. One child is the robot, one gives the words or holds up the arrow cards, and one watches for mistakes. Swap after every trip. If walking is hard for a child, they can move the toy or star along the squares.`, `Drive your friend to the star.`],
       [10, 'The missing word', `Read out a path with one instruction left out. Let the robot end up in the wrong place, then ask where the missing word goes.`, `Oh no! What did we forget?`],
       [5, 'Where does it stop?', `Sit down together. One child says three words and another points to the square where the robot would end up.`, `Say three words. Where does the robot stop?`]],
     ask: `What did the robot do that you did not mean?`,
@@ -59,11 +59,11 @@ const PLANS = {
     stuck: `Use two pictures, close together.`, more: `Add a fourth picture, or drive the story backwards and hear how it changes.` }
 ],
 1: [
-  { need: ['Large colour cards: green, yellow, red, pink and blue, and a small set for each pair', 'A hall or playground', 'A big sheet of paper for the colour key'],
+  { need: ['Large colour cards: green, yellow, red, pink and blue, and a small set for each pair. Draw a different symbol on each colour for children who cannot tell the colours apart', 'A hall or playground', 'A big sheet of paper for the colour key'],
     steps: [
       [5, 'Green means go', `Play with green, yellow and red only. Children walk, slow down and freeze.`, `Green, go. Yellow, slow. Red, stop.`],
       [10, 'Add the turns', `Add pink for left and blue for right. Everyone starts by facing the same way. Call each colour as you hold it up, then stop calling it.`, `Pink turns left. Blue turns right.`],
-      [10, 'Read the colours', `In pairs, one child holds up cards and the other moves. Swap after five cards.`, `Watch the card. Do what it says.`],
+      [10, 'Read the colours', `In pairs, one child holds up cards and the other moves. Swap after five cards. If walking is hard for a child, they can show each move with their hands.`, `Watch the card. Do what it says.`],
       [10, 'Change the rule', `Tell half the class, in secret, that green now means hop. Run it and let the confusion build. Then ask what went wrong.`, `What if green means two things?`],
       [10, 'Write the key', `Make a class colour key together. Agree that each colour means one thing, and have everyone sign it.`, `One colour. One job.`]],
     ask: `What happens if we do not agree on what a colour means?`,
@@ -118,7 +118,7 @@ const PLANS = {
   { need: ['Masking tape, to mark two crossroads for each group', 'A coin and a student sheet for each group', 'Paper arrows to use as signs'],
     steps: [
       [5, 'Which way?', `Walk up to a taped crossroad and stop. Ask which way to go. With no sign, one answer is as good as another.`, `No sign. Which way should I go?`],
-      [10, 'Toss for it', `Groups walk to the crossroad ten times and toss a coin each time: heads left, tails right. They tally every trip.`, `Heads left. Tails right. Keep a tally.`],
+      [10, 'Toss for it', `Groups walk to the crossroad ten times and toss a coin each time: heads left, tails right. They tally every trip. If walking is hard for a child, tape a small crossroad on a table and trace it with a finger instead.`, `Heads left. Tails right. Keep a tally.`],
       [10, 'Add a sign', `Give each group one arrow to put before the corner. They walk it ten more times and tally again.`, `Follow the sign. What does your tally say now?`],
       [15, 'Two crossroads', `Join two crossroads together and name the place at each end. Groups add signs that always lead to the library.`, `Can your signs always get us to the library?`],
       [5, 'Chance or rule?', `Read out five things, such as rolling a dice or walking on the left in the corridor. Children vote.`, `Is it chance, or is it a rule?`]],
@@ -231,7 +231,7 @@ const PLANS = {
     steps: [
       [5, 'Face the number', `Mark 0, 90, 180 and 270 on the floor. Call a number and have everyone turn to face it.`, `Face 90. Now face 270.`],
       [10, 'Walk and count', `One student walks at a steady pace for 3 seconds on a heading of 90. Measure how far they went.`, `Heading 90. Three seconds. How far?`],
-      [15, 'Write it, walk it', `Groups write two instructions, each with a heading and a time. Another group walks them and marks where they finish.`, `Write a heading and a time. Swap and walk it.`],
+      [15, 'Write it, walk it', `Groups write two instructions, each with a heading and a time. Another group walks them and marks where they finish. If walking is hard for a student, they can time the walk, call the heading or mark the finish.`, `Write a heading and a time. Swap and walk it.`],
       [10, 'Why so different?', `Two students walk the same instruction and finish in different places. Ask what the instruction left out. Listen for speed.`, `Same code, different finish. Why?`],
       [5, 'In between', `Point to 45, then 135. Ask what heading would take you to the door.`, `What heading is the door?`]],
     ask: `Which numbers decide how far you go?`,
@@ -371,7 +371,7 @@ d5: [
       [5, 'What could go wrong?', `Ask for every way an indoor flight could go wrong. Write them all down.`, `What could go wrong?`],
       [10, 'Four jobs', `Explain the pilot, coder, spotter and safety officer. Match each problem on the list to the person who would stop it.`, `Pilot. Coder. Spotter. Safety officer.`],
       [10, 'Mark it out', `Crews mark the flying area, the landing pad and the line that everyone stands behind.`, `Where is it safe to stand?`],
-      [15, 'Practise the stop', `Practise two actions on the controller. To land, hold L1 for three seconds, and the drone comes down under control. For an emergency stop, hold L1 and pull the left joystick down. That cuts the motors at once, so it is only for danger. Then walk through pretend flights where anyone can call stop. Swap jobs and repeat until every student can do both actions without prompting.`, `If anyone calls stop, we stop.`],
+      [15, 'Practise the stop', `Practise two actions on the controller. To land, hold L1 for three seconds, and the drone comes down under control. For an emergency stop, hold L1 and pull the left joystick down. That cuts the motors at once, so it is only for danger. Then walk through pretend flights where anyone can call stop or raise an open hand. The safety officer watches for hands and passes the signal on. Swap jobs and repeat until every student can do both actions without prompting.`, `If anyone calls stop or raises a hand, we stop.`],
       [5, 'Crew check', `Each student explains somebody else's job.`, `What does the spotter do?`]],
     ask: `Who is allowed to call stop?`,
     stuck: `Give each job a one-line card to read aloud.`, more: `Write a checklist that another crew could use.` },
