@@ -127,6 +127,7 @@ section[tabindex="-1"]:focus { outline: none; }
 .pin.l span { right: calc(var(--ln) + 6px); top: -14px; } .pin.l::before { right: 8px; top: 3px; width: var(--ln); height: 2px; }
 .pin.t span { left: calc(-22px + var(--o, 0) * 1cqi); bottom: calc(var(--ln) + 6px); } .pin.t::before { left: 3px; bottom: 8px; height: var(--ln); width: 2px; }
 .pin.b span { left: calc(-22px + var(--o, 0) * 1cqi); top: calc(var(--ln) + 6px); } .pin.b::before { left: 3px; top: 8px; height: var(--ln); width: 2px; }
+.pinkey { display: none; }
 
 /* In page nav */
 .sub { position: sticky; top: var(--top); z-index: 40; background: #fff; border-bottom: 1px solid var(--rule); display: flex; gap: 2px; padding: 0 calc(var(--pad) - 12px); overflow-x: auto; scrollbar-width: none; }
@@ -491,6 +492,13 @@ footer :focus-visible { outline-color: #fff; }
 ::view-transition-old(field), ::view-transition-new(field) { height: 100%; width: 100%; object-fit: cover; object-position: 0 0; }
 
 /* Medium */
+/* Too narrow for labels beside the robot: number the dots and list them. */
+@media (max-width: 1180px) {
+  .fig, .pinkey { counter-reset: pin; } .pin { counter-increment: pin; left: calc((var(--x) + var(--m, 0)) * 1%); width: 24px; height: 24px; margin: -12px 0 0 -12px; } .pin span { display: none; }
+  .pin::before, .pinkey li::before { content: counter(pin); background: var(--purple); color: #fff; font: 900 13px/18px var(--disp); text-align: center; } .pin.r::before, .pin.l::before, .pin.t::before, .pin.b::before { inset: 0; width: auto; height: auto; border-radius: 50%; }
+  .pinkey { display: grid; gap: 10px; width: 100%; margin: 0; padding: 0; list-style: none; } .pinkey li { counter-increment: pin; display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: center; font: 800 16px/1.3 var(--disp); } .pinkey li::before { width: 24px; height: 24px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; }
+  .hero .bot { flex-direction: column; align-items: center; justify-content: flex-end; gap: 26px; }
+}
 @media (max-width: 1240px) {
   .brand div > span { display: none; }
   .panel:not(.on) .nm { font-size: 13px; left: 12px; right: 6px; }
@@ -545,14 +553,13 @@ footer :focus-visible { outline-color: #fff; }
   .glance img { grid-column: 3; grid-row: 1 / span 2; width: 92px; height: 76px; }
   .glance .bi { grid-column: 2; grid-row: 1; } .glance .fresh { grid-column: 2; font-size: 16px; margin-top: 8px; } .glance .cap { grid-column: 2 / span 2; font-size: 16px; margin-top: 4px; }
   .three, .fits, .look3, .mix, .cur2, .next, .sch, .chk, .th, footer .f, .dh, .dgrid, .dwhen { grid-template-columns: 1fr; }
-  .dfig { margin-top: 64px; width: min(100%, 340px); }
+  .dfig { margin-top: 0; width: min(100%, 340px); }
   .road.mini li { grid-template-columns: 58px minmax(0, 1fr); } .road.mini .stop { width: 58px; height: 58px; font-size: 30px; } .road.mini li::before { left: 26px; }
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .hero .txt { padding: 34px var(--pad) 0; }
-  .hero .bot { padding: 92px 26px 96px; }
+  .hero .bot { padding: 34px var(--pad) 96px; }
   .hero .fig { width: min(100%, 330px); }
   .hero .big { font-size: 112vw; top: auto; bottom: 60px; translate: 0 0; } .hero .big.sm { font-size: 56vw; bottom: 130px; }
-  .pin span { font-size: 14px; max-width: 132px; padding: 7px 9px; }
   .blk .step { width: 44px; min-height: 44px; } .blk select { min-height: 44px; } input[type=range] { height: 44px; } .brand { min-height: 40px; }
   .sub { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
   .sub { padding: 0 8px; } .sub button { margin: 0; }
@@ -602,7 +609,7 @@ footer :focus-visible { outline-color: #fff; }
   .lhero { background: #fff !important; color: var(--ink) !important; border-top: 7pt solid var(--bg); } .lhero h1 { font-size: 26pt; color: var(--purple); margin-top: 8pt; } .lhero .yr { font-size: 11pt; margin-top: 4pt; } .lhero .idea { font-size: 11pt; margin: 3pt 0 0; } .lh { padding: 0; grid-template-columns: 1.6fr 1fr; gap: 18pt; align-items: start; } .ready h2 { font-size: 13pt; margin: 8pt 0 2pt; } .ready li { font-size: 9.5pt; padding: 3pt 0 3pt 16pt; } .ready li svg { width: 10pt; height: 10pt; top: 5pt; }
   .plan45 .head { display: block; margin-bottom: 6pt; } .plan45 .head p { font-size: 10pt; max-width: none; margin-top: 3pt; } .mins li { grid-template-columns: 52pt 1fr 130pt; padding: 6pt 0; gap: 12pt; break-inside: avoid; } .slide1 { display: block; aspect-ratio: auto; min-height: 0; background: none !important; color: var(--purple) !important; font: 900 10.5pt/1.2 var(--disp); padding: 0 0 0 9pt; border-left: 2pt solid var(--bg); border-radius: 0; } .slide1::before { content: 'On the board'; display: block; font: 700 8pt/1.4 var(--disp); color: var(--ink); } .mins .m { font-size: 10pt; } .mins .m b { font-size: 22pt; } .mins .tx p { font-size: 10pt; margin-top: 2pt; max-width: none; }
   .roam { background: none; } .roam h2 { margin-bottom: 6pt; } .r3 { grid-template-columns: 1.3fr 1fr 1fr; gap: 14pt; } .r3 > :first-child { grid-column: auto; } .r3 p { font-size: 10pt; margin-top: 2pt; } .r3 .q { font-size: 13pt; } .roam .kw { margin-top: 8pt; } .roam .kw b, .roam .kw span { font-size: 9.5pt; padding: 3pt 5pt; } .roam .kw b { padding-left: 0; } .safe ul { margin-top: 4pt; gap: 0 16pt; grid-template-columns: 1fr 1fr; } .safe li { font-size: 9pt; line-height: 1.25; padding: 2pt 0 2pt 15pt; } .safe li svg { width: 9pt; height: 9pt; top: 4pt; } .fitin { break-inside: avoid; } .fitin p { font-size: 10pt; margin-top: 3pt; }
-  .top, .sub, .try, .next, footer, .acts, .grow, .seg, .kit figure, .herol, .hero .big, .pin { display: none !important; }
+  .top, .sub, .try, .next, footer, .acts, .grow, .seg, .kit figure, .herol, .hero .big, .pin, .pinkey { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .wrap { padding: 14pt 0 0; } h2 { font-size: 19pt; } h3, .road h3, .fit h3 { font-size: 12.5pt !important; }
   .hero { min-height: 0; grid-template-columns: 2.2fr 1fr; } .hero .txt { padding: 14pt; } .hero .bot { padding: 12pt; } .hero h1 { font-size: 27pt; } .hero .idea { font-size: 12pt; margin-top: 8pt; } .hero .intro { font-size: 10pt; margin-bottom: 0; }

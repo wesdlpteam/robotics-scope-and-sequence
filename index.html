@@ -136,6 +136,7 @@ section[tabindex="-1"]:focus { outline: none; }
 .pin.l span { right: calc(var(--ln) + 6px); top: -14px; } .pin.l::before { right: 8px; top: 3px; width: var(--ln); height: 2px; }
 .pin.t span { left: calc(-22px + var(--o, 0) * 1cqi); bottom: calc(var(--ln) + 6px); } .pin.t::before { left: 3px; bottom: 8px; height: var(--ln); width: 2px; }
 .pin.b span { left: calc(-22px + var(--o, 0) * 1cqi); top: calc(var(--ln) + 6px); } .pin.b::before { left: 3px; top: 8px; height: var(--ln); width: 2px; }
+.pinkey { display: none; }
 
 /* In page nav */
 .sub { position: sticky; top: var(--top); z-index: 40; background: #fff; border-bottom: 1px solid var(--rule); display: flex; gap: 2px; padding: 0 calc(var(--pad) - 12px); overflow-x: auto; scrollbar-width: none; }
@@ -500,6 +501,13 @@ footer :focus-visible { outline-color: #fff; }
 ::view-transition-old(field), ::view-transition-new(field) { height: 100%; width: 100%; object-fit: cover; object-position: 0 0; }
 
 /* Medium */
+/* Too narrow for labels beside the robot: number the dots and list them. */
+@media (max-width: 1180px) {
+  .fig, .pinkey { counter-reset: pin; } .pin { counter-increment: pin; left: calc((var(--x) + var(--m, 0)) * 1%); width: 24px; height: 24px; margin: -12px 0 0 -12px; } .pin span { display: none; }
+  .pin::before, .pinkey li::before { content: counter(pin); background: var(--purple); color: #fff; font: 900 13px/18px var(--disp); text-align: center; } .pin.r::before, .pin.l::before, .pin.t::before, .pin.b::before { inset: 0; width: auto; height: auto; border-radius: 50%; }
+  .pinkey { display: grid; gap: 10px; width: 100%; margin: 0; padding: 0; list-style: none; } .pinkey li { counter-increment: pin; display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: center; font: 800 16px/1.3 var(--disp); } .pinkey li::before { width: 24px; height: 24px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; }
+  .hero .bot { flex-direction: column; align-items: center; justify-content: flex-end; gap: 26px; }
+}
 @media (max-width: 1240px) {
   .brand div > span { display: none; }
   .panel:not(.on) .nm { font-size: 13px; left: 12px; right: 6px; }
@@ -554,14 +562,13 @@ footer :focus-visible { outline-color: #fff; }
   .glance img { grid-column: 3; grid-row: 1 / span 2; width: 92px; height: 76px; }
   .glance .bi { grid-column: 2; grid-row: 1; } .glance .fresh { grid-column: 2; font-size: 16px; margin-top: 8px; } .glance .cap { grid-column: 2 / span 2; font-size: 16px; margin-top: 4px; }
   .three, .fits, .look3, .mix, .cur2, .next, .sch, .chk, .th, footer .f, .dh, .dgrid, .dwhen { grid-template-columns: 1fr; }
-  .dfig { margin-top: 64px; width: min(100%, 340px); }
+  .dfig { margin-top: 0; width: min(100%, 340px); }
   .road.mini li { grid-template-columns: 58px minmax(0, 1fr); } .road.mini .stop { width: 58px; height: 58px; font-size: 30px; } .road.mini li::before { left: 26px; }
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .hero .txt { padding: 34px var(--pad) 0; }
-  .hero .bot { padding: 92px 26px 96px; }
+  .hero .bot { padding: 34px var(--pad) 96px; }
   .hero .fig { width: min(100%, 330px); }
   .hero .big { font-size: 112vw; top: auto; bottom: 60px; translate: 0 0; } .hero .big.sm { font-size: 56vw; bottom: 130px; }
-  .pin span { font-size: 14px; max-width: 132px; padding: 7px 9px; }
   .blk .step { width: 44px; min-height: 44px; } .blk select { min-height: 44px; } input[type=range] { height: 44px; } .brand { min-height: 40px; }
   .sub { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
   .sub { padding: 0 8px; } .sub button { margin: 0; }
@@ -611,7 +618,7 @@ footer :focus-visible { outline-color: #fff; }
   .lhero { background: #fff !important; color: var(--ink) !important; border-top: 7pt solid var(--bg); } .lhero h1 { font-size: 26pt; color: var(--purple); margin-top: 8pt; } .lhero .yr { font-size: 11pt; margin-top: 4pt; } .lhero .idea { font-size: 11pt; margin: 3pt 0 0; } .lh { padding: 0; grid-template-columns: 1.6fr 1fr; gap: 18pt; align-items: start; } .ready h2 { font-size: 13pt; margin: 8pt 0 2pt; } .ready li { font-size: 9.5pt; padding: 3pt 0 3pt 16pt; } .ready li svg { width: 10pt; height: 10pt; top: 5pt; }
   .plan45 .head { display: block; margin-bottom: 6pt; } .plan45 .head p { font-size: 10pt; max-width: none; margin-top: 3pt; } .mins li { grid-template-columns: 52pt 1fr 130pt; padding: 6pt 0; gap: 12pt; break-inside: avoid; } .slide1 { display: block; aspect-ratio: auto; min-height: 0; background: none !important; color: var(--purple) !important; font: 900 10.5pt/1.2 var(--disp); padding: 0 0 0 9pt; border-left: 2pt solid var(--bg); border-radius: 0; } .slide1::before { content: 'On the board'; display: block; font: 700 8pt/1.4 var(--disp); color: var(--ink); } .mins .m { font-size: 10pt; } .mins .m b { font-size: 22pt; } .mins .tx p { font-size: 10pt; margin-top: 2pt; max-width: none; }
   .roam { background: none; } .roam h2 { margin-bottom: 6pt; } .r3 { grid-template-columns: 1.3fr 1fr 1fr; gap: 14pt; } .r3 > :first-child { grid-column: auto; } .r3 p { font-size: 10pt; margin-top: 2pt; } .r3 .q { font-size: 13pt; } .roam .kw { margin-top: 8pt; } .roam .kw b, .roam .kw span { font-size: 9.5pt; padding: 3pt 5pt; } .roam .kw b { padding-left: 0; } .safe ul { margin-top: 4pt; gap: 0 16pt; grid-template-columns: 1fr 1fr; } .safe li { font-size: 9pt; line-height: 1.25; padding: 2pt 0 2pt 15pt; } .safe li svg { width: 9pt; height: 9pt; top: 4pt; } .fitin { break-inside: avoid; } .fitin p { font-size: 10pt; margin-top: 3pt; }
-  .top, .sub, .try, .next, footer, .acts, .grow, .seg, .kit figure, .herol, .hero .big, .pin { display: none !important; }
+  .top, .sub, .try, .next, footer, .acts, .grow, .seg, .kit figure, .herol, .hero .big, .pin, .pinkey { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .wrap { padding: 14pt 0 0; } h2 { font-size: 19pt; } h3, .road h3, .fit h3 { font-size: 12.5pt !important; }
   .hero { min-height: 0; grid-template-columns: 2.2fr 1fr; } .hero .txt { padding: 14pt; } .hero .bot { padding: 12pt; } .hero h1 { font-size: 27pt; } .hero .idea { font-size: 12pt; margin-top: 8pt; } .hero .intro { font-size: 10pt; margin-bottom: 0; }
@@ -672,7 +679,7 @@ const YEARS = [
   idea: 'A robot does exactly what it is told, in the order it is told.',
   intro: 'Children press buttons on top of Tale-Bot to send it across a mat. There is no screen. The hard part is the thinking: deciding which move comes first.',
   fresh: 'Order', end: 'Tell a short story by sending Tale-Bot through three pictures.',
-  pins: [ { x: 44, y: 16, t: 'Forward', side: 't', l: 20, o: -9 }, { x: 56, y: 11, t: 'Go', side: 't', l: 16, o: 3 }, { x: 9, y: 60, t: 'The front', side: 'b', l: 25, o: -7 } ],
+  pins: [ { x: 44, y: 16, t: 'Forward', side: 't', l: 20, o: -9, m: -5 }, { x: 56, y: 11, t: 'Go', side: 't', l: 16, o: 3, m: 4 }, { x: 9, y: 60, t: 'The front', side: 'b', l: 25, o: -7 } ],
   skills: {
     steps: ['Put two to five moves in order to reach a place.', 'Children lay arrow cards on the mat and walk the path with a finger before anyone touches a button.'],
     code: ['Press the matching buttons in order, then press go.', 'They clear the old code first. One child reads the cards aloud while another presses.'],
@@ -705,7 +712,7 @@ const YEARS = [
   idea: 'A robot can read a signal, and each signal means one thing.',
   intro: 'indi is a little car that reads the colour underneath it. Children lay coloured tiles on the floor and the tiles are the code. Blue turns right. Pink turns left. Purple throws a party.',
   fresh: 'Signals', end: 'Design a road that delivers something, then swap it with another group to read.',
-  pins: [ { x: 18, y: 72, t: 'Front lights', side: 'b', l: 17 }, { x: 49, y: 33, t: 'Top light shows the colour it read', side: 't', l: 27 }, { x: 49, y: 95, t: 'Colour sensor is underneath', side: 'b', l: 10 } ],
+  pins: [ { x: 18, y: 72, t: 'Front lights', side: 'b', l: 17 }, { x: 49, y: 33, t: 'Top light shows the colour it read', side: 't', l: 31 }, { x: 49, y: 95, t: 'Colour sensor is underneath', side: 'b', l: 10 } ],
   skills: {
     steps: ['Plan a road of five to eight tiles with a start, two turns and an end.', 'Groups draw the road on grid paper before they collect any tiles.'],
     code: ['Use one colour for one command, and read a road of tiles aloud.', '\"Green go, blue right, green go, purple celebrate.\"'],
@@ -737,7 +744,7 @@ const YEARS = [
   idea: 'A rule can decide what happens next, and people choose the rule.',
   intro: 'Ari follows a line drawn in marker. Small colour codes on the line tell it to speed up, slow down or turn. With no code at a corner, Ari picks a way at random. That is the moment to teach.',
   fresh: 'Choices', end: 'Draw a map that gets Ari to a place someone needs to go.',
-  pins: [ { x: 48, y: 10, t: 'Touchscreen', side: 't' }, { x: 60, y: 57, t: 'Sensors that notice things nearby', side: 'r', l: 42, w: 118 }, { x: 50, y: 98, t: 'Line and colour sensors are underneath', side: 'b' } ],
+  pins: [ { x: 48, y: 10, t: 'Touchscreen', side: 't', l: 11 }, { x: 60, y: 57, t: 'Sensors that notice things nearby', side: 'r', l: 42, w: 118 }, { x: 50, y: 98, t: 'Line and colour sensors are underneath', side: 'b' } ],
   skills: {
     steps: ['Plan a route with a choice in it: at this corner, go this way.', 'Children mark each junction on paper and write a direction beside it.'],
     code: ['Use colour codes for speed and direction, in the right place and order.', 'They can say why \"green, black, red\" is not the same as \"red, black, green\".'],
@@ -2236,7 +2243,9 @@ const noFit = i => `<p class="nofit">No match listed for ${YEARS[i].label} at ${
 // Every match and near miss for one year at the chosen campus.
 const yearFits = i => { const f = FITS.filter(x => x.c === campus && x.y === i && !x.drone), no = LEAVE.filter(x => x.c === campus && x.y === i); return `${f.length ? `<div class="fits">${f.map(x => fitCard(x, YEARS[i], f.length === 1)).join('')}</div>` : noFit(i)}${no.length ? `<h3 class="leaveh">Leave the robot out of ${no.length > 1 ? 'these' : 'this one'}</h3>${leaveList(no)}` : ''}`; };
 const campusSeg = () => `<div class="seg" role="group" aria-label="Campus">${CAMPUS.map((c, i) => `<button type="button" data-campus="${i}" aria-pressed="${i === campus}">${c}</button>`).join('')}</div>`;
-const pins = y => y.pins.map(p => `<span class="pin ${p.side}" data-side="${p.side}" style="--x:${p.x};--y:${p.y}${p.l ? ';--l:' + p.l : ''}${p.o ? ';--o:' + p.o : ''}${p.w ? `;--w:${p.w}px` : ''}"><span>${p.t}</span></span>`).join('');
+const pins = y => y.pins.map(p => `<span class="pin ${p.side}" data-side="${p.side}" style="--x:${p.x};--y:${p.y}${p.l ? ';--l:' + p.l : ''}${p.o ? ';--o:' + p.o : ''}${p.w ? `;--w:${p.w}px` : ''}${p.m ? ';--m:' + p.m : ''}"><span>${p.t}</span></span>`).join('');
+// On a phone there is no room beside the robot, so the dots carry numbers and this list explains them.
+const pinKey = y => `<ol class="pinkey">${y.pins.map(p => `<li>${p.t}</li>`).join('')}</ol>`;
 const HW = ['600px', '620px', '470px', '440px', '500px', '600px', '690px', '650px'];
 const STOP = ['10px', '16px', '0', '50%', '50%', '8px', '8px', '50%'];
 
@@ -2244,7 +2253,7 @@ function droneSection(i) {
   const D = DRONE, T = D[i], dd = `--lb:${D.bg};--lf:${D.ink};--stop:50%`;
   return `<section class="dsec" id="drone" style="${vars(D)}"><div class="wrap">
     <div class="dh"><div><h2>${T.head}</h2><p class="yr">Also in ${YEARS[i].label}: CoDrone EDU</p><p class="why">${T.why}</p></div>
-      <div class="fig dfig"><img class="drone" src="${IMG.r7}" alt="A CoDrone EDU drone">${pins(D)}</div></div>
+      ${pinKey(D)}<div class="fig dfig"><img class="drone" src="${IMG.r7}" alt="A CoDrone EDU drone">${pins(D)}</div></div>
     <div class="dgrid"><div><h3>Three drone lessons</h3><ol class="road mini" style="${dd}">${roadItems(lessonSet(i, true))}</ol></div>
       <div><h3>What flying adds</h3><dl class="dsk">${T.skills.map(s => `<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>
       <h3>Before anyone flies</h3><ul class="ticks">${D.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul></div></div>
@@ -2282,7 +2291,7 @@ function year(i) {
   <section class="hero${dark}"><span class="big" aria-hidden="true">${y.short}</span>${roadBox(i, 'herol')}
     <div class="txt"><h1>${y.head}</h1><p class="yr">${y.label} with ${y.robot}${y.plus ? ', plus ' + y.plus : ''}</p><p class="idea">${y.idea}</p><p class="intro">${y.intro}</p>
       <div class="acts"><a class="btn" href="#y${i}/try">Try it yourself ${ic('down')}</a><a class="btn line" href="#y${i}/lessons">See ${i === 5 ? "LEGO's" : 'the ' + words.toLowerCase()} lessons</a></div></div>
-    <div class="bot"><div class="fig" style="--hw:${HW[i]}"><img src="${i === 5 ? IMG.r5 : IMG['r' + i]}" alt="${y.robot}">${i === 5 ? '' : pins(y)}</div></div></section>
+    <div class="bot">${i === 5 ? '' : pinKey(y)}<div class="fig" style="--hw:${HW[i]}"><img src="${i === 5 ? IMG.r5 : IMG['r' + i]}" alt="${y.robot}">${i === 5 ? '' : pins(y)}</div></div></section>
   <nav class="sub" aria-label="On this page"><a href="#y${i}/try">Try it</a><a href="#y${i}/skills">What to teach</a><a href="#y${i}/lessons">${i === 5 ? 'LEGO lessons' : words + ' lessons'}</a>${i === 5 ? '<a href="#y5/extras">Our extras</a>' : ''}<a href="#y${i}/when">Units that fit</a><a href="#y${i}/look">What to look for</a><a href="#y${i}/kit">Robot know-how</a><a href="#y${i}/curriculum">Curriculum</a>${DRONE[i] ? `<a href="#y${i}/drone">CoDrone</a>` : ''}<button type="button" id="print">${ic('print')}Print</button></nav>
   <section class="try" id="try"><div class="wrap"><div class="head"><h2>${SIMS[i].title}</h2><p>${SIMS[i].lead}</p></div><div class="sim" id="sim"></div><div class="learnt"><b>${SIMS[i].word}</b><p>${SIMS[i].means}</p></div></div></section>
   <section id="skills"><div class="wrap"><div class="head"><h2>What to teach</h2><p>${i ? `Five skills, the same five as ${pr.label}, each one step further on.` : 'Five skills. They stay the same all the way to Year 6, and grow a little each year.'}</p></div>

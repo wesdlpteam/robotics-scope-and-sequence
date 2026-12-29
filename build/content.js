@@ -14,7 +14,7 @@ const YEARS = [
   idea: 'A robot does exactly what it is told, in the order it is told.',
   intro: 'Children press buttons on top of Tale-Bot to send it across a mat. There is no screen. The hard part is the thinking: deciding which move comes first.',
   fresh: 'Order', end: 'Tell a short story by sending Tale-Bot through three pictures.',
-  pins: [ { x: 44, y: 16, t: 'Forward', side: 't', l: 20, o: -9 }, { x: 56, y: 11, t: 'Go', side: 't', l: 16, o: 3 }, { x: 9, y: 60, t: 'The front', side: 'b', l: 25, o: -7 } ],
+  pins: [ { x: 44, y: 16, t: 'Forward', side: 't', l: 20, o: -9, m: -5 }, { x: 56, y: 11, t: 'Go', side: 't', l: 16, o: 3, m: 4 }, { x: 9, y: 60, t: 'The front', side: 'b', l: 25, o: -7 } ],
   skills: {
     steps: ['Put two to five moves in order to reach a place.', 'Children lay arrow cards on the mat and walk the path with a finger before anyone touches a button.'],
     code: ['Press the matching buttons in order, then press go.', 'They clear the old code first. One child reads the cards aloud while another presses.'],
@@ -47,7 +47,7 @@ const YEARS = [
   idea: 'A robot can read a signal, and each signal means one thing.',
   intro: 'indi is a little car that reads the colour underneath it. Children lay coloured tiles on the floor and the tiles are the code. Blue turns right. Pink turns left. Purple throws a party.',
   fresh: 'Signals', end: 'Design a road that delivers something, then swap it with another group to read.',
-  pins: [ { x: 18, y: 72, t: 'Front lights', side: 'b', l: 17 }, { x: 49, y: 33, t: 'Top light shows the colour it read', side: 't', l: 27 }, { x: 49, y: 95, t: 'Colour sensor is underneath', side: 'b', l: 10 } ],
+  pins: [ { x: 18, y: 72, t: 'Front lights', side: 'b', l: 17 }, { x: 49, y: 33, t: 'Top light shows the colour it read', side: 't', l: 31 }, { x: 49, y: 95, t: 'Colour sensor is underneath', side: 'b', l: 10 } ],
   skills: {
     steps: ['Plan a road of five to eight tiles with a start, two turns and an end.', 'Groups draw the road on grid paper before they collect any tiles.'],
     code: ['Use one colour for one command, and read a road of tiles aloud.', '\"Green go, blue right, green go, purple celebrate.\"'],
@@ -79,7 +79,7 @@ const YEARS = [
   idea: 'A rule can decide what happens next, and people choose the rule.',
   intro: 'Ari follows a line drawn in marker. Small colour codes on the line tell it to speed up, slow down or turn. With no code at a corner, Ari picks a way at random. That is the moment to teach.',
   fresh: 'Choices', end: 'Draw a map that gets Ari to a place someone needs to go.',
-  pins: [ { x: 48, y: 10, t: 'Touchscreen', side: 't' }, { x: 60, y: 57, t: 'Sensors that notice things nearby', side: 'r', l: 42, w: 118 }, { x: 50, y: 98, t: 'Line and colour sensors are underneath', side: 'b' } ],
+  pins: [ { x: 48, y: 10, t: 'Touchscreen', side: 't', l: 11 }, { x: 60, y: 57, t: 'Sensors that notice things nearby', side: 'r', l: 42, w: 118 }, { x: 50, y: 98, t: 'Line and colour sensors are underneath', side: 'b' } ],
   skills: {
     steps: ['Plan a route with a choice in it: at this corner, go this way.', 'Children mark each junction on paper and write a direction beside it.'],
     code: ['Use colour codes for speed and direction, in the right place and order.', 'They can say why \"green, black, red\" is not the same as \"red, black, green\".'],

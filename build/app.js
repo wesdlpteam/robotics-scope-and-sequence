@@ -104,7 +104,9 @@ const noFit = i => `<p class="nofit">No match listed for ${YEARS[i].label} at ${
 // Every match and near miss for one year at the chosen campus.
 const yearFits = i => { const f = FITS.filter(x => x.c === campus && x.y === i && !x.drone), no = LEAVE.filter(x => x.c === campus && x.y === i); return `${f.length ? `<div class="fits">${f.map(x => fitCard(x, YEARS[i], f.length === 1)).join('')}</div>` : noFit(i)}${no.length ? `<h3 class="leaveh">Leave the robot out of ${no.length > 1 ? 'these' : 'this one'}</h3>${leaveList(no)}` : ''}`; };
 const campusSeg = () => `<div class="seg" role="group" aria-label="Campus">${CAMPUS.map((c, i) => `<button type="button" data-campus="${i}" aria-pressed="${i === campus}">${c}</button>`).join('')}</div>`;
-const pins = y => y.pins.map(p => `<span class="pin ${p.side}" data-side="${p.side}" style="--x:${p.x};--y:${p.y}${p.l ? ';--l:' + p.l : ''}${p.o ? ';--o:' + p.o : ''}${p.w ? `;--w:${p.w}px` : ''}"><span>${p.t}</span></span>`).join('');
+const pins = y => y.pins.map(p => `<span class="pin ${p.side}" data-side="${p.side}" style="--x:${p.x};--y:${p.y}${p.l ? ';--l:' + p.l : ''}${p.o ? ';--o:' + p.o : ''}${p.w ? `;--w:${p.w}px` : ''}${p.m ? ';--m:' + p.m : ''}"><span>${p.t}</span></span>`).join('');
+// On a phone there is no room beside the robot, so the dots carry numbers and this list explains them.
+const pinKey = y => `<ol class="pinkey">${y.pins.map(p => `<li>${p.t}</li>`).join('')}</ol>`;
 const HW = ['600px', '620px', '470px', '440px', '500px', '600px', '690px', '650px'];
 const STOP = ['10px', '16px', '0', '50%', '50%', '8px', '8px', '50%'];
 
@@ -112,7 +114,7 @@ function droneSection(i) {
   const D = DRONE, T = D[i], dd = `--lb:${D.bg};--lf:${D.ink};--stop:50%`;
   return `<section class="dsec" id="drone" style="${vars(D)}"><div class="wrap">
     <div class="dh"><div><h2>${T.head}</h2><p class="yr">Also in ${YEARS[i].label}: CoDrone EDU</p><p class="why">${T.why}</p></div>
-      <div class="fig dfig"><img class="drone" src="${IMG.r7}" alt="A CoDrone EDU drone">${pins(D)}</div></div>
+      ${pinKey(D)}<div class="fig dfig"><img class="drone" src="${IMG.r7}" alt="A CoDrone EDU drone">${pins(D)}</div></div>
     <div class="dgrid"><div><h3>Three drone lessons</h3><ol class="road mini" style="${dd}">${roadItems(lessonSet(i, true))}</ol></div>
       <div><h3>What flying adds</h3><dl class="dsk">${T.skills.map(s => `<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>
       <h3>Before anyone flies</h3><ul class="ticks">${D.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul></div></div>
@@ -150,7 +152,7 @@ function year(i) {
   <section class="hero${dark}"><span class="big" aria-hidden="true">${y.short}</span>${roadBox(i, 'herol')}
     <div class="txt"><h1>${y.head}</h1><p class="yr">${y.label} with ${y.robot}${y.plus ? ', plus ' + y.plus : ''}</p><p class="idea">${y.idea}</p><p class="intro">${y.intro}</p>
       <div class="acts"><a class="btn" href="#y${i}/try">Try it yourself ${ic('down')}</a><a class="btn line" href="#y${i}/lessons">See ${i === 5 ? "LEGO's" : 'the ' + words.toLowerCase()} lessons</a></div></div>
-    <div class="bot"><div class="fig" style="--hw:${HW[i]}"><img src="${i === 5 ? IMG.r5 : IMG['r' + i]}" alt="${y.robot}">${i === 5 ? '' : pins(y)}</div></div></section>
+    <div class="bot">${i === 5 ? '' : pinKey(y)}<div class="fig" style="--hw:${HW[i]}"><img src="${i === 5 ? IMG.r5 : IMG['r' + i]}" alt="${y.robot}">${i === 5 ? '' : pins(y)}</div></div></section>
   <nav class="sub" aria-label="On this page"><a href="#y${i}/try">Try it</a><a href="#y${i}/skills">What to teach</a><a href="#y${i}/lessons">${i === 5 ? 'LEGO lessons' : words + ' lessons'}</a>${i === 5 ? '<a href="#y5/extras">Our extras</a>' : ''}<a href="#y${i}/when">Units that fit</a><a href="#y${i}/look">What to look for</a><a href="#y${i}/kit">Robot know-how</a><a href="#y${i}/curriculum">Curriculum</a>${DRONE[i] ? `<a href="#y${i}/drone">CoDrone</a>` : ''}<button type="button" id="print">${ic('print')}Print</button></nav>
   <section class="try" id="try"><div class="wrap"><div class="head"><h2>${SIMS[i].title}</h2><p>${SIMS[i].lead}</p></div><div class="sim" id="sim"></div><div class="learnt"><b>${SIMS[i].word}</b><p>${SIMS[i].means}</p></div></div></section>
   <section id="skills"><div class="wrap"><div class="head"><h2>What to teach</h2><p>${i ? `Five skills, the same five as ${pr.label}, each one step further on.` : 'Five skills. They stay the same all the way to Year 6, and grow a little each year.'}</p></div>
