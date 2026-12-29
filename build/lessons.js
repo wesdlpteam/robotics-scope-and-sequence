@@ -358,37 +358,37 @@ const PLANS = {
     stuck: `Do five runs each time and take turns recording.`, more: `Test it somewhere new, such as on a different floor.` },
   { need: ['Working machines and test results', 'The person each machine was made for, or someone standing in', 'A quiet space to present'],
     steps: [
-      [10, 'Four things to say', `Groups prepare one sentence each on what it does, how often it works, where it fails and what comes next.`, `What it does. How often. Where it fails. What is next.`],
-      [10, 'Ask the hard question', `Two groups rehearse together. The listeners ask what the real person would ask.`, `Ask them the hard question.`],
+      [10, 'Four things to say', `Each group prepares one sentence on each point: what the machine does, how often it works, where it fails and what comes next.`, `What it does. How often it works. Where it fails. What comes next.`],
+      [10, 'Ask the hard question', `Two groups rehearse together. The listeners ask the questions the real person would ask.`, `Ask them the hard question.`],
       [20, 'Show the person', `Groups present to the person the machine was made for, then let them try it.`, `Show us. Then let them try it.`],
-      [5, 'What did they say?', `Groups write down the most useful thing they heard and what they would do about it.`, `What would you change next?`]],
+      [5, 'What did they say?', `Groups write down the most useful feedback they heard and how they would act on it.`, `What would you change next?`]],
     ask: `What are you still not sure about?`,
-    stuck: `Take one sentence at a time, using the four prompts on the board.`, more: `Explain a choice where making one thing better made another thing worse.` }
+    stuck: `Take one sentence at a time, using the four prompts on the board.`, more: `Explain a design choice where improving one thing made another thing worse.` }
 ],
 d5: [
   { need: ['Job cards: pilot, coder, spotter, safety officer', 'Tape or cones to mark the flying area', 'Your campus\'s permission to fly, in writing', 'The drone\'s controller and its manual, with the battery out of the drone'],
     steps: [
-      [5, 'What could go wrong?', `Ask for every way an indoor flight could go wrong. Write them all down.`, `What could go wrong?`],
-      [10, 'Four jobs', `Explain the pilot, coder, spotter and safety officer. Match each problem on the list to the person who would stop it.`, `Pilot. Coder. Spotter. Safety officer.`],
+      [5, 'What could go wrong?', `Ask the class for every way an indoor flight could go wrong, and write them all down.`, `What could go wrong?`],
+      [10, 'Four jobs', `Explain the roles of pilot, coder, spotter and safety officer. Match each problem on the list to the person best placed to stop it.`, `Pilot. Coder. Spotter. Safety officer.`],
       [10, 'Mark it out', `Crews mark the flying area, the landing pad and the line that everyone stands behind.`, `Where is it safe to stand?`],
-      [15, 'Practise the stop', `Practise two actions on the controller. To land, hold L1 for three seconds, and the drone comes down under control. For an emergency stop, hold L1 and pull the left joystick down. That cuts the motors at once, so it is only for danger. Then walk through pretend flights where anyone can call stop or raise an open hand. The safety officer watches for hands and passes the signal on. Swap jobs and repeat until every student can do both actions without prompting.`, `If anyone calls stop or raises a hand, we stop.`],
-      [5, 'Crew check', `Each student explains somebody else's job.`, `What does the spotter do?`]],
+      [15, 'Practise the stop', `Practise two actions on the controller. To land, hold L1 for three seconds, and the drone comes down under control. For an emergency stop, hold L1 and pull the left joystick down. This cuts the motors at once, so use it only when there is danger. Then walk through pretend flights in which anyone can call stop or raise an open hand. The safety officer watches for raised hands and passes the signal on. Swap jobs and repeat until every student can do both actions without prompting.`, `If anyone calls stop or raises a hand, we stop.`],
+      [5, 'Crew check', `Each student explains another crew member's job.`, `What does the spotter do?`]],
     ask: `Who is allowed to call stop?`,
     stuck: `Give each job a one-line card to read aloud.`, more: `Write a checklist that another crew could use.` },
   { need: ['One CoDrone EDU, a laptop and two charged batteries for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist, printed from this page'],
     steps: [
-      [10, 'Checks first', `Crews run the checklist: area clear, hair tied back, doors and windows shut, everyone behind the line.`, `Safety officer, is it all clear?`],
-      [5, 'Three blocks', `Show take off, hover for three seconds, land. Ask what would happen without the last one.`, `Take off. Hover. Land.`],
-      [20, 'Fly it', `Only a few crews fly at once. The others predict, time the hover and watch for drift. Swap jobs after each flight. If a drone beeps and flashes red, land it and change the battery.`, `Up. Wait three seconds. Down.`],
-      [10, 'How still was it?', `Ask why the drone moved when the code said stay. Think about air vents, other drones and the floor.`, `The code said stay. Why did it move?`]],
+      [10, 'Checks first', `Crews work through the checklist: the area is clear, hair is tied back, doors and windows are shut, and everyone is behind the line.`, `Safety officer, is it all clear?`],
+      [5, 'Three blocks', `Show the three blocks: take off, hover for three seconds, land. Ask what would happen without the last one.`, `Take off. Hover. Land.`],
+      [20, 'Fly it', `Only a few crews fly at once. The others predict how far the drone will drift, time the hover and watch closely. Swap jobs after each flight. If a drone beeps and flashes red, land it and change the battery.`, `Up. Wait three seconds. Down.`],
+      [10, 'How still was it?', `Ask why the drone moved when the code told it to stay still. Think about air vents, other drones and the floor.`, `The code said stay. Why did it move?`]],
     ask: `What ends this flight?`,
     stuck: `Fly the finished code once before they build their own.`, more: `Hover for longer and measure how far it drifts.` },
   { need: ['Drones, laptops and spare charged batteries', 'A marked flying area with a landing pad', 'Planning paper, and the crew checklist printed from this page'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Draw it twice', `Sketch a square flight from above, then from the side. The side view is new, because it shows height.`, `Draw it from above. Now draw it from the side.`],
-      [15, 'Fly a square', `Crews code a square and a landing. One crew flies while another predicts where it will come down.`, `Fly a square, then land.`],
-      [10, 'Change the height', `Add a climb halfway around. Compare this code with the square they coded in Year 3.`, `Go up halfway around.`],
+      [15, 'Fly a square', `Crews code a square flight that ends with a landing. One crew flies while another predicts where the drone will come down.`, `Fly a square, then land.`],
+      [10, 'Change the height', `Add a climb halfway around. Compare this code with the code they wrote for a square in Year 3.`, `Go up halfway around.`],
       [5, 'Same or new?', `Ask what was the same as coding Ari, and what was new.`, `What is the same as Ari? What is new?`]],
     ask: `Where will the drone be after this block?`,
     stuck: `Fly two sides, then land.`, more: `Change the height twice in one flight.` }
@@ -396,29 +396,29 @@ d5: [
 d6: [
   { need: ['A large floor map', 'Tape measures', 'A student sheet for each crew, to plan the flight'],
     steps: [
-      [5, 'The mission', `Show the map and the problem. Where does the drone need to go, and what is it for?`, `Where does it need to go, and why?`],
-      [10, 'Put numbers in it', `Crews measure the map. They write distances, heights and how close to the pad they must land.`, `How far? How high? How close?`],
-      [15, 'Write the flight plan', `Each leg gets one line with a direction, a distance and a height. The plan ends with a landing and a safe way to stop early.`, `Write one line for each leg.`],
-      [10, 'Swap safety plans', `Another crew reads the plan and looks for risks. They add one improvement.`, `What could go wrong with this plan?`],
-      [5, 'Ready to fly?', `Crews read their landing target aloud. That is the number they will be judged on.`, `How close is close enough?`]],
+      [5, 'The mission', `Show the map and explain the problem. Where does the drone need to go, and what is the trip for?`, `Where does it need to go, and why?`],
+      [10, 'Put numbers in it', `Crews measure the map, then write down the distances, the heights and how close to the pad they must land.`, `How far? How high? How close?`],
+      [15, 'Write the flight plan', `Crews write one line for each leg, with a direction, a distance and a height. The plan ends with a landing and includes a safe way to stop early.`, `Write one line for each leg.`],
+      [10, 'Swap safety plans', `Another crew reads the plan, looks for risks and adds one improvement.`, `What could go wrong with this plan?`],
+      [5, 'Ready to fly?', `Crews read their landing target aloud. This is the number their landings will be judged against.`, `How close is close enough?`]],
     ask: `Could another crew fly this without asking you anything?`,
     stuck: `Plan two legs and a landing.`, more: `Plan around a no-fly area on the map.` },
   { need: ['Drones, laptops, spare charged batteries and a marked flying area', 'A height scale on the wall, and each crew\'s flight plan', 'Student sheets and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
-      [10, 'Set the marker', `Put a measured scale on the wall, up to 150 cm. The height sensor reads no further than that. Look straight across at the drone, not up or down at it. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
-      [15, 'Hover and read', `Crews hover, then write down the height on the scale and in Blockly (View Sensor Data). The others code their flight plan, then swap.`, `What does the drone say? What does the wall say?`],
-      [10, 'How far out is it?', `Compare crews. Is the reading always out by the same amount, or does it jump around?`, `Is it out by the same amount each time?`],
-      [5, 'Use it', `Each crew uses what it found to change one height in its plan, then saves its code.`, `What will you change in your plan?`]],
+      [10, 'Set the marker', `Put a measured scale on the wall, up to 150 cm, which is as far as the height sensor can read. Look straight across at the drone, not up or down at it. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
+      [15, 'Hover and read', `Crews hover, then write down the height shown on the wall scale and in Blockly (View Sensor Data). The other crews code their flight plans, then swap.`, `What does the drone say? What does the wall say?`],
+      [10, 'How far out is it?', `Compare results between crews. Is the reading always out by the same amount, or does it vary?`, `Is it out by the same amount each time?`],
+      [5, 'Use it', `Each crew uses its findings to change one height in its plan, then saves its code.`, `What will you change in your plan?`]],
     ask: `How much do you trust that number?`,
     stuck: `Hover at one height only and take three readings.`, more: `Fly over a box and see what happens to the reading.` },
   { need: ['Drones, laptops with the crew\'s code, and spare batteries', 'A marked flying area, the floor map and a pad with its centre marked', 'Tape measures, flight plans, student sheets and the checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until every drone is down, the motors have stopped and the safety officer calls all clear.`, `Safety officer, is it all clear?`],
-      [15, 'Five landings', `Crews fly the mission five times and measure from the centre of the pad to the drone. If crews have to take turns, do three flights each time instead of five and spread the lesson over two days.`, `Fly the mission. Measure every landing.`],
+      [15, 'Five landings', `Crews fly the mission five times and measure from the centre of the pad to the centre of the drone. If crews have to take turns, do three flights each time instead of five and spread the lesson over two days.`, `Fly the mission. Measure every landing.`],
       [5, 'Talk before you touch', `Land, stop and work out the average of the results. Choose one value to change.`, `Which one number will you change?`],
-      [15, 'Five more', `Fly it again with the one change and record the new landings.`, `Fly it again. Is it better?`],
-      [5, 'Say it with numbers', `Each crew works out its new average and counts the landings that met its target. It compares before and after in one sentence.`, `Before and after. What do the numbers say?`]],
+      [15, 'Five more', `Fly the mission again with that one change and record the new landings.`, `Fly it again. Is it better?`],
+      [5, 'Say it with numbers', `Each crew works out its new average, counts the landings that met its target, and compares before and after in one sentence.`, `Before and after. What do the numbers say?`]],
     ask: `Is it better, or only different?`,
     stuck: `Fly a shorter mission with one leg.`, more: `Help a newer crew improve their plan.` }
 ]
@@ -426,13 +426,13 @@ d6: [
 
 // One trip, told the way each year would tell it. The map never changes, so the growth is easy to see.
 const TRIP = [
-  { h: 'Prep says it in moves.', p: `Five moves, pressed in the right order. The child has to picture the whole trip before Tale-Bot goes anywhere.` },
-  { h: 'Year 1 says it in colours.', p: `Three tiles do the job. Indi reads each one as it rolls over it, so the instructions now live on the floor.` },
+  { h: 'Prep says it in moves.', p: `Five moves, pressed in the right order. The child has to picture the whole trip before Tale-Bot moves.` },
+  { h: 'Year 1 says it in colours.', p: `Three tiles do the job. Indi reads each one as it rolls over it, so the instructions are now on the floor.` },
   { h: 'Year 2 says it in rules.', p: `Ari can follow the line without help. It needs one rule, drawn before the corner, to know which way to go.` },
-  { h: 'Year 3 says it in loops.', p: `Both halves of the trip are the same, so students write it once and repeat it. An if keeps watch along the way.` },
-  { h: 'Year 4 says it in numbers.', p: `BOLT will go as far as its numbers say, or nearly. Students get those numbers from their own test rolls.` },
+  { h: 'Year 3 says it in loops.', p: `Both halves of the trip are the same, so students write the code once and repeat it. An if block keeps watch along the way.` },
+  { h: 'Year 4 says it in numbers.', p: `BOLT goes as far as its numbers say, or close to it. Students get those numbers from their own test rolls.` },
   { h: 'Year 5 says it in examples.', p: `Nobody writes a rule for the signal. Students show the model poses that mean turn and poses that do not, and it learns the difference.` },
-  { h: 'Year 6 says it with proof.', p: `The robot finds the corner by itself with a sensor. Students choose the limit from real readings, then run it ten times to show that it works.` }
+  { h: 'Year 6 says it with proof.', p: `The robot finds the corner by itself with a sensor. Students choose the limit from real readings, then run the code ten times to show that it works.` }
 ];
 
 // One printed page for lessons where students write results down. Key: lesson set and lesson number.
@@ -453,15 +453,15 @@ const SHEETS = {
   'y2:1': { say: 'Make ten trips with the coin, then ten trips with the sign. Make one tally mark for every trip.', cols: ['', 'Left', 'Right'], rows: ['Toss the coin, 10 trips', 'Follow the sign, 10 trips'], end: 'The sign changed the trips because' },
   'y2:3': { say: 'Draw three lines of the same length. Put a different speed code at the same spot on each one and time Ari.', cols: ['Code', 'My guess: slowest, middle or fastest?', 'Time in seconds'], rows: ['Slow', 'Cruise', 'Fast'], end: 'The code changed' },
   'y2:4': { say: 'Send Ari through the corner ten times with no code, then ten times with your code. Make one tally mark for every trip.', keep: ['With no code, how many out of 10 will go left? Our guess:'], cols: ['', 'Left', 'Straight on', 'Right'], rows: ['No code, 10 trips', 'With our code, 10 trips'], end: 'At this corner, Ari will' },
-  'y3:3': { say: 'Make each shape with one repeat. Write down the two numbers that worked.', cols: ['Shape', 'How many repeats?', 'How big is each turn?', 'Repeats times turn'], rows: ['Square', 'Triangle', 'Hexagon', 'Our own shape:'], end: 'The pattern we found is' },
+  'y3:3': { say: 'Make each shape with one repeat block. Write down the two numbers that worked.', cols: ['Shape', 'How many repeats?', 'How big is each turn?', 'Repeats times turn'], rows: ['Square', 'Triangle', 'Hexagon', 'Our own shape:'], end: 'The pattern we found is' },
   'y4:3': { say: 'Roll for 1, 2, 3 and 4 seconds. Change the time and nothing else.', keep: ['Speed', 'Heading', 'Surface'], cols: ['Time', 'Distance in cm'], rows: ['1 second', '2 seconds', '3 seconds', '4 seconds'], graph: ['Time in seconds', 'Distance in cm'], end: 'When the time goes up, the distance' },
-  'y4:4': { say: 'Run exactly the same code three times. Write down all three, even the odd one.', keep: ['Speed', 'Heading', 'Time'], cols: ['Roll', 'Distance in cm', 'After we kept one thing steadier'], rows: ['1', '2', '3', 'Average'], end: 'The results were different because' },
+  'y4:4': { say: 'Run exactly the same code three times. Write down all three results, even if one looks odd.', keep: ['Speed', 'Heading', 'Time'], cols: ['Roll', 'Distance in cm', 'After we kept one thing steadier'], rows: ['1', '2', '3', 'Average'], end: 'The results were different because' },
   'y4:5': { say: 'Use your graph to choose a time. Write it down before you roll.', cols: ['New distance', 'Time we chose', 'Roll 1 went', 'Roll 2 went', 'Closest roll missed by'], rows: ['', '', '', ''], end: 'We chose that time because the graph' },
   'y4:6': { say: 'Plan three legs to reach the rescue. Every number needs a reason.', cols: ['Leg', 'Heading', 'Speed', 'Time', 'How do you know?'], wide: 1, rows: nums(3), end: 'The number we trust most is' },
-  'y5own:2': { say: 'Test the model ten times. Add the kind of example it was missing, but not the tests themselves. Then do the same ten tests again.', cols: ['Test', 'What we showed it', 'First model: right or wrong?', 'New model: right or wrong?'], rows: nums(10), end: 'The mistakes had this in common:' },
+  'y5own:2': { say: 'Test the model ten times. Add the kind of example it was missing, but do not add the tests themselves. Train the model again, then repeat the same ten tests.', cols: ['Test', 'What we showed it', 'First model: right or wrong?', 'New model: right or wrong?'], rows: nums(10), end: 'The mistakes had this in common:' },
   'y6:2': { say: 'Drive one metre, five times. Measure how far the robot drifts to the side.', cols: ['Run', 'Drift in cm', 'Drift after we fixed the build'], rows: nums(5), end: 'When we pushed it by hand, it' },
   'y6:3': { say: 'Hold the robot at five distances from the wall. Compare the ruler with the sensor.', cols: ['Reading', 'The ruler says', 'The sensor says', 'They differ by'], rows: nums(5), end: 'We chose this limit because' },
-  'y6:5': { say: 'Run it ten times. Change one thing, then run it ten more.', keep: ['The one thing we changed'], cols: ['Run', 'Version 1', 'Version 2'], rows: nums(10), end: 'Version 2 is better, or only lucky, because' },
+  'y6:5': { say: 'Run it ten times. Change one thing, then run it ten more.', keep: ['The one thing we changed'], cols: ['Run', 'Version 1', 'Version 2'], rows: nums(10), end: 'We think version 2 is better, worse or only lucky, because' },
   'd6:2': { also: CREW, say: 'Hover at a set height. Compare the drone with the scale on the wall, up to 150 cm.', cols: ['Hover', 'The plan says', 'The wall says', 'The drone says', 'Wall and drone differ by'], rows: nums(4), end: 'Because of this, we changed our flight plan by' },
-  'd6:3': { also: CREW10, say: 'Fly the mission five times. Measure from the centre of the pad to the drone, once the safety officer calls all clear.', keep: ['The one thing we changed'], cols: ['Flight', 'Distance from centre in cm', 'After our change'], rows: [...nums(5), 'Average'], end: 'The two averages tell us' }
+  'd6:3': { also: CREW10, say: 'Fly the mission five times, or three if your teacher says so. Once the safety officer calls all clear, measure from the centre of the pad to the centre of the drone.', keep: ['The one thing we changed'], cols: ['Flight', 'Distance from centre in cm', 'After our change'], rows: [...nums(5), 'Average'], end: 'The two averages tell us' }
 };

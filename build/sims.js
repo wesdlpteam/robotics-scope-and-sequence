@@ -25,7 +25,7 @@ const TOP = {
 
 const SIMS = [
 /* ---------------- Prep: press, go ---------------- */
-{ title: 'Get Tale-Bot to the library', lead: 'Same buttons as the real robot. Plan the whole trip first, then press go.', word: 'That is a sequence.', means: 'You put moves in order and the robot followed them exactly, good or bad. Every other idea in this guide is built on that one.',
+{ title: 'Get Tale-Bot to the library', lead: 'Same buttons as the real robot. Plan the whole trip first, then press go.', word: 'That is a sequence.', means: 'You put the moves in order and the robot followed them exactly, mistakes included. Every other idea in this guide builds on this one.',
   mount(el) {
     const N = 5, M = 4, C = 100, A = animator(), P = [];
     const ctr = (c, r) => [20 + c * C + C / 2, 20 + r * C + C / 2];
@@ -41,7 +41,7 @@ const SIMS = [
     home(); show(); say(el, '', 'Start here', 'Press a move. Add up to 12. The orange button is go.');
     el.querySelector('.pad').onclick = async e => {
       const b = e.target.closest('button'); if (!b || busy) return; const m = b.dataset.m;
-      if (m === 'x') { P.length = 0; home(); show(); say(el, '', 'All clear', 'On the real robot, hold the cross for more than a second. A quick press only takes away the last move.'); return; }
+      if (m === 'x') { P.length = 0; home(); show(); say(el, '', 'All clear', 'On the real robot, hold the cross for more than a second. A quick press only removes the last move.'); return; }
       if (m !== 'go') { if (P.length >= 12) { say(el, 'no', 'That is 12 moves', 'There is no room for more here. Press the cross and look for a shorter path.'); return; } P.push(m); home(); show(); if (P.length === 12) say(el, '', 'That is 12 moves', 'Your code is full. Press go and see where it ends up.'); return; }
       if (!P.length) { say(el, '', 'No moves yet', 'Tale-Bot has nothing to do until you press a move.'); return; }
       busy = true; home();
@@ -80,7 +80,7 @@ const SIMS = [
       for (let n = 0; n < 40; n++) {
         const h = ((d % 4) + 4) % 4, nc = c + [1, 0, -1, 0][h], nr = r + [0, 1, 0, -1][h], [x0, y0] = ctr(c, r), [x1, y1] = ctr(nc, nr);
         await A.run(ms, q => at(bot, x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, d * 90)); c = nc; r = nr; const k = c + ',' + r;
-        if (c < 0 || r < 0 || c >= W || r >= H) { busy = false; return say(el, 'no', 'Indi left the room', 'Nothing told it to turn or stop. Which square needs a tile?'); }
+        if (c < 0 || r < 0 || c >= W || r >= H) { busy = false; return say(el, 'no', 'Indi left the room', 'No tile told it to turn or stop in time. Which square needs one?'); }
         if (water.includes(k)) { busy = false; return say(el, 'no', 'Into the pond', read ? 'Find the last tile Indi crossed. Change that one, or add a tile after it.' : 'Green only says go, so Indi kept rolling straight. Lay a tile before the pond that tells it to turn.'); }
         const t = map[k]; if (t) read++;
         if (t === 'p' || t === 'b') { const s = d; d += t === 'b' ? 1 : -1; turns++; await A.run(320, q => at(bot, x1, y1, (s + (d - s) * io(q)) * 90)); }
@@ -93,7 +93,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 2: colour codes ---------------- */
-{ title: 'Tell Ari which way to turn', lead: 'There are two corners. Put a colour code before each one, or leave it blank and see what Ari does.', word: 'That is a choice.', means: 'With no code, Ari guesses. With a code, you decide. A rule only exists once somebody writes it.',
+{ title: 'Tell Ari which way to turn', lead: 'There are two corners. Put a colour code before each one, or leave it blank and see what Ari does.', word: 'That is a choice.', means: 'With no code, Ari picks a way at random. With a code, you write the rule and Ari follows it every time.',
   mount(el) {
     const A = animator(), R = '#EC2027', G = '#49B749', B = '#1183C6', K = '#17131A', codes = { L: ['Turn left', [G, K, R]], S: ['Go straight', [B, K, R]], T: ['Turn right', [B, R, G]] }, slot = [null, null]; let cur = 0, busy = false; const log = [];
     const y = 225, J = [230, 450], ends = { c: [230, 375, 'Cafe', '#A35333'], p: [230, 75, 'Pool', '#2F60C7'], k: [450, 75, 'Park', '#6E9D60'], l: [450, 375, 'Library', '#4F2759'], s: [605, 225, 'Shops', '#DC3859'] };
@@ -121,7 +121,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 3: repeat and if ---------------- */
-{ title: 'Draw a square, then block the road', lead: 'Set the repeat and the turn, and watch the shape appear. Then put a box in the way.', word: 'That is a loop, with a condition inside.', means: 'The repeat block saves you writing the same steps again. The if block watches for the box. Put the check inside the loop and Ari checks every time around.',
+{ title: 'Draw a square, then block the road', lead: 'Set the repeat and the turn, and watch the shape appear. Then put a box in the way.', word: 'That is a loop, with a condition inside.', means: 'The repeat block saves you writing the same steps again. The if block watches for the box. With the check inside the loop, Ari looks every time around.',
   mount(el) {
     const A = animator(); let n = 1, busy = false, won = false;
     el.style.setProperty('--floor', '#FBE3E8');
@@ -146,7 +146,7 @@ const SIMS = [
       }
       done(); const closed = n * t === 360;
       if (t === 90 && n === 4) { say(el, 'ok', 'A perfect square', won ? 'Still perfect. Now put a box on the road.' : `The long way takes eight blocks. You used ${iff.checked ? 'four' : 'three'}. Now put a box on the road.`); won = true; }
-      else if (closed) say(el, '', t === 60 ? 'A hexagon!' : 'A triangle!', 'It closes up neatly. What would you change to get a square?');
+      else if (closed) say(el, '', t === 60 ? 'A hexagon!' : 'A triangle!', 'The shape closes neatly. What would you change to get a square?');
       else if (n * t > 360 && t !== 90) say(el, 'no', 'Past the start', 'Ari kept going after the shape was finished. Try fewer repeats.');
       else say(el, 'no', t === 90 ? (n < 4 ? 'The corners are right' : 'Too many laps') : 'Not a square yet', t === 90 ? (n < 4 ? `A square has four sides. You have drawn ${n}.` : 'Ari went over its own line. How many sides does a square have?') : 'Look at the corner Ari makes. Is it a square corner?');
     };
@@ -154,14 +154,14 @@ const SIMS = [
   } },
 
 /* ---------------- Year 4: heading, speed, time ---------------- */
-{ title: 'Roll BOLT onto the target', lead: 'Three numbers control every roll. Change one at a time and keep an eye on your results.', word: 'That is a fair test.', means: 'You changed a value, measured what happened and used the result to choose the next one. Roll the same code twice and notice that the results vary a little.',
+{ title: 'Roll BOLT onto the target', lead: 'Three numbers control every roll. Change one at a time and compare your results.', word: 'That is a fair test.', means: 'You changed a value, measured what happened and used the result to choose the next one. Roll the same code twice and see how much the results vary.',
   mount(el) {
     const A = animator(), X0 = 70, Y0 = 385, px = 2, T = { h: 55, d: 215 }, runs = []; let busy = false; const rad = h => (h - 90) * Math.PI / 180;
     const tx = X0 + T.d * px * Math.cos(rad(T.h)), ty = Y0 + T.d * px * Math.sin(rad(T.h));
     let g = ''; for (let i = 0; i <= 6; i++) g += `<path d="M${X0 + i * 100} 20V420" stroke="#ffffff" stroke-width="2"/><text class="ax" x="${X0 + i * 100}" y="438" font-size="17" text-anchor="middle" fill="#2B4A94" font-weight="700" font-family="Segoe UI,sans-serif">${i * 50}</text>`; for (let i = 0; i < 4; i++) g += `<path d="M20 ${Y0 - i * 100}H700" stroke="#fff" stroke-width="2"/>`;
     el.style.setProperty('--floor', '#CBDAFF');
     el.innerHTML = shell('Land on the target, 215 cm away.', 'The target is at a heading of 55 degrees. 0 is straight up the page.', `<svg viewBox="0 0 720 444">${g}<g transform="translate(${tx} ${ty})"><circle r="32" fill="#fff"/><circle r="24" fill="#DC3859"/><circle r="14" fill="#fff"/><circle r="6" fill="#DC3859"/></g><g class="m"></g><path class="aim" stroke="#4F2759" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/><g class="b"><image href="${IMG.r4}" x="-31" y="-32" width="62" height="64"/></g></svg>`,
-      `<div class="slides">${[['h', 'Heading', 0, 120, 5, 90, 'degrees'], ['s', 'Speed', 20, 120, 10, 60, ''], ['t', 'Time', .5, 4, .1, 1.5, 'seconds']].map(s => `<div class="slide"><label for="sl${s[0]}"><span>${s[1]}</span><output data-o="${s[0]}" data-u="${s[6]}"></output></label><input id="sl${s[0]}" data-s="${s[0]}" type="range" min="${s[2]}" max="${s[3]}" step="${s[4]}" value="${s[5]}"></div>`).join('')}</div><button type="button" class="btn" data-go style="align-self:flex-start">Roll ${ic('go')}</button><table class="runs"><thead><tr><th>Heading</th><th>Speed</th><th>Time</th><th>Rolled</th></tr></thead><tbody><tr><td colspan="4">Your results will fill up here</td></tr></tbody></table>`);
+      `<div class="slides">${[['h', 'Heading', 0, 120, 5, 90, 'degrees'], ['s', 'Speed', 20, 120, 10, 60, ''], ['t', 'Time', .5, 4, .1, 1.5, 'seconds']].map(s => `<div class="slide"><label for="sl${s[0]}"><span>${s[1]}</span><output data-o="${s[0]}" data-u="${s[6]}"></output></label><input id="sl${s[0]}" data-s="${s[0]}" type="range" min="${s[2]}" max="${s[3]}" step="${s[4]}" value="${s[5]}"></div>`).join('')}</div><button type="button" class="btn" data-go style="align-self:flex-start">Roll ${ic('go')}</button><table class="runs"><thead><tr><th>Heading</th><th>Speed</th><th>Time</th><th>Rolled</th></tr></thead><tbody><tr><td colspan="4">Your results will appear here</td></tr></tbody></table>`);
     const bot = el.querySelector('.b'), v = k => +el.querySelector(`[data-s=${k}]`).value, aim = el.querySelector('.aim'), ms = el.querySelector('.m');
     const paint = () => { el.querySelectorAll('[data-o]').forEach(o => { const k = o.dataset.o; o.textContent = (k === 't' ? v(k).toFixed(1) : v(k)) + (o.dataset.u ? ' ' + o.dataset.u : ''); }); if (!busy) { at(bot, X0, Y0); const a = rad(v('h')); aim.setAttribute('d', `M${X0 + 42 * Math.cos(a)} ${Y0 + 42 * Math.sin(a)}L${X0 + 110 * Math.cos(a)} ${Y0 + 110 * Math.sin(a)}`); } };
     paint(); el.oninput = paint; say(el, '', 'Start with the heading', 'Point BOLT at the target first. Then work on how far it goes.');
@@ -172,14 +172,14 @@ const SIMS = [
       el.querySelector('tbody').innerHTML = runs.slice(0, 4).map(r => `<tr><td>${r.h}</td><td>${r.s}</td><td>${r.t.toFixed(1)}</td><td>${r.d} cm</td></tr>`).join('');
       const miss = Math.hypot(ex - tx, ey - ty) / px; busy = false;
       if (miss < 15) say(el, 'ok', 'On target', same.length ? `Same code, ${runs[0].d} cm this time and ${same[0].d} cm last time. This is why we run it more than once.` : `${runs[0].d} cm. Now roll exactly the same code again. Will it land in the same spot?`);
-      else if (Math.abs(h - T.h) >= 5) say(el, 'no', 'Wrong direction', h > T.h ? 'BOLT went too far around to the right. Try a smaller heading.' : 'BOLT went too far to the left. Try a bigger heading.');
+      else if (Math.abs(h - T.h) >= 5) say(el, 'no', 'Wrong direction', h > T.h ? 'BOLT went too far to the right. Try a smaller heading.' : 'BOLT went too far to the left. Try a bigger heading.');
       else { const gap = Math.round(T.d - dist); say(el, 'no', gap > 0 ? `${gap} cm short` : `${-gap} cm too far`, same.length ? `Last time the same code went ${same[0].d} cm. Change only the speed or only the time.` : 'Good heading. Now change only the speed, or only the time.'); }
     };
     return () => A.stop();
   } },
 
 /* ---------------- Year 5: train it ---------------- */
-{ title: 'Train a monster spotter', lead: 'Grumpy monsters have spikes. Friendly ones are round. Somebody trained this model in a hurry, so test it first.', word: 'That is training data.', means: 'Nobody told the model to look at colour. It noticed that in your examples. When a model is wrong, go and look at what it was shown.',
+{ title: 'Train a monster spotter', lead: 'Grumpy monsters have spikes. Friendly ones are round. Somebody trained this model in a hurry, so test it first.', word: 'That is training data.', means: 'Nobody told the model that colour mattered. It picked that up from your examples. When a model is wrong, go and look at what it was shown.',
   mount(el) {
     // s = spiky 0..1, c = coral 0..1. A nearest average model, which is simple enough to see through.
     const pool = [[0, 0], [.05, .08], [.08, 0], [0, 1], [.08, .95], [1, 1], [.92, .94], [1, .9], [1, 0], [.94, .06]], lab = [0, 0, 0, null, null, 1, 1, 1, null, null], test = [[.04, 1], [.96, .03], [.02, .03], [.98, .97], [.1, .9], [.9, .1]];
@@ -206,7 +206,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 6: threshold and trials ---------------- */
-{ title: 'Stop before the wall', lead: 'The brief says: stop between 5 and 10 cm from the wall, at least four times out of five. Choose your values, then prove it.', word: 'That is evidence.', means: 'One good run is luck. Five runs is a result. Going slower takes longer but makes the stop more accurate. Weighing up a trade-off like that is real engineering.',
+{ title: 'Stop before the wall', lead: 'The brief says: stop between 5 and 10 cm from the wall, at least four times out of five. Choose your values, then prove it.', word: 'That is evidence.', means: 'One good run could be luck, so you tested it five times. Going slower takes longer but makes the stopping distance more consistent. Weighing up a trade-off like that is real engineering.',
   mount(el) {
     const A = animator(), cm = 9, WX = 56, FY = 318, W = 196, H = W * 710 / 1000; let busy = false, dots = [];
     el.style.setProperty('--floor', '#EFEDED');
@@ -229,12 +229,12 @@ const SIMS = [
   } },
 
 /* ---------------- Extra: drone ---------------- */
-{ title: 'Through the hoop, onto the pad', lead: 'Take off is always the same. You choose how far up and how far forward. The last block is always land.', word: 'That is a third direction.', means: 'Forward and turn were enough on the floor. In the air there is up and down as well, and every flight has to finish with a safe landing.',
+{ title: 'Through the hoop, onto the pad', lead: 'Take-off is always the same. You choose how far up and how far forward to fly. The last block is always land.', word: 'That is a third dimension.', means: 'On the floor, the robot moved forward and turned. In the air, the drone can also move up and down, and every flight has to finish with a safe landing.',
   mount(el) {
     const A = animator(), cm = 2, FY = 400, X0 = 80, W = 130, H = W * 519 / 860, hoop = [150, 130], padX = 270; let busy = false;
     const X = d => X0 + d * cm, Y = h => FY - h * cm;
     el.style.setProperty('--floor', '#E5EDFF'); el.style.setProperty('--lie', 'end'); let rule = ''; for (let h = 50; h <= 150; h += 50) rule += `<path d="M14 ${Y(h)}h14" stroke="#4F2759" stroke-width="3"/><text class="ax" x="34" y="${Y(h) + 6}" font-size="16" font-weight="800" fill="#4F2759" font-family="Wes Display,Segoe UI,sans-serif">${h}</text>`; for (let d = 0; d <= 300; d += 50) rule += `<text class="ax" x="${X(d)}" y="${FY + 34}" text-anchor="middle" font-size="16" font-weight="800" fill="#4F2759" font-family="Wes Display,Segoe UI,sans-serif">${d}</text>`;
-    el.innerHTML = shell('Fly through the hoop and land on the pad.', 'Numbers are in centimetres. Take off lifts the drone to about 80 cm.', `<svg viewBox="0 0 720 450"><rect y="${FY}" width="720" height="50" fill="#CBDAFF"/><path d="M0 ${FY}H720" stroke="#4F2759" stroke-width="5"/>${rule}<rect x="${X0 - 45}" y="${FY - 8}" width="90" height="8" fill="#4F2759"/><rect x="${X(padX) - 48}" y="${FY - 9}" width="96" height="9" fill="#DC3859"/><path d="M${X(hoop[0])} ${Y(hoop[1]) + 46}V${FY}" stroke="#4F2759" stroke-width="5"/><path class="tr" fill="none" stroke="#4F2759" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/><path d="M${X(hoop[0])} ${Y(hoop[1]) - 46}a17 46 0 0 0 0 92" fill="none" stroke="#C59F40" stroke-width="9"/><g class="b"><image href="${IMG.r7}" x="${-W / 2}" y="${-H}" width="${W}" height="${H}"/></g><path d="M${X(hoop[0])} ${Y(hoop[1]) - 46}a17 46 0 0 1 0 92" fill="none" stroke="#F0C75E" stroke-width="9"/></svg>`,
+    el.innerHTML = shell('Fly through the hoop and land on the pad.', 'Numbers are in centimetres. The take off block lifts the drone to about 80 cm.', `<svg viewBox="0 0 720 450"><rect y="${FY}" width="720" height="50" fill="#CBDAFF"/><path d="M0 ${FY}H720" stroke="#4F2759" stroke-width="5"/>${rule}<rect x="${X0 - 45}" y="${FY - 8}" width="90" height="8" fill="#4F2759"/><rect x="${X(padX) - 48}" y="${FY - 9}" width="96" height="9" fill="#DC3859"/><path d="M${X(hoop[0])} ${Y(hoop[1]) + 46}V${FY}" stroke="#4F2759" stroke-width="5"/><path class="tr" fill="none" stroke="#4F2759" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/><path d="M${X(hoop[0])} ${Y(hoop[1]) - 46}a17 46 0 0 0 0 92" fill="none" stroke="#C59F40" stroke-width="9"/><g class="b"><image href="${IMG.r7}" x="${-W / 2}" y="${-H}" width="${W}" height="${H}"/></g><path d="M${X(hoop[0])} ${Y(hoop[1]) - 46}a17 46 0 0 1 0 92" fill="none" stroke="#F0C75E" stroke-width="9"/></svg>`,
       `<div class="blk rep" style="background:#4F2759"><div class="in" style="margin:0"><div>take off to about 80 cm</div><div>go up <output data-o="u"></output> cm</div><div>go forward <output data-o="f"></output> cm</div><div>land</div></div></div><div class="slides"><div class="slide"><label for="s7u"><span>Up</span></label><input id="s7u" data-s="u" type="range" min="0" max="90" step="10" value="0"></div><div class="slide"><label for="s7f"><span>Forward</span></label><input id="s7f" data-s="f" type="range" min="50" max="300" step="10" value="200"></div></div><button type="button" class="btn" data-go style="align-self:flex-start">Area clear, fly ${ic('go')}</button>`);
     const bot = el.querySelector('.b'), tr = el.querySelector('.tr'), v = k => +el.querySelector(`[data-s=${k}]`).value; let d = '';
     const put = (x, h, r = 0) => { at(bot, X(x), Y(h) - 6, r); if (d) tr.setAttribute('d', d + `L${X(x)} ${Y(h) - 24}`); };
