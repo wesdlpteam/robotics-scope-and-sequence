@@ -1152,7 +1152,7 @@ const SCHOOLS = [
 const CHECKS = [
   ['SPIKE Prime for Year 6', 'LEGO stopped selling it directly on 30 June 2026. Count the sets you own and list any missing parts now. LEGO says the spares it keeps are for warranty repairs, so do not count on buying more. The app is supported until 30 June 2031. LEGO has not named a direct replacement, but it now points schools to its Computer Science & AI kits.', 1],
   ['Ari and the WiFi', 'iPads can only reach Ari over WiFi, and the first setup needs a computer. Ari can only join a 2.4 GHz network, so tell ICT that first. Ask them to try one robot on the school network before you buy or hand out the class set.', 1],
-  ['CoDrone EDU', 'The maker lists this drone for ages 12 and up, and most Year 5 and 6 students are younger than that. Agree on whether your students will fly it, and who approves flying at each campus. Check the current CASA rules too. Crews also need a laptop or Chromebook to code it, because iPads will not work. Nothing leaves the ground until that is in writing.', 1],
+  ['CoDrone EDU', 'The maker lists this drone for ages 12 and up, and most Year 5 and 6 students are younger than that. Agree on whether your students will fly it, and who approves flying at each campus. Check the current CASA rules too. Nothing leaves the ground until that is in writing. Crews also need a laptop or Chromebook to code it, because iPads will not work.', 1],
   ['Tale-Bot Pro', 'The maker\'s guide says one step is 10 cm and one turn is a quarter turn, so check that your mats have 10 cm squares. Tale-Bot turns itself off after an hour without use, and it will not run while it is charging.'],
   ['BOLT', 'Sphero now sells BOLT+ in place of the original. Both suit this sequence, but the charging cases are different, so do not mix them.'],
   ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, agree on who has them when before the year starts.']
@@ -1223,7 +1223,7 @@ const PLANS = {
       [5, 'Pack up in order', `Give three packing-up jobs. Ask what would happen if you did them in a different order.`, `First. Next. Last.`]],
     ask: `How did the cards help you?`,
     stuck: `Use only forward cards until the presses match the cards.`, more: `Find a second set of cards that reaches the same square.` },
-  { need: ['Charged Tale-Bots, mats and arrow cards', 'A sticky dot beside each robot\'s left side', 'The taped squares from lesson 1'],
+  { need: ['Charged Tale-Bots, mats and arrow cards', 'A sticky dot beside each robot\'s left side', 'The taped squares from lesson 1', 'A small toy for each group'],
     steps: [
       [5, 'Stand and turn', `Everyone stands in a square. Call "turn right" and look down. Nobody's feet should have left the square.`, `Turn! Are you still in your square?`],
       [10, 'A turn is not a step', `Put Tale-Bot in front of the class. Predict what one turn will do, then run it. Add a forward and compare.`, `A turn spins. Forward moves.`],
@@ -1270,7 +1270,7 @@ const PLANS = {
       [5, 'Which colour?', `Describe something indi did today and ask which colour it had just crossed.`, `indi had a party. Which colour was it?`]],
     ask: `What did indi do when it crossed that colour?`,
     stuck: `Use only green and red until starting and stopping are sure.`, more: `Put the same colour down twice and describe what happens.` },
-  { need: ['Charged indis and tiles, sorted into sets', 'The class colour key', 'Masking tape to mark where indi starts'],
+  { need: ['Charged indis and tiles. A square needs four turn tiles of one colour, so groups may have to share', 'The class colour key', 'Masking tape to mark where indi starts'],
     steps: [
       [5, 'You are the driver', `Children crouch behind a parked indi and point the way it would turn on pink, then on blue.`, `You are the driver. Which way is left?`],
       [10, 'One corner', `Build an L together with green, a gap, then blue. Predict where indi will go and roll it. Move the blue tile further away and run it again.`, `Where will indi go after blue?`],
@@ -1335,7 +1335,7 @@ const PLANS = {
       [5, 'The backwards code', `Draw a code the wrong way around and ask what Ari will read.`, `Does the order matter?`]],
     ask: `What did you keep the same so that it was fair?`,
     stuck: `Rule the small boxes for them, so they only have to colour.`, more: `Use two codes on one line, so Ari slows down for a crossing and then speeds up.` },
-  { need: ['Charged Aris and markers', 'A sheet with one junction for each pair', 'A student sheet for each pair, to tally the trips'],
+  { need: ['Charged Aris, markers and the colour code chart', 'A sheet with one junction for each pair', 'A student sheet for each pair, to tally the trips'],
     steps: [
       [5, 'Predict ten', `Show a junction with no code. Each pair writes down how many times out of ten Ari will go left.`, `Ten trips. How many will go left?`],
       [15, 'Let Ari guess', `Pairs run Ari through ten times and tally each trip. Add all the tallies together on the board.`, `No code. Ten trips. Keep a tally.`],
@@ -1344,10 +1344,10 @@ const PLANS = {
       [5, 'Say the rule', `Children finish the sentence "At this corner, Ari will", and explain how they can be sure.`, `At this corner, Ari will...`]],
     ask: `Is Ari choosing, or is it chance?`,
     stuck: `Do five runs together and share one tally.`, more: `Draw two junctions in a row and list every place Ari could end up.` },
-  { need: ['Charged Aris and markers', 'Large paper', 'A student sheet for each pair, to check the line, the code and the plan'],
+  { need: ['Charged Aris, markers and the colour code chart', 'Large paper', 'A map of your own with one mistake in it', 'A student sheet for each pair, to check the line, the code and the plan'],
     steps: [
       [5, 'Three places to look', `Show a map that fails. Check it in order. Is the line thick enough? Is the code clear? Is the plan right?`, `Check the line, then the code, then the plan.`],
-      [10, 'Draw a map', `Pairs draw a quick map with two junctions and a place at each end. They write on the back where Ari should finish.`, `Two corners. Where will Ari finish?`],
+      [10, 'Draw a map', `Pairs draw a quick map with two junctions, a direction code before each one and a place at each end. They write on the back where Ari should finish.`, `Two corners. Where will Ari finish?`],
       [15, 'Swap and check', `Pairs swap maps, predict the route, then run it. They write one note to the makers: line, code or plan.`, `Where will Ari go? Run it and see.`],
       [10, 'Fix it together', `The two pairs sit together and fix one thing at a time until each map does what it should.`, `Fix one thing. Test it again.`],
       [5, 'What was it?', `Count how many problems were the line, the code or the plan. Which should we check first next time?`, `Was it the line, the code or the plan?`]],
@@ -1460,12 +1460,12 @@ const PLANS = {
     steps: [
       [5, 'Read the graph', `Point to a distance that nobody tested and ask how many seconds would get there.`, `How many seconds for 150 cm?`],
       [5, 'Across, then down', `Show the method. Go across from the distance, then down to the time. Write the number before you roll.`, `Across. Down. Write it. Roll it.`],
-      [20, 'Two attempts', `Call out a new distance. Each group uses its graph to choose a time and gets two attempts. They record how far they missed by.`, `New distance. You get two rolls.`],
+      [20, 'Two attempts', `Call out a new distance. Each group uses its graph to choose a time and gets two attempts. They record where each roll stopped, then work out how far it missed by.`, `New distance. You get two rolls.`],
       [10, 'Improve the graph', `Compare misses. Groups add the new points to their graph and see whether the line shifts.`, `How close did you get?`],
       [5, 'One last call', `Give a final distance. Every group commits to a time, then you roll one of them together.`, `Final prediction. How many seconds?`]],
     ask: `What in your graph makes you say that?`,
     stuck: `Choose a distance close to one they have already tested.`, more: `Hit the same distance at a different speed.` },
-  { need: ['Charged BOLTs and devices', 'A floor map with someone to rescue and two obstacles', 'A student sheet for each group, to plan the three legs'],
+  { need: ['Charged BOLTs and devices', 'A floor map with someone to rescue and two obstacles', 'Tape measures, and the graphs from lessons 3 and 5', 'A student sheet for each group, to plan the three legs'],
     steps: [
       [5, 'Someone is stuck', `Show the map and the problem. Ask how BOLT could reach them in three rolls.`, `Can we reach them in three rolls?`],
       [10, 'Plan three legs', `Groups measure each leg and choose a heading, speed and time from their data. Every number gets a reason.`, `Three legs. A reason for every number.`],
@@ -1522,7 +1522,7 @@ const PLANS = {
       [10, 'Push it by hand', `Roll it by hand. If it drifts then, the build is the problem. Fix the build, run it again and share what helped.`, `Push it by hand. Does it still drift?`]],
     ask: `Would any code fix that?`,
     stuck: `Give them a finished base with one loose wheel to find.`, more: `Add a load and see whether the drift changes.` },
-  { need: ['Driving bases with a distance sensor on the front', 'Rulers and a student sheet for each group', 'A wall or a solid box'],
+  { need: ['Driving bases from last lesson, each with a distance sensor fitted to the front', 'Rulers and a student sheet for each group', 'A wall or a solid box'],
     steps: [
       [5, 'Guess the number', `Hold the robot at a measured distance from the wall and ask what the sensor will say. Then read it live.`, `What will the sensor say?`],
       [10, 'Five readings', `Groups read the sensor at five distances. They write what it says beside what the ruler says.`, `Read it at five distances. Write it down.`],
@@ -1540,13 +1540,13 @@ const PLANS = {
       [5, 'Best name', `Vote for the clearest name in the room.`, `Which name says exactly what it does?`]],
     ask: `If this number changed, where else would you have to change it?`,
     stuck: `Make one variable together, then let them do the second.`, more: `Give your own block an input, so one block can do the job at two sizes.` },
-  { need: ['Working robots, code and the brief', 'A student sheet for each group, with room for two sets of ten runs', 'Graph paper or a spreadsheet'],
+  { need: ['Working robots, code and the brief. If a machine needs more than the driving base, add a building lesson first', 'A student sheet for each group, with room for two sets of ten runs', 'Graph paper or a spreadsheet'],
     steps: [
       [5, 'One good run', `Run a robot once, get a good result and say you are finished. Let the class object.`, `It worked once. Are we done?`],
       [10, 'Ten runs', `Groups run their machine ten times against the brief and record every result.`, `Ten runs. Write down every one.`],
       [5, 'Graph it', `Plot the ten results. Look at how spread out they are as well as where the middle is.`, `Where is the middle? How spread out is it?`],
       [15, 'Change one thing', `Each group changes one thing, writes down why, and runs ten more.`, `Change one thing. Run ten more.`],
-      [10, 'Better, or lucky?', `Put the two graphs side by side. Is version two better, or did it get lucky?`, `Is it better, or did it get lucky?`]],
+      [10, 'Better, or lucky?', `Plot the new results and put the two graphs side by side. Is version two better, or did it get lucky?`, `Is it better, or did it get lucky?`]],
     ask: `What result would change your mind?`,
     stuck: `Do five runs each time and share the recording.`, more: `Test it somewhere new, such as on a different floor.` },
   { need: ['Working machines and test results', 'The person each machine was made for, or someone standing in', 'A quiet space to present'],
@@ -1648,7 +1648,7 @@ const SHEETS = {
   'y3:3': { say: 'Make each shape with one repeat. Write down the two numbers that worked.', cols: ['Shape', 'How many repeats?', 'How big is each turn?', 'Repeats times turn'], rows: ['Square', 'Triangle', 'Hexagon', 'Our own shape:'], end: 'The pattern we found is' },
   'y4:3': { say: 'Roll for 1, 2, 3 and 4 seconds. Change the time and nothing else.', keep: ['Speed', 'Heading', 'Surface'], cols: ['Time', 'Distance in cm'], rows: ['1 second', '2 seconds', '3 seconds', '4 seconds'], graph: ['Time in seconds', 'Distance in cm'], end: 'When the time goes up, the distance' },
   'y4:4': { say: 'Run exactly the same code three times. Write down all three, even the odd one.', keep: ['Speed', 'Heading', 'Time'], cols: ['Roll', 'Distance in cm', 'After we kept one thing steadier'], rows: ['1', '2', '3', 'Average'], end: 'The results were different because' },
-  'y4:5': { say: 'Use your graph to choose a time. Write it down before you roll.', cols: ['New distance', 'Time we chose', 'Roll 1 missed by', 'Roll 2 missed by'], rows: ['', '', '', ''], end: 'We chose that time because the graph' },
+  'y4:5': { say: 'Use your graph to choose a time. Write it down before you roll.', cols: ['New distance', 'Time we chose', 'Roll 1 went', 'Roll 2 went', 'Closest roll missed by'], rows: ['', '', '', ''], end: 'We chose that time because the graph' },
   'y4:6': { say: 'Plan three legs to reach the rescue. Every number needs a reason.', cols: ['Leg', 'Heading', 'Speed', 'Time', 'How do you know?'], wide: 1, rows: nums(3), end: 'The number we trust most is' },
   'y5own:2': { say: 'Test the model ten times. Add the examples it was missing, then do the same ten tests again.', cols: ['Test', 'What we showed it', 'First model: right or wrong?', 'New model: right or wrong?'], rows: nums(10), end: 'The mistakes had this in common:' },
   'y6:2': { say: 'Drive one metre, five times. Measure how far the robot drifts to the side.', cols: ['Run', 'Drift in cm', 'Drift after we fixed the build'], rows: nums(5), end: 'When we pushed it by hand, it' },
