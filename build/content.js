@@ -175,7 +175,7 @@ const YEARS = [
   idea: 'Some machines follow rules we write. Others find patterns in examples we choose.',
   intro: 'Students build and code a model, then train a small AI model by showing it examples. When it gets things wrong, they go looking for what they forgot to show it.',
   fresh: 'Variables and training data', end: 'Design a helper, and explain which parts should follow rules and which should learn.',
-  pins: [ { x: 37, y: 34, t: 'Double motor', side: 't', l: 8 }, { x: 24, y: 72, t: 'Colour sensor', side: 'b', l: 5 }, { x: 80, y: 55, t: 'Connection card', side: 'b', l: 14, o: -14 } ],
+  pins: [ { x: 37, y: 34, t: 'Double motor', side: 't', l: 13 }, { x: 24, y: 72, t: 'Colour sensor', side: 'b', l: 6, o: 3 }, { x: 80, y: 55, t: 'Connection card', side: 'b', l: 14, o: -14 } ],
   skills: {
     steps: ['Decide which parts of a job need a rule and which need examples.', 'Students sort a helper robot\'s jobs into two lists and defend the tricky ones.'],
     code: ['Use events, loops, conditions and a variable that keeps count.', 'The score goes up by one each time the colour sensor sees red.'],

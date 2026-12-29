@@ -506,6 +506,7 @@ footer :focus-visible { outline-color: #fff; }
   .fig, .pinkey { counter-reset: pin; } .pin { counter-increment: pin; left: calc((var(--x) + var(--m, 0)) * 1%); width: 24px; height: 24px; margin: -12px 0 0 -12px; } .pin span { display: none; }
   .pin::before, .pinkey li::before { content: counter(pin); background: var(--purple); color: #fff; font: 900 13px/18px var(--disp); text-align: center; } .pin.r::before, .pin.l::before, .pin.t::before, .pin.b::before { inset: 0; width: auto; height: auto; border-radius: 50%; }
   .pinkey { display: grid; gap: 10px; width: 100%; margin: 0; padding: 0; list-style: none; } .pinkey li { counter-increment: pin; display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: center; font: 800 16px/1.3 var(--disp); } .pinkey li::before { width: 24px; height: 24px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; }
+  .kit .pinkey { margin: 12px 0 18px; } .kit .pinkey li { padding: 0; border: 0; }
   .hero .bot { flex-direction: column; align-items: center; justify-content: flex-end; gap: 26px; }
 }
 @media (max-width: 1240px) {
@@ -840,7 +841,7 @@ const YEARS = [
   idea: 'Some machines follow rules we write. Others find patterns in examples we choose.',
   intro: 'Students build and code a model, then train a small AI model by showing it examples. When it gets things wrong, they go looking for what they forgot to show it.',
   fresh: 'Variables and training data', end: 'Design a helper, and explain which parts should follow rules and which should learn.',
-  pins: [ { x: 37, y: 34, t: 'Double motor', side: 't', l: 8 }, { x: 24, y: 72, t: 'Colour sensor', side: 'b', l: 5 }, { x: 80, y: 55, t: 'Connection card', side: 'b', l: 14, o: -14 } ],
+  pins: [ { x: 37, y: 34, t: 'Double motor', side: 't', l: 13 }, { x: 24, y: 72, t: 'Colour sensor', side: 'b', l: 6, o: 3 }, { x: 80, y: 55, t: 'Connection card', side: 'b', l: 14, o: -14 } ],
   skills: {
     steps: ['Decide which parts of a job need a rule and which need examples.', 'Students sort a helper robot\'s jobs into two lists and defend the tricky ones.'],
     code: ['Use events, loops, conditions and a variable that keeps count.', 'The score goes up by one each time the colour sensor sees red.'],
@@ -2305,7 +2306,7 @@ function year(i) {
   <section class="lookf" id="look"><div class="wrap"><div class="head"><h2>What to look for</h2><p>Watch and listen while groups work. You will learn more from what they say than from where the robot ends up.</p></div>
     <div class="look3"><div><h3>Starting out</h3><p>${y.look[0]}</p></div><div><h3>Got it</h3><p>${y.look[1]}</p></div><div><h3>Ready for more</h3><p>${y.look[2]}</p></div></div>
     <h3 class="mixh">Two common mix-ups</h3><dl class="mix">${y.mix.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl></div></section>
-  <section class="kit${i === 6 ? ' retired' : ''}" id="kit"><figure><img src="${IMG['p' + i]}" alt="${y.alt}"><figcaption>Photo: ${y.photoCredit}</figcaption></figure><div class="kt"><h2>Robot know-how</h2><p>${y.groups}</p><h3>Before class</h3><ul>${y.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul><h3>${i === 6 ? 'How long will it last?' : 'Keep in mind'}</h3><p class="care">${y.care}</p>${i === 5 ? `<h3>The clever bits in the box</h3><div class="fig inbox"><img src="${IMG.kit5}" alt="LEGO double motor, colour sensor and connection card">${pins(y)}</div>` : ''}<h3>Words to use out loud</h3><p class="kw">${y.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
+  <section class="kit${i === 6 ? ' retired' : ''}" id="kit"><figure><img src="${IMG['p' + i]}" alt="${y.alt}"><figcaption>Photo: ${y.photoCredit}</figcaption></figure><div class="kt"><h2>Robot know-how</h2><p>${y.groups}</p><h3>Before class</h3><ul>${y.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul><h3>${i === 6 ? 'How long will it last?' : 'Keep in mind'}</h3><p class="care">${y.care}</p>${i === 5 ? `<h3>The clever bits in the box</h3>${pinKey(y)}<div class="fig inbox"><img src="${IMG.kit5}" alt="LEGO double motor, colour sensor and connection card">${pins(y)}</div>` : ''}<h3>Words to use out loud</h3><p class="kw">${y.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
   <section id="curriculum"><div class="wrap"><details class="cur"><summary>Curriculum this year covers ${ic('down')}</summary>${y.acNote ? `<p style="padding-bottom:16px">${y.acNote}</p>` : ''}<div class="cur2">${[['Australian Curriculum v9', y.ac], ['Victorian Curriculum 2.0', y.vc]].map(([t, c]) => `<div><h3>${t}</h3><dl>${c.map(k => `<div class="cd"><dt>${k}</dt><dd>${AC[k]}</dd></div>`).join('')}</dl></div>`).join('')}</div></details><p class="links">${y.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></section>
   ${DRONE[i] ? droneSection(i) : ''}
   <nav class="next" aria-label="Other years">${[pr, nx].map((o, k) => o ? `<a class="${!pr || !nx ? 'solo' : ''}" href="#y${o.id}" style="${vars(o)}"><img src="${IMG['r' + o.id]}" alt=""><b>${o.head}</b><span>${k ? 'Next, ' + o.label : 'Before this, ' + o.label}</span></a>` : '').join('')}</nav></div>`;
