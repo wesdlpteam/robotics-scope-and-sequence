@@ -38,7 +38,7 @@ const PLANS = {
       [10, 'Two turns', `Move the toy so the path needs two turns. Expect mistakes here. Ask groups to act the path out first.`, `Can you do it with two turns?`],
       [5, 'Step or turn?', `Run one path slowly. Children put a thumb up for a step and hands on heads for a turn.`, `Step? Thumb up. Turn? Hands on head.`]],
     ask: `Which way is it facing now?`,
-    stuck: `Stand the child behind Tale-Bot so they share the same left and right.`, more: `Drive all the way around a toy and come back to the start.` },
+    stuck: `Stand the child behind Tale-Bot so they share the same left and right.`, more: `Drive all the way around a toy and come back to the start. It takes at least eight forward cards, so share with another group.` },
   { need: ['Charged Tale-Bots, mats and arrow cards', 'A path with one wrong card for each group', 'A picture of where each path should end'],
     steps: [
       [5, 'My silly mistake', `Lay a path with a wrong turn in it and run it proudly. Look puzzled. Let the class tell you what happened.`, `Uh oh. What went wrong?`],
@@ -48,7 +48,7 @@ const PLANS = {
       [5, 'Good mistakes', `Ask who found a mistake and what helped them see it.`, `How did you find it?`]],
     ask: `Which move was the first one to go wrong?`,
     stuck: `Run one card at a time and hold clear in between.`, more: `Hide two mistakes in the same path.` },
-  { need: ['Charged Tale-Bots, mats and arrow cards', 'A story the class knows by heart', 'Three pictures from it for each group'],
+  { need: ['Charged Tale-Bots, mats and arrow cards', 'A story the class knows by heart', 'Three pictures from it for each group, and a fourth for groups who are ready for more'],
     steps: [
       [5, 'First, then, last', `Retell the story together with three actions, one for each part.`, `First, then, last. What happens?`],
       [10, 'Plan the story', `Groups put their three pictures on the mat and lay cards to visit them in order. Hold the robots back until a path is ready.`, `Put the pictures down. Plan the path.`],
@@ -142,11 +142,11 @@ const PLANS = {
       [5, 'The backwards code', `Draw a code the wrong way around and ask what Ari will read.`, `Does the order matter?`]],
     ask: `What did you keep the same so that it was fair?`,
     stuck: `Rule the small boxes for them, so they only have to colour.`, more: `Use two codes on one line, so Ari slows down for a crossing and then speeds up.` },
-  { need: ['Charged Aris, markers and the colour code chart', 'A sheet with one junction for each pair', 'A student sheet for each pair, to tally the trips'],
+  { need: ['Charged Aris, markers and the colour code chart', 'Two copies of the same junction for each pair: one with an unbroken line, and one with a gap at least 2.5 cm before the corner for the code', 'A student sheet for each pair, to tally the trips'],
     steps: [
       [5, 'Predict ten', `Show a junction with no code. Each pair writes down how many times out of ten Ari will go left.`, `Ten trips. How many will go left?`],
       [15, 'Let Ari guess', `Pairs run Ari through ten times and tally each trip. Add all the tallies together on the board.`, `No code. Ten trips. Keep a tally.`],
-      [10, 'Now you choose', `Add a direction code at least 2.5 cm before the corner. Run ten more and tally again.`, `Add a code. What happens now?`],
+      [10, 'Now you choose', `Move to the junction with the gap and fill the gap with a direction code. Run ten more and tally again.`, `Add a code. What happens now?`],
       [10, 'Compare', `Put the two tallies side by side. Ask who made the choice each time.`, `Who made the choice?`],
       [5, 'Say the rule', `Children finish the sentence "At this corner, Ari will", and explain how they can be sure.`, `At this corner, Ari will...`]],
     ask: `Is Ari choosing, or is it chance?`,
@@ -275,7 +275,7 @@ const PLANS = {
   { need: ['Charged BOLTs and devices', 'A floor map with someone to rescue and two obstacles', 'Tape measures, and the graphs from lessons 3 and 5', 'A student sheet for each group, to plan the three legs'],
     steps: [
       [5, 'Someone is stuck', `Show the map and the problem. Ask how BOLT could reach them in three rolls.`, `Can we reach them in three rolls?`],
-      [10, 'Plan three legs', `Groups measure each leg and choose a heading, speed and time from their data. Every number gets a reason.`, `Three legs. A reason for every number.`],
+      [10, 'Plan three legs', `Groups measure each leg and work out its heading from the map. They choose the speed and time from their graphs. Every number gets a reason.`, `Three legs. A reason for every number.`],
       [15, 'One leg at a time', `Run leg one until it works, then add leg two. Change one value at a time.`, `Get leg one right first.`],
       [10, 'Rescue run', `Each group makes one final run while the recorder reads the reasons aloud.`, `Final run. Tell us your reasons.`],
       [5, 'An honest finish', `Ask which number they trust most, and which one they would test again.`, `Which number would you test again?`]],
@@ -287,7 +287,7 @@ const PLANS = {
     steps: [
       [5, 'Yes or no', `Sort cards into yes and no by a secret rule. Students can call out guesses, but you only ever answer by sorting another card.`, `Which pile does this one go in?`],
       [15, 'Make a secret rule', `Groups choose a rule, sort ten cards and swap. The other group works out the rule from the examples alone.`, `What rule explains these piles?`],
-      [10, 'Unfair examples', `Now sort so that two rules would fit, such as every yes being both red and round. Ask how anyone could tell which rule is right.`, `Is it red? Or is it round? How can we tell?`],
+      [10, 'Unfair examples', `Now sort so that two rules would fit. For example, every yes is both red and round, and every no is neither. Ask how anyone could tell which rule is right.`, `Is it red? Or is it round? How can we tell?`],
       [10, 'The card that helps', `Groups choose one extra example that would settle it.`, `Which one card would settle it?`],
       [5, 'Learning from examples', `Explain that some computer programs learn this way. They get examples, and nobody tells them the rule.`, `It only knows what it has seen.`]],
     ask: `Could a different rule fit the same examples?`,
@@ -440,6 +440,7 @@ const TRIP = [
 const nums = n => Array.from({ length: n }, (_, k) => String(k + 1));
 const swatch = (c, t) => `<i class="sw" style="background:${c}"></i>${t}`;
 const CREW = { label: 'Crew checklist', say: 'Read every line aloud before each flight. Nobody flies until the safety officer has ticked them all.', cols: ['Check', 'Flight 1', 'Flight 2', 'Flight 3'], rows: ['An adult is with us, and our campus has said yes in writing', 'The area is clear, with doors and windows shut', 'Long hair is tied back', 'Everyone is behind the line', 'The battery is charged', 'The pilot can show how to land and how to do an emergency stop'], first: 52, end: 'Our safety officer is' };
+const CREW10 = { ...CREW, say: 'Read every line aloud before each flight, and tick the column for that flight. Nobody flies until the safety officer has ticked every line.', cols: ['Check before flight', ...nums(10)] };
 const SHEETS = {
   'y1:2': { say: 'Try one new colour at a time. Draw or write what indi does.', cols: ['Colour', 'What indi does'], rows: [swatch('#8CC63F', 'Green'), swatch('#FF6FB5', 'Pink'), swatch('#3BA7E0', 'Blue'), swatch('#FFE14D', 'Yellow'), swatch('#F0503C', 'Red'), swatch('#A678D8', 'Purple')], first: 28, end: 'The colour that surprised us was' },
   'y1:6': { say: 'Draw your road before you collect any tiles. Start on green, turn at least twice and end on purple.', keep: ['Who needs something?'], squares: 1, end: 'The tile we changed was' },
@@ -462,5 +463,5 @@ const SHEETS = {
   'y6:3': { say: 'Hold the robot at five distances from the wall. Compare the ruler with the sensor.', cols: ['Reading', 'The ruler says', 'The sensor says', 'They differ by'], rows: nums(5), end: 'We chose this limit because' },
   'y6:5': { say: 'Run it ten times. Change one thing, then run it ten more.', keep: ['The one thing we changed'], cols: ['Run', 'Version 1', 'Version 2'], rows: nums(10), end: 'Version 2 is better, or only lucky, because' },
   'd6:2': { also: CREW, say: 'Hover at a set height. Compare the drone with the scale on the wall, up to 150 cm.', cols: ['Hover', 'The plan says', 'The wall says', 'The drone says', 'Wall and drone differ by'], rows: nums(4), end: 'Because of this, we changed our flight plan by' },
-  'd6:3': { also: CREW, say: 'Fly the mission five times. Measure from the centre of the pad to the drone, once the safety officer calls all clear.', keep: ['The one thing we changed'], cols: ['Flight', 'Distance from centre in cm', 'After our change'], rows: [...nums(5), 'Average'], end: 'The two averages tell us' }
+  'd6:3': { also: CREW10, say: 'Fly the mission five times. Measure from the centre of the pad to the drone, once the safety officer calls all clear.', keep: ['The one thing we changed'], cols: ['Flight', 'Distance from centre in cm', 'After our change'], rows: [...nums(5), 'Average'], end: 'The two averages tell us' }
 };
