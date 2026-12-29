@@ -59,7 +59,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 1: indi tiles ---------------- */
-{ title: 'Build a road for indi', lead: 'Choose a colour, then tap a square to lay it down. indi reads each tile as it rolls over it.', word: 'That is a signal.', means: 'Each colour always means the same thing, so anyone can read your road. Swap one tile and the whole trip changes.',
+{ title: 'Build a road for indi', lead: 'Choose a colour, then tap a square to lay it down. indi reads each tile as it rolls over it.', word: 'That is a signal.', means: 'Each colour always means the same thing, so anyone can read your road. Swap one tile and the whole trip changes. On a real floor, keep the tiles close together, because indi stops by itself if the next one is too far away.',
   mount(el) {
     const W = 6, H = 4, C = 100, A = animator(), map = {}, K = { p: ['Pink', 'turn left', '#FF8CC4'], b: ['Blue', 'turn right', '#5BB7EE'], y: ['Yellow', 'slow down', '#FFE45C'], v: ['Purple', 'celebrate and stop', '#BFA0EA'], r: ['Red', 'stop', '#FF8069'], x: ['Pick up', 'a tile', '#EFEDED'] };
     const ctr = (c, r) => [20 + c * C + C / 2, 20 + r * C + C / 2], water = ['0,1', '1,1', '1,2', '2,2', '0,2', '4,2', '5,3'], goal = ['5,1', '4,0', '5,0']; let cur = 'p', busy = false;
@@ -145,7 +145,7 @@ const SIMS = [
         if (box.checked && iff.checked) { await A.run(700, q => bot.style.opacity = Math.floor(q * 7) % 2 ? .35 : 1); bot.style.opacity = 1; done(); return say(el, 'ok', 'Ari saw it and stopped', 'You did not tell Ari where the box was. The if block let it find out for itself.'); }
       }
       done(); const closed = n * t === 360;
-      if (t === 90 && n === 4) { say(el, 'ok', 'A perfect square', won ? 'Still perfect. Now put a box on the road.' : 'The long way takes eight blocks. You used three. Now put a box on the road.'); won = true; }
+      if (t === 90 && n === 4) { say(el, 'ok', 'A perfect square', won ? 'Still perfect. Now put a box on the road.' : `The long way takes eight blocks. You used ${iff.checked ? 'four' : 'three'}. Now put a box on the road.`); won = true; }
       else if (closed) say(el, '', t === 60 ? 'A hexagon!' : 'A triangle!', 'It closes up neatly. What would you change to get a square?');
       else if (n * t > 360 && t !== 90) say(el, 'no', 'Past the start', 'Ari kept going after the shape was finished. Try fewer repeats.');
       else say(el, 'no', t === 90 ? (n < 4 ? 'The corners are right' : 'Too many laps') : 'Not a square yet', t === 90 ? (n < 4 ? `A square has four sides. You have drawn ${n}.` : 'Ari went over its own line. How many sides does a square have?') : 'Look at the corner Ari makes. Is it a square corner?');
