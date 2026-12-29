@@ -224,7 +224,7 @@ const YEARS = [
   mix: [['The student rewrites the code when a wheel is loose.', 'Push it by hand first. \"Would any code fix that?\"'], ['The student says it works after one good run.', 'Ask: \"Would you bet your lunch on the next one?\" Run ten.']],
   words: ['brief', 'system', 'variable', 'limit', 'evidence', 'trade-off'],
   groups: 'Groups of three: engineer, coder, tester.',
-  before: ['Update the hub and the app a week ahead.', 'Number the kits and check the motors and sensors are all there.', 'Leave half-built models on a labelled shelf. Rebuilding eats lessons.'],
+  before: ['Charge every hub the day before. It takes two to five hours, depending on the charger. A flashing orange button means the battery is under 20 per cent.', 'Update the hub and the app a week ahead.', 'Number the kits and check the motors and sensors are all there.', 'Leave half-built models on a labelled shelf. Rebuilding eats lessons.', 'Charge the hubs before you store them over a long break, and at least every six months. LEGO says not to put a drained battery into storage.'],
   care: 'Good news and bad news on this kit. LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and the lessons stay online until then, so the sets you own have years left in them. LEGO is keeping spare parts until 30 June 2028, but it says those are for warranty repairs, so do not count on buying them.',
   alt: 'Two students laugh as they test a robotic arm built from LEGO SPIKE Prime', photoCredit: 'LEGO Education',
   links: [['LEGO\'s SPIKE update', 'https://education.lego.com/en-au/spike-update-2026/'], ['SPIKE lessons', 'https://education.lego.com/en-au/lessons/']],
