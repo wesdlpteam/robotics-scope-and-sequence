@@ -160,7 +160,7 @@ const YEARS = [
     ['Rescue route', 'Plan a route with three legs to reach someone in trouble. Each number in the code needs a reason.', 'Build a program from measured values.']
   ],
   look: ['Changes numbers and sees that the roll changes. Measures with help.', 'Changes one value at a time, records three trials and uses them to choose the next value.', 'Predicts a new distance from a graph, then explains why the real result was a little different.'],
-  mix: [['The child thinks doubling the speed must double the distance.', 'Test it, then look at the graph. Let the data answer.'], ['The child changes speed, time and heading in one go.', 'Cover two of the three values with a sticky note. Only one can move.']],
+  mix: [['The child thinks doubling the time must exactly double the distance.', 'Test it, then look at the graph. Let the data answer.'], ['The child changes speed, time and heading in one go.', 'Cover two of the three values with a sticky note. Only one can move.']],
   words: ['value', 'heading', 'speed', 'seconds', 'trial', 'average'],
   groups: 'Groups of three: coder, measurer, recorder.',
   before: ['A flat BOLT takes about six hours to charge, so start the night before.', 'Solid blue lights on the case mean charged. A full charge gives at least two hours of rolling.', 'Aim BOLT again before every run, so its blue tail light faces you.', 'BOLT connects by Bluetooth. Use the Sphero Edu app on an iPad, or open Sphero Edu in Chrome or Edge on a laptop. Safari and Firefox will not connect.'],

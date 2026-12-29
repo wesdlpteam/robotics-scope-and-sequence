@@ -333,7 +333,7 @@ const PLANS = {
     steps: [
       [5, 'Guess the number', `Hold the robot at a measured distance from the wall and ask what the sensor will say. Then read it live.`, `What will the sensor say?`],
       [10, 'Five readings', `Groups read the sensor at five distances. They write what it says beside what the ruler says.`, `Read it at five distances. Write it down.`],
-      [15, 'Choose a limit', `Groups use the readings to choose when to stop. They run it, watch how far it rolls on, and adjust.`, `When should it stop? Choose a number and test it.`],
+      [15, 'Choose a limit', `Groups use the readings to choose when to stop. The check goes inside a loop: if the wall is close, stop, otherwise keep driving. They run it, watch how far it rolls on, and adjust.`, `When should it stop? Choose a number and test it.`],
       [10, 'Go faster', `Raise the speed and leave the limit alone. Ask why the robot now ends up closer to the wall.`, `Go faster. What happens to the stop?`],
       [5, 'Say why', `Each group gives its limit and the reading that led to it. Save the code, because the next lesson starts with it.`, `We chose this limit because...`]],
     ask: `Which reading made you choose that?`,
