@@ -393,7 +393,7 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 .dwhen h3 { font-size: clamp(25px, 2.3vw, 32px); margin-bottom: 16px; }
 .dwhen .seg { background: #ffffff8c; }
 .elsew { font: 800 19px/1.4 var(--disp); }
-.dsec .links { margin-top: 30px; }
+.dsec .links { margin-top: 30px; } .kit .links { margin-top: 0; }
 
 /* One trip, seven ways (home) */
 .tripw > .wrap { padding-bottom: 0; }

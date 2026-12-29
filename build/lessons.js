@@ -201,7 +201,7 @@ const PLANS = {
   { need: ['Charged Aris and connected devices', 'A big, light-coloured box for each pair', 'A clear floor'],
     steps: [
       [5, 'If I clap', `Play a game: "If I clap, sit down. Otherwise, stay standing." Then children make up a rule of their own.`, `If I clap, sit. Otherwise, stand.`],
-      [10, 'What does Ari notice?', `Move a box slowly towards the front of Ari and watch for the moment it notices. Try it from the side too.`, `When does Ari notice the box?`],
+      [10, 'What does Ari notice?', `Open the Distance app on one Ari. Swipe left from its eyes and look through the folders to find it. Move a box slowly towards the front of Ari and watch the screen. Try it from the side too.`, `When does Ari notice the box?`],
       [15, 'Stop or go', `Pairs build one if block that tells Ari to stop and flash if something is close, and otherwise to drive. They test it with and without the box.`, `Box there? Stop and flash. No box? Drive.`],
       [10, 'Which part ran?', `Run a few programs in front of everyone. Children point to the part of the code that is running.`, `Point to the part that ran.`],
       [5, 'Finish the rule', `Say the first half of a rule and have children finish it. Before they pack up, pairs save their code with Download or Share. They will need it next lesson.`, `If it is raining, then...`]],
@@ -324,14 +324,14 @@ const PLANS = {
   { need: ['Charged SPIKE Prime kits and devices, already connected', 'A line one metre long for each group', 'Tape measures and a student sheet for each group', 'One finished base with a loose wheel, for a group that gets stuck'],
     steps: [
       [5, 'Is it the code?', `Show or describe a robot that keeps driving off to one side. List every possible reason before anyone touches a laptop.`, `It will not drive straight. Why?`],
-      [20, 'Build the base', `Groups build a simple driving base with two wheels. If this is their first SPIKE build, allow a full lesson for it.`, `Simple, strong and straight.`],
+      [20, 'Build the base', `Groups build a simple driving base with two wheels. LEGO's steps are linked in Robot know-how on the Year 6 page. If this is their first SPIKE build, allow a full lesson for it.`, `Simple, strong and straight.`],
       [10, 'Five runs', `Drive one metre, five times. Measure how far it drifts to the side each time.`, `One metre, five times. Measure the drift.`],
       [10, 'Push it by hand', `Roll it by hand on a flat floor with an even push. If it still drifts, check the build. Fix what is wrong, run the robot again and share what helped.`, `Push it by hand. Does it still drift?`]],
     ask: `Would any code fix that?`,
     stuck: `Give them a finished base with one loose wheel to find.`, more: `Add a load and see whether the drift changes.` },
   { need: ['Driving bases from last lesson, each with a distance sensor fitted to the front', 'A charged device for each group', 'Rulers and a student sheet for each group', 'A wall or a solid box'],
     steps: [
-      [5, 'Guess the number', `Hold the robot at a measured distance from the wall and ask what the sensor will say. Then read it live.`, `What will the sensor say?`],
+      [5, 'Guess the number', `Hold the robot at a measured distance from the wall and ask what the sensor will say. Then read it live, at the top left of the coding screen in the SPIKE app. Tap the hub icon to change what a sensor shows.`, `What will the sensor say?`],
       [10, 'Five readings', `Groups take sensor readings at five distances and record each beside the ruler measurement.`, `Read it at five distances. Write it down.`],
       [15, 'Choose a limit', `Groups use their readings to choose when to stop. The check goes inside a loop: if the wall is close, stop; otherwise, keep driving. They run it, watch how far it rolls on and adjust.`, `When should it stop? Choose a number and test it.`],
       [10, 'Go faster', `Increase the speed and keep the limit the same. Ask why the robot now ends up closer to the wall.`, `Go faster. Where does it stop now?`],
