@@ -2449,7 +2449,7 @@ function skills(k) {
 
 /* ---------- Units that fit ---------- */
 function units() {
-  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Which units fit, and why</h1><p>A robot earns its place when it shows students something about the unit that paper cannot. Teach the robot lessons first, then finish inside one of these.</p></div><div id="cseg">${campusSeg()}</div><div id="pl"></div><p class="note">These matches are our judgement, made from 2026 units, and those may change for 2027. Check your planner. You know your unit best.</p></section>`;
+  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Which units fit, and why</h1><p>A robot earns its place when it shows students something about the unit that paper cannot. Teach the robot lessons first, then finish inside one of these.</p></div><div id="cseg">${campusSeg()}</div><p class="note">These matches are our judgement, made from 2026 units, and those may change for 2027. Check your planner. You know your unit best.</p><div id="pl"></div></section>`;
   const paint = () => {
     const mine = FITS.filter(f => f.c === campus);
     $('#pl').innerHTML = `<p class="pcamp">Units at ${CAMPUS[campus]}</p>
