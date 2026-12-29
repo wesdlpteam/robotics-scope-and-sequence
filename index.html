@@ -628,6 +628,8 @@ footer :focus-visible { outline-color: #fff; }
   .rsheet { display: block; color: var(--ink); border-top: 7pt solid var(--bg); padding-top: 10pt; } .rsheet h1 { font-size: 26pt; color: var(--purple); margin: 2pt 0 4pt; } .rsheet .rs0 { font: 700 11pt/1.3 var(--disp); } .rsheet .say { font-size: 13pt; line-height: 1.4; max-width: none; margin-bottom: 16pt; }
   .rsheet .fill { display: flex; align-items: end; gap: 8pt; min-height: 24pt; font: 700 12pt/1.3 var(--disp); max-width: none; } .rsheet .fill i { flex: 1; min-width: 60pt; border-bottom: 1.2pt solid var(--ink); } .rsheet .keep { display: flex; gap: 18pt; margin-top: 8pt; } .rsheet .keep .fill { flex: 1; }
   .rsheet table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 18pt 0 16pt; } .rsheet th, .rsheet td { border: 1.2pt solid var(--ink); padding: 6pt 8pt; font: 700 12pt/1.25 var(--disp); text-align: left; } .rsheet thead th { background: var(--tint); color: var(--ink); vertical-align: bottom; } .rsheet tbody tr { height: 44pt; } .rsheet.many tbody tr { height: 31pt; } .rsheet.few tbody tr { height: 72pt; }
+  .rsheet.cards { border: 0; padding: 0; } .rsheet.cards ul { list-style: none; margin: 8pt 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: dotted #767078; border-width: 1.2pt 0 0 1.2pt; } .rsheet.cards li { height: 61mm; border: dotted #767078; border-width: 0 1.2pt 1.2pt 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 5mm 4mm 4mm; break-inside: avoid; }
+  .rsheet.cards svg { width: 34mm; height: 34mm; color: #2B281F; } .rsheet.cards b { align-self: stretch; text-align: center; color: #fff; border-radius: 2mm; padding: 1.6mm; font: 900 17pt/1.1 var(--disp); }
   .rsheet .graph { margin: 0 0 12pt; } .rsheet .graph svg { width: 100%; height: auto; } .rsheet .graph text { font: 700 15px var(--disp); fill: #2B281F; }
   :root { --top: 0px; }
   body { font-size: 10.5pt; }
@@ -1611,9 +1613,10 @@ const TRIP = [
 ];
 
 // One printed page for lessons where students write results down. Key: lesson set and lesson number.
-// say: the task. keep: things that stay the same, with a line to fill in. cols and rows: the table. graph: [along the bottom, up the side]. end: a sentence to finish. wide: more room in the last column.
+// say: the task. keep: things that stay the same, with a line to fill in. cols and rows: the table. graph: [along the bottom, up the side]. end: a sentence to finish. wide: more room in the last column. cards: a page of arrow cards to cut out instead.
 const nums = n => Array.from({ length: n }, (_, k) => String(k + 1));
 const SHEETS = {
+  ...Object.fromEntries([1, 3, 4, 5, 6].map(n => ['y0:' + n, { cards: ['fwd', 'fwd', 'fwd', 'fwd', 'fwd', 'fwd', 'left', 'left', 'left', 'right', 'right', 'right'] }])),
   'y2:1': { say: 'Make ten trips with the coin, then ten trips with the sign. Make one tally mark for every trip.', cols: ['', 'Left', 'Right'], rows: ['Toss the coin, 10 trips', 'Follow the sign, 10 trips'], end: 'The sign changed the trips because' },
   'y2:3': { say: 'Draw three lines of the same length. Put a different speed code on each one and time Ari.', cols: ['Code', 'My guess: slowest, middle or fastest?', 'Time in seconds'], rows: ['Slow', 'Cruise', 'Fast'], end: 'The code changed' },
   'y2:4': { say: 'Send Ari through the corner ten times with no code, then ten times with your code. Make one tally mark for every trip.', keep: ['With no code, how many out of 10 will go left? Our guess:'], cols: ['', 'Left', 'Straight on', 'Right'], rows: ['No code, 10 trips', 'With our code, 10 trips'], end: 'At this corner, Ari will' },
@@ -1989,7 +1992,7 @@ function lesson(i, flight, n) {
       <a class="backto" href="${L.back}">${ic('back')}${L.all}</a>
       <h1>${l[0]}</h1><p class="yr">${L.name}, ${L.what} ${n} of ${N}, ${l[3] ? `no ${flight ? 'drone' : 'robot'} needed` : 'with ' + L.robot}</p>
       <p class="idea">Students can ${lower(l[2])}</p>${l[4] ? `<p class="idea">${l[4]}</p>` : ''}
-      <div class="acts"><button type="button" class="btn" data-board="0">Show it on the board ${ic('play')}</button><button type="button" class="btn line" id="print">Print this plan ${ic('print')}</button>${SHEETS[L.key + ':' + n] ? `<button type="button" class="btn line" id="sheetb" aria-label="Student sheet, print it">Student sheet ${ic('print')}</button>` : ''}${tickBox(L.key, n, l[0])}</div></div>
+      <div class="acts"><button type="button" class="btn" data-board="0">Show it on the board ${ic('play')}</button><button type="button" class="btn line" id="print">Print this plan ${ic('print')}</button>${SHEETS[L.key + ':' + n] ? `<button type="button" class="btn line" id="sheetb" aria-label="${SHEETS[L.key + ':' + n].cards ? 'Arrow cards' : 'Student sheet'}, print">${SHEETS[L.key + ':' + n].cards ? 'Arrow cards' : 'Student sheet'} ${ic('print')}</button>` : ''}${tickBox(L.key, n, l[0])}</div></div>
     <div class="ready"><h2>Have ready</h2><ul>${P.need.map(x => `<li>${ic('tick')}${x}</li>`).join('')}</ul></div></div>
     <nav class="stops" aria-label="${L.all}" style="--n:${N}">${roadBox(L.road, 'srl')}<img class="rob" src="${L.img}" alt="" style="--at:${n}">
       <ol>${L.list.map((x, k) => `<li><a href="${L.at(k + 1)}" ${k + 1 === n ? 'aria-current="page"' : ''} class="${taught(L.key).includes(k + 1) ? 'did' : ''}"><i aria-hidden="true"><span>${k + 1}</span>${ic('tick')}</i><span class="nmn"><span class="sr">${k + 1}. </span>${x[0]}<span class="sr dn">${taught(L.key).includes(k + 1) ? ', taught' : ''}</span></span></a></li>`).join('')}</ol></nav></section>
@@ -2008,7 +2011,9 @@ function lesson(i, flight, n) {
 // The student sheet is only there to be printed, and never prints with the plan. It goes on the next tap or key, not on afterprint, in case a tablet reports that too early.
 const clearSheet = () => { document.body.classList.remove('sheeting'); $$('.rsheet').forEach(x => x.remove()); };
 ['pointerdown', 'keydown', 'hashchange'].forEach(e => addEventListener(e, clearSheet, true));
+const CARD = { fwd: ['Forward', '#24783A'], left: ['Turn left', '#F2C21A;color:#3D1B46'], right: ['Turn right', '#2478C8'] };
 function sheet(L, n) {
+  if (SHEETS[L.key + ':' + n].cards) return `<section class="rsheet cards" style="${vars(L.y)}"><p class="rs0">Arrow cards for one group. Cut along the dotted lines. The colours match Tale-Bot's buttons. A turn stays on the spot.</p><ul>${SHEETS[L.key + ':' + n].cards.map(k => `<li>${ic(k)}<b style="background:${CARD[k][1]}">${CARD[k][0]}</b></li>`).join('')}</ul></section>`;
   const s = SHEETS[L.key + ':' + n], line = t => `<p class="fill"><span>${t}</span><i></i></p>`;
   const grid = s.graph ? `<figure class="graph"><svg viewBox="0 0 640 330" role="img" aria-label="Empty graph"><path d="${Array.from({ length: 13 }, (_, k) => `M${40 + k * 50} 10V290`).join('')}${Array.from({ length: 9 }, (_, k) => `M40 ${10 + k * 35}H640`).join('')}" stroke="#B9B4BD" fill="none"/><path d="M40 10V290H640" stroke="#2B281F" stroke-width="3" fill="none"/><text x="340" y="322" text-anchor="middle">${s.graph[0]}</text><text transform="translate(20 150) rotate(-90)" text-anchor="middle">${s.graph[1]}</text></svg></figure>` : '';
   return `<section class="rsheet${s.rows.length > 6 ? ' many' : s.rows.length < 5 && !s.graph ? ' few' : ''}" style="${vars(L.y)}"><p class="rs0">${L.name}, ${L.what} ${n}</p><h1>${L.list[n - 1][0]}</h1><p class="say">${s.say}</p>${line('Names')}${s.keep ? `<div class="keep">${s.keep.map(line).join('')}</div>` : ''}
