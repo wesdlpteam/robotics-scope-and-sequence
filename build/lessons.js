@@ -202,7 +202,7 @@ const PLANS = {
     steps: [
       [5, 'If I clap', `Play a game: "If I clap, sit down. Otherwise, stay standing." Then children make up a rule of their own.`, `If I clap, sit. Otherwise, stand.`],
       [10, 'What does Ari notice?', `Open the Distance app on one Ari. Swipe left from its eyes and look through the folders to find it. Move a box slowly towards the front of Ari and watch the screen. Try it from the side too.`, `When does Ari notice the box?`],
-      [15, 'Stop or go', `Pairs build one if block that tells Ari to stop and flash if something is close, and otherwise to drive. They test it with and without the box.`, `Box there? Stop and flash. No box? Drive.`],
+      [15, 'Stop or go', `Build one if block together on the screen first, using a distance the class has just seen. Then pairs build their own: stop and flash if something is close, otherwise drive. They test it with and without the box.`, `Box there? Stop and flash. No box? Drive.`],
       [10, 'Which part ran?', `Run a few programs in front of everyone. Children point to the part of the code that is running.`, `Point to the part that ran.`],
       [5, 'Finish the rule', `Say the first half of a rule and have children finish it. Before they pack up, pairs save their code with Download or Share. They will need it next lesson.`, `If it is raining, then...`]],
     ask: `What does Ari do when the answer is no?`,
@@ -342,7 +342,7 @@ const PLANS = {
     steps: [
       [5, 'Find every 40', `Show code with the number 40 in six places. Ask students to change the speed and count how many edits it takes.`, `Change the speed. How many places?`],
       [10, 'Name the number', `A variable is a named place to keep a number. Swap each 40 for a variable called speed. Change speed once and run the code.`, `One name, one change.`],
-      [15, 'Tidy your own code', `Groups put speed and stopping distance into variables. Then they make their own block for a job that comes up more than once.`, `Which job do you do more than once?`],
+      [15, 'Tidy your own code', `Groups put speed and stopping distance into variables. Make one block of your own together on the screen. Then groups make one for a job that comes up more than once.`, `Which job do you do more than once?`],
       [10, 'Read someone else\'s code', `Groups swap devices. Can the other group tell what the code does from the names alone?`, `Can they read your code without you?`],
       [5, 'Best name', `Vote for the clearest name in the room.`, `Which name says exactly what it does?`]],
     ask: `If this number changed, where else would you have to change it?`,
