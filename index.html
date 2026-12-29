@@ -867,7 +867,7 @@ const YEARS = [
     ['Predict and hit', 'Call out a new distance. Groups use their graph to choose a time, then get two attempts.', 'Use data to make and test a prediction.'],
     ['Rescue route', 'Plan a route with three legs to reach someone in trouble. Justify each value in the code.', 'Build a program from measured values.']
   ],
-  look: ['Changes values and notices how the roll changes. Measures with support.', 'Changes one value at a time, records three trials and uses them to choose the next value.', 'Predicts a new distance from a graph, then explains why the actual result differed slightly.'],
+  look: ['Changes values and notices how the roll changes. Measures with support.', 'Changes one value at a time, records three trials and uses a graph to choose the next value.', 'Uses a graph to choose a time for a new distance, then explains why the actual result differed slightly.'],
   mix: [['The student assumes doubling the time must exactly double the distance.', 'Test it, then look at the graph. Let the data answer.'], ['The student changes speed, time and heading all at once.', 'Cover two of the three values with a sticky note so only one can change.']],
   words: ['value', 'heading', 'speed', 'seconds', 'trial', 'average'],
   groups: 'Groups of three: coder, measurer, recorder.',
@@ -1340,7 +1340,7 @@ const PLANS = {
     steps: [
       [5, 'Creep, walk, run', `Children move along a line as you hold up "slow", "cruise" and "fast".`, `Slow. Cruise. Fast.`],
       [10, 'How to draw a code', `Draw a straight line with one code on it. Leave a gap in the black line and fill it with the small squares, touching and in the right order. Ari cannot read colours drawn over black. Then run Ari along the line.`, `Small squares. Touching. In the right order.`],
-      [15, 'Time the trip', `Pairs draw three lines of the same length, put a different speed code at the same spot on each, then time each trip.`, `Same length. Different speed. Time each one.`],
+      [15, 'Time the trip', `Pairs draw three lines of the same length, put a different speed code at the same spot on each, guess which will be fastest, then time each trip.`, `Same length. Different speed. Time each one.`],
       [10, 'What did the code change?', `Put the times on the board. Ask what changed and what stayed the same. If one looks strange, run it again.`, `What changed? What stayed the same?`],
       [5, 'The backwards code', `Draw a code the wrong way around and ask what Ari will read.`, `Does the order matter?`]],
     ask: `What did you keep the same so that it was fair?`,
@@ -1654,19 +1654,19 @@ const SHEETS = {
   'd6:1': { say: 'Write one line for each leg. Another crew should be able to fly it without asking you anything.', keep: ['We must land this close to the centre'], cols: ['Leg', 'Direction', 'Distance', 'Height'], rows: [...nums(4), 'Land'], end: 'If something goes wrong, we will' },
   ...Object.fromEntries([1, 3, 4, 5, 6].map(n => ['y0:' + n, { cards: ['fwd', 'fwd', 'fwd', 'fwd', 'fwd', 'fwd', 'left', 'left', 'left', 'right', 'right', 'right'] }])),
   'y2:1': { say: 'Make ten trips with the coin, then ten trips with the sign. Make one tally mark for every trip.', cols: ['', 'Left', 'Right'], rows: ['Toss the coin, 10 trips', 'Follow the sign, 10 trips'], end: 'The sign changed the trips because' },
-  'y2:3': { say: 'Draw three lines of the same length. Put a different speed code at the same spot on each one and time Ari.', cols: ['Code', 'My guess: slowest, middle or fastest?', 'Time in seconds'], rows: ['Slow', 'Cruise', 'Fast'], end: 'The code changed' },
+  'y2:3': { say: 'Draw three lines of the same length. Put a different speed code at the same spot on each one. Guess first, then time Ari.', cols: ['Code', 'My guess: slowest, middle or fastest?', 'Time in seconds'], rows: ['Slow', 'Cruise', 'Fast'], end: 'The code changed' },
   'y2:4': { say: 'Send Ari through the corner ten times with no code, then ten times with your code. Make one tally mark for every trip.', keep: ['With no code, how many out of 10 will go left? Our guess:'], cols: ['', 'Left', 'Straight on', 'Right'], rows: ['No code, 10 trips', 'With our code, 10 trips'], end: 'At this corner, Ari will' },
   'y3:3': { say: 'Make each shape with one repeat block. Write down the two numbers that worked.', cols: ['Shape', 'How many repeats?', 'How big is each turn?', 'Repeats times turn'], rows: ['Square', 'Triangle', 'Hexagon', 'Our own shape:'], end: 'The pattern we found is' },
-  'y4:3': { say: 'Roll for 1, 2, 3 and 4 seconds. Change the time and nothing else.', keep: ['Speed', 'Heading', 'Surface'], cols: ['Time', 'Distance in cm'], rows: ['1 second', '2 seconds', '3 seconds', '4 seconds'], graph: ['Time in seconds', 'Distance in cm'], end: 'When the time goes up, the distance' },
+  'y4:3': { say: 'Roll for 1, 2, 3 and 4 seconds. Change the time and nothing else.', keep: ['Speed', 'Heading', 'Start', 'Surface'], cols: ['Time', 'Distance in cm'], rows: ['1 second', '2 seconds', '3 seconds', '4 seconds'], graph: ['Time in seconds', 'Distance in cm'], end: 'When the time goes up, the distance' },
   'y4:4': { say: 'Run exactly the same code three times. Write down all three results, even if one looks odd.', keep: ['Speed', 'Heading', 'Time'], cols: ['Roll', 'Distance in cm', 'After we kept one thing steadier'], rows: ['1', '2', '3', 'Average'], end: 'The results were different because' },
   'y4:5': { say: 'Use your graph to choose a time. Write it down before you roll.', cols: ['New distance', 'Time we chose', 'Roll 1 went', 'Roll 2 went', 'Closest roll missed by'], rows: ['', '', '', ''], end: 'We chose that time because the graph' },
   'y4:6': { say: 'Plan three legs to reach the rescue. Every number needs a reason.', cols: ['Leg', 'Heading', 'Speed', 'Time', 'How do you know?'], wide: 1, rows: nums(3), end: 'The number we trust most is' },
   'y5own:2': { say: 'Test the model ten times. Add the kind of example it was missing, but do not add the tests themselves. Train the model again, then repeat the same ten tests.', cols: ['Test', 'What we showed it', 'First model: right or wrong?', 'New model: right or wrong?'], rows: nums(10), end: 'The mistakes had this in common:' },
   'y6:2': { say: 'Drive one metre, five times. Measure how far the robot drifts to the side.', cols: ['Run', 'Drift in cm', 'Drift after we fixed the build'], rows: nums(5), end: 'When we pushed it by hand, it' },
   'y6:3': { say: 'Hold the robot at five distances from the wall. Compare the ruler with the sensor.', cols: ['Reading', 'The ruler says', 'The sensor says', 'They differ by'], rows: nums(5), end: 'We chose this limit because' },
-  'y6:5': { say: 'Run it ten times. Change one thing, then run it ten more.', keep: ['The one thing we changed'], cols: ['Run', 'Version 1', 'Version 2'], rows: nums(10), end: 'We think version 2 is better, worse or only lucky, because' },
+  'y6:5': { say: 'Run it ten times. Change one thing, then run it ten more.', keep: ['The one thing we changed', 'Why we changed it'], cols: ['Run', 'Version 1', 'Version 2'], rows: nums(10), end: 'We think version 2 is better, worse or only lucky, because' },
   'd6:2': { also: CREW, say: 'Hover at a set height. Compare the drone with the scale on the wall, up to 150 cm.', cols: ['Hover', 'The plan says', 'The wall says', 'The drone says', 'Wall and drone differ by'], rows: nums(4), end: 'Because of this, we changed our flight plan by' },
-  'd6:3': { also: CREW10, say: 'Fly the mission five times, or three if your teacher says so. Once the safety officer calls all clear, measure from the centre of the pad to the centre of the drone.', keep: ['The one thing we changed'], cols: ['Flight', 'Distance from centre in cm', 'After our change'], rows: [...nums(5), 'Average'], end: 'The two averages tell us' }
+  'd6:3': { also: CREW10, say: 'Fly the mission five times, or three if your teacher says so. Once the safety officer calls all clear, measure from the centre of the pad to the centre of the drone.', keep: ['The one thing we changed'], cols: ['Flight', 'Distance from centre in cm', 'After our change'], rows: [...nums(5), 'Average', 'Number on target'], end: 'The two averages tell us' }
 };
 
 // Eight small robots to play with, one for each year. Each mount(el, year) draws into el and returns a stop function.

@@ -161,7 +161,7 @@ const YEARS = [
     ['Predict and hit', 'Call out a new distance. Groups use their graph to choose a time, then get two attempts.', 'Use data to make and test a prediction.'],
     ['Rescue route', 'Plan a route with three legs to reach someone in trouble. Justify each value in the code.', 'Build a program from measured values.']
   ],
-  look: ['Changes values and notices how the roll changes. Measures with support.', 'Changes one value at a time, records three trials and uses them to choose the next value.', 'Predicts a new distance from a graph, then explains why the actual result differed slightly.'],
+  look: ['Changes values and notices how the roll changes. Measures with support.', 'Changes one value at a time, records three trials and uses a graph to choose the next value.', 'Uses a graph to choose a time for a new distance, then explains why the actual result differed slightly.'],
   mix: [['The student assumes doubling the time must exactly double the distance.', 'Test it, then look at the graph. Let the data answer.'], ['The student changes speed, time and heading all at once.', 'Cover two of the three values with a sticky note so only one can change.']],
   words: ['value', 'heading', 'speed', 'seconds', 'trial', 'average'],
   groups: 'Groups of three: coder, measurer, recorder.',
