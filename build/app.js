@@ -187,8 +187,10 @@ function year(i) {
   const more = () => { sub.classList.toggle('lt', sub.scrollLeft > 4); sub.classList.toggle('rt', sub.scrollLeft < sub.scrollWidth - sub.clientWidth - 4); };
   sub.addEventListener('scroll', more, { passive: true }); more(); document.fonts && document.fonts.ready.then(more);
   const mark = id => links.forEach(a => { const on = a.hash.endsWith('/' + id); a.classList.toggle('here', on); on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); if (on && sub.scrollWidth > sub.clientWidth) sub.scrollTo({ left: a.offsetLeft - (sub.clientWidth - a.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' }); });
-  spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin: '-35% 0px -60% 0px' });
-  $$('section[id]').forEach(s => spy.observe(s));
+  const secs = $$('section[id]');
+  spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.matches('.next, footer') ? secs[secs.length - 1].id : e.target.id); }), { rootMargin: '-35% 0px -60% 0px' });
+  // the top of the page belongs to no section, and the foot belongs to the last one
+  [$('.hero'), ...secs, $('.next'), $('footer')].forEach(s => spy.observe(s));
 }
 function wireCampus(box, then) { box.addEventListener('click', e => { const b = e.target.closest('[data-campus]'); if (!b) return; campus = +b.dataset.campus; store.set('wes-robot-campus', campus); $$('[data-campus]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.campus === campus)); then(); }); }
 
