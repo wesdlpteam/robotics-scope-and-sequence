@@ -67,7 +67,7 @@ const YEARS = [
   mix: [['The child picks left or right from where they are sitting.', 'Crouch behind indi together: \"If you were driving, which hand?\"'], ['The child changes five tiles at once.', 'Ask: \"Which tile was indi on when it surprised you?\" Change that one.']],
   words: ['signal', 'command', 'tile', 'left', 'right', 'predict'],
   groups: 'Two or three children to each indi.',
-  before: ['Charge every indi the day before. Blue eyes mean charging and green eyes mean full. Eyes that flash red mean it needs a charge.', 'Give each group only the colours they need today.', 'Every road starts with a green tile.', 'Keep the tiles out of direct sun. Faded colours confuse the sensor.'],
+  before: ['Charge every indi the day before. Blue eyes mean charging and green eyes mean full. Eyes that flash red mean it needs a charge.', 'Give each group only the colours they need today.', 'Every road starts with a green tile. If the next tile is too far away, indi stops by itself, so move them closer.', 'Keep the tiles out of direct sun. Faded colours confuse the sensor.'],
   care: 'Wipe or shake the tiles clean. Grit and shiny floors make the colours harder to read.',
   alt: 'Two children crouch on a library floor sending an indi robot along coloured tiles', photoCredit: 'Sphero',
   links: [['Sphero Edu (indi lessons and app)', 'https://edu.sphero.com/']],
@@ -99,7 +99,7 @@ const YEARS = [
   mix: [['The child thinks Ari \"knew\" where to go when it guessed correctly.', 'Run it five more times. \"Is that knowing, or luck?\"'], ['The child thinks Ari is broken when a code does not work.', 'Check in this order: line thickness, code colours, space around the code.']],
   words: ['rule', 'choice', 'junction', 'code', 'random', 'route'],
   groups: 'Two children to each Ari. One draws, one drives, then swap.',
-  before: ['Turn Ari on by holding the side button for three seconds. When the eyes blink, swipe left, tap Computer Science and choose Color Codes.', 'Use Ozobot markers on white matte paper.', 'Draw codes as small 5 mm squares that touch each other.', 'Keep codes about 5 cm apart, and 2.5 cm away from any corner or junction.'],
+  before: ['Turn Ari on by holding the side button for three seconds. When the eyes blink, swipe left, tap Computer Science and choose Color Codes.', 'Use Ozobot markers on white matte paper.', 'Draw codes as small 5 mm squares that touch each other. Put them in a gap in the line, not over the black.', 'Keep codes about 5 cm apart, and 2.5 cm away from any corner or junction.'],
   care: 'Ari charges in about an hour and runs for about four. Dock the class set at recess.',
   alt: 'A hand steadies an Ozobot Ari on a thick black line', photoCredit: 'Ozobot',
   links: [['Ozobot Ari', 'https://ozobot.com/ari/'], ['Ozobot lessons', 'https://classroom.ozobot.com/']],
@@ -305,7 +305,7 @@ const DRONE = {
   },
   look: ['Can do each crew job. Runs a take off and landing with support.', 'Codes a flight with height and direction, and lands on or near the pad.', 'Adjusts for drift using results, and improves another crew\'s safety plan.'],
   first: ['Every crew has done Ground school, the first Year 5 drone lesson. In Year 6, teach it first if they have not flown before.', 'Every pilot can show you how to land and how to do an emergency stop.'],
-  before: ['Get permission from your campus first, and check the current CASA rules. The maker lists this drone for ages 12 and up.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut. Avoid concrete, dark carpet and shiny floors.', 'Charge every battery the day before. Each one lasts 7 to 8 minutes and takes an hour to charge.', 'Crews of four: pilot, coder, spotter and safety officer. Only a few drones in the air at once.', 'Code the drone on a laptop or Chromebook with Chrome and a USB-A port. iPads will not work. Use the cable from the drone kit.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight.'],
+  before: ['Get permission from your campus first, and check the current CASA rules. The maker lists this drone for ages 12 and up.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut. Avoid concrete, dark carpet and shiny floors.', 'Charge every battery the day before. Each one lasts 7 to 8 minutes and takes an hour to charge.', 'Crews of four: pilot, coder, spotter and safety officer. Only a few drones in the air at once.', 'Code the drone on a laptop or Chromebook with Chrome and a USB-A port. iPads will not work. Use the cable from the drone kit.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight. Nobody walks in until every drone has landed and its motors have stopped.'],
   words: ['hover', 'height', 'drift', 'spotter', 'emergency stop'],
   links: [['CoDrone EDU', 'https://www.robolink.com/products/codrone-edu'], ['CoDrone EDU manual', 'https://docs.robolink.com/docs/CoDroneEDU/Resources/Digital-User-Manual/'], ['CASA drone rules', 'https://www.casa.gov.au/drones']]
 };

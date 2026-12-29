@@ -71,8 +71,8 @@ const PLANS = {
   { need: ['One charged indi for every two or three children', 'Green, pink, blue, yellow, red and purple tiles', 'The class colour key and a student sheet for each group', 'About five metres of clear floor'],
     steps: [
       [5, 'A car that can see', `Turn indi over and find the colour sensor. Ask what a car with no driver would need to know.`, `How does indi know where to go?`],
-      [5, 'Green first', `Start indi on one green tile. It rolls straight ahead until something tells it otherwise. Show how to stop it gently with a red tile.`, `Start on green. Watch it go.`],
-      [20, 'One new colour', `Groups put down a green tile, then one new colour further along. They draw what indi does before they try the next colour.`, `Try one new colour. What does indi do?`],
+      [5, 'Green first', `Start indi on one green tile. It rolls straight ahead, then stops by itself if it does not reach another tile. Show how to stop it gently with a red tile.`, `Start on green. Watch it go.`],
+      [20, 'One new colour', `Groups put down a green tile, then one new colour a little further along. They draw what indi does before they try the next colour.`, `Try one new colour. What does indi do?`],
       [10, 'Check the key', `Fill in the class key together. If a colour gets two different answers, test it again in the middle of the room.`, `Do we all agree?`],
       [5, 'Which colour?', `Describe something indi did today and ask which colour it had just crossed.`, `indi had a party. Which colour was it?`]],
     ask: `What did indi do when it crossed that colour?`,
@@ -136,8 +136,8 @@ const PLANS = {
   { need: ['Charged Aris, markers and paper', 'The Ozobot colour code chart', 'A timer and a student sheet for each pair'],
     steps: [
       [5, 'Creep, walk, run', `Children move along a line as you hold up slow, cruise and fast.`, `Slow. Cruise. Fast.`],
-      [10, 'How to draw a code', `Draw a straight line with one code on it. Show the small squares touching, in the right order, with space on both sides. Run it.`, `Small squares. Touching. In the right order.`],
-      [15, 'Time the trip', `Pairs draw three lines of the same length, put a different speed code on each and time them.`, `Same length. Different speed. Time each one.`],
+      [10, 'How to draw a code', `Draw a straight line with one code on it. Leave a gap in the black line and fill it with the small squares, touching and in the right order. Ari cannot read colours drawn over black. Run it.`, `Small squares. Touching. In the right order.`],
+      [15, 'Time the trip', `Pairs draw three lines of the same length, put a different speed code at the same spot on each and time them.`, `Same length. Different speed. Time each one.`],
       [10, 'What did the code change?', `Put the times on the board. Ask what changed and what stayed the same. If one looks strange, run it again.`, `What changed? What stayed the same?`],
       [5, 'The backwards code', `Draw a code the wrong way around and ask what Ari will read.`, `Does the order matter?`]],
     ask: `What did you keep the same so that it was fair?`,
@@ -164,7 +164,7 @@ const PLANS = {
     steps: [
       [5, 'Meet the person', `Introduce the person and where they need to go. Ask what would make the trip easy or hard for them.`, `Who is this map for? What do they need?`],
       [10, 'Sketch the route', `Pairs sketch in pencil with at least two junctions. They write a reason beside each choice.`, `Two corners. A reason for each one.`],
-      [15, 'Draw it and test it', `Draw the lines first and add the codes last, then test. Keep spare paper ready, because the first map rarely survives.`, `Lines first. Codes last. Then test it.`],
+      [15, 'Draw it and test it', `Draw the lines first, with a gap for each code. Add the codes last, then test. Keep spare paper ready, because the first map rarely survives.`, `Lines first. Codes last. Then test it.`],
       [10, 'Explain every code', `Pairs show their map to another pair, who point to a code and ask why it is there.`, `Why did you put that code there?`],
       [5, 'Would they like it?', `Ask what the person would thank them for, and what they might ask to change.`, `What would they say about your map?`]],
     ask: `Why that way, and not the other way?`,
@@ -180,7 +180,7 @@ const PLANS = {
       [5, 'What else repeats?', `Collect things that repeat, such as brushing teeth, running laps or the days of the week.`, `What else repeats?`]],
     ask: `What goes inside the repeat, and what stays outside?`,
     stuck: `Write each line on a strip of paper and stack the ones that match.`, more: `Find a song with a repeat inside another repeat.` },
-  { need: ['One Ari and one device for each pair, already connected', 'Ozobot Editor open', 'A marker line with one turn code on it'],
+  { need: ['One Ari and one device for each pair, already connected', 'Ozobot Editor open', 'A marker line that ends in a T junction, with one turn code at least 2.5 cm before it'],
     steps: [
       [5, 'Remember this?', `Run Ari on the marker line. Ask what the code told it to do.`, `What is the code telling Ari?`],
       [10, 'First blocks', `Share your screen. Join two blocks, such as forward and turn, and run them. Match each block to the move it made.`, `Which block made that move?`],
@@ -326,7 +326,7 @@ const PLANS = {
       [5, 'Is it the code?', `Show or describe a robot that keeps driving off to one side. List every possible reason before anyone touches a laptop.`, `It will not drive straight. Why?`],
       [20, 'Build the base', `Groups build a simple driving base with two wheels. If this is their first SPIKE build, give the build a lesson of its own.`, `Simple. Strong. Straight.`],
       [10, 'Five runs', `Drive one metre, five times. Measure how far it drifts to the side each time.`, `One metre, five times. Measure the drift.`],
-      [10, 'Push it by hand', `Roll it by hand. If it drifts then, the build is the problem. Fix the build, run it again and share what helped.`, `Push it by hand. Does it still drift?`]],
+      [10, 'Push it by hand', `Roll it by hand on a flat floor with an even push. If it still drifts, look for the problem in the build. Fix the build, run it again and share what helped.`, `Push it by hand. Does it still drift?`]],
     ask: `Would any code fix that?`,
     stuck: `Give them a finished base with one loose wheel to find.`, more: `Add a load and see whether the drift changes.` },
   { need: ['Driving bases from last lesson, each with a distance sensor fitted to the front', 'Rulers and a student sheet for each group', 'A wall or a solid box'],
@@ -406,7 +406,7 @@ d6: [
   { need: ['Drones, laptops, spare charged batteries and a marked flying area', 'A height scale on the wall', 'Student sheets and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
-      [10, 'Set the marker', `Put a measured scale on the wall, up to 150 cm. The height sensor reads no further than that. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
+      [10, 'Set the marker', `Put a measured scale on the wall, up to 150 cm. The height sensor reads no further than that. Look straight across at the drone, not up or down at it. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
       [15, 'Hover and read', `Crews hover, then write down the height on the scale and in Blockly (View Sensor Data). The others code their flight plan, then swap.`, `What does the drone say? What does the wall say?`],
       [10, 'How far out is it?', `Compare crews. Is the reading always out by the same amount, or does it jump around?`, `Is it out by the same amount each time?`],
       [5, 'Use it', `Each crew uses what it found to change one height in its plan, then saves its code.`, `What will you change in your plan?`]],
@@ -414,11 +414,11 @@ d6: [
     stuck: `Hover at one height only and take three readings.`, more: `Fly over a box and see what happens to the reading.` },
   { need: ['Drones, laptops with the crew\'s code, and spare batteries', 'The floor map, and a landing pad with its centre marked', 'Tape measures, student sheets and the crew checklist'],
     steps: [
-      [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until the safety officer calls all clear.`, `Safety officer, is it all clear?`],
+      [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until every drone is down, the motors have stopped and the safety officer calls all clear.`, `Safety officer, is it all clear?`],
       [15, 'Five landings', `Crews fly the mission five times. They measure from the centre of the pad to the drone each time.`, `Five flights. Measure every landing.`],
       [5, 'Talk before you touch', `Land, stop and work out the average of the five results. Choose one value to change.`, `Which one number will you change?`],
       [15, 'Five more', `Fly it again with the one change and record the new landings.`, `Five more. Is it better?`],
-      [5, 'Say it with numbers', `Each crew works out its new average, then says one sentence that uses both.`, `Before and after. What do the numbers say?`]],
+      [5, 'Say it with numbers', `Each crew works out its new average and counts the landings that met its target. It compares before and after in one sentence.`, `Before and after. What do the numbers say?`]],
     ask: `Is it better, or only different?`,
     stuck: `Fly a shorter mission with one leg.`, more: `Help a newer crew improve their plan.` }
 ]
@@ -450,7 +450,7 @@ const SHEETS = {
   'd6:1': { say: 'Write one line for each leg. Another crew should be able to fly it without asking you anything.', keep: ['We must land this close to the centre'], cols: ['Leg', 'Direction', 'Distance', 'Height'], rows: [...nums(4), 'Land'], end: 'If something goes wrong, we will' },
   ...Object.fromEntries([1, 3, 4, 5, 6].map(n => ['y0:' + n, { cards: ['fwd', 'fwd', 'fwd', 'fwd', 'fwd', 'fwd', 'left', 'left', 'left', 'right', 'right', 'right'] }])),
   'y2:1': { say: 'Make ten trips with the coin, then ten trips with the sign. Make one tally mark for every trip.', cols: ['', 'Left', 'Right'], rows: ['Toss the coin, 10 trips', 'Follow the sign, 10 trips'], end: 'The sign changed the trips because' },
-  'y2:3': { say: 'Draw three lines of the same length. Put a different speed code on each one and time Ari.', cols: ['Code', 'My guess: slowest, middle or fastest?', 'Time in seconds'], rows: ['Slow', 'Cruise', 'Fast'], end: 'The code changed' },
+  'y2:3': { say: 'Draw three lines of the same length. Put a different speed code at the same spot on each one and time Ari.', cols: ['Code', 'My guess: slowest, middle or fastest?', 'Time in seconds'], rows: ['Slow', 'Cruise', 'Fast'], end: 'The code changed' },
   'y2:4': { say: 'Send Ari through the corner ten times with no code, then ten times with your code. Make one tally mark for every trip.', keep: ['With no code, how many out of 10 will go left? Our guess:'], cols: ['', 'Left', 'Straight on', 'Right'], rows: ['No code, 10 trips', 'With our code, 10 trips'], end: 'At this corner, Ari will' },
   'y3:3': { say: 'Make each shape with one repeat. Write down the two numbers that worked.', cols: ['Shape', 'How many repeats?', 'How big is each turn?', 'Repeats times turn'], rows: ['Square', 'Triangle', 'Hexagon', 'Our own shape:'], end: 'The pattern we found is' },
   'y4:3': { say: 'Roll for 1, 2, 3 and 4 seconds. Change the time and nothing else.', keep: ['Speed', 'Heading', 'Surface'], cols: ['Time', 'Distance in cm'], rows: ['1 second', '2 seconds', '3 seconds', '4 seconds'], graph: ['Time in seconds', 'Distance in cm'], end: 'When the time goes up, the distance' },
