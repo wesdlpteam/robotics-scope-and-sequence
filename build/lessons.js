@@ -9,7 +9,7 @@ const PLANS = {
       [10, 'Three words only', `Show the three arrow cards and stand up together. Say each word and do it. Forward is one square. A turn stays on the spot. Repeat until nobody takes a step when they turn.`, `Forward. Turn left. Turn right.`],
       [15, 'Drive your friend', `In threes, on taped squares. One child is the robot, one gives the words or holds up the arrow cards, and one watches for mistakes. Swap after every trip. If walking is hard for a child, they can move the toy or star along the squares.`, `Drive your friend to the star.`],
       [10, 'The missing word', `Read out a path with one instruction left out. Let the robot end up in the wrong place, then ask where the missing word goes.`, `Oh no! What did we forget?`],
-      [5, 'Where does it stop?', `Sit down together. One child says three words and another points to the square where the robot would end up.`, `Say three words. Where does the robot stop?`]],
+      [5, 'Where does it stop?', `Sit down together. One child says three words. Everyone points to the square where the robot would end up. Repeat with a new child.`, `Say three words. Where does the robot stop?`]],
     ask: `What did the robot do that you did not mean?`,
     stuck: `Walk beside the child and say each word together.`, more: `Give the whole path first, then let the robot walk it from memory.` },
   { need: ['One charged Tale-Bot for each group of three', 'A mat with 10 cm squares for each group', 'Paper and crayons'],
@@ -321,7 +321,7 @@ const PLANS = {
       [5, 'Could it fail?', `Swap briefs. For each line, ask how you would know if the machine had failed.`, `How would you know if it failed?`]],
     ask: `How would you measure that?`,
     stuck: `Start with "It must stop within" and let them finish the sentence.`, more: `Put the three lines in order, and say which one you would give up first.` },
-  { need: ['Charged SPIKE Prime kits and devices', 'A line one metre long', 'Tape measures and a student sheet for each group', 'One finished base with a loose wheel, for a group that gets stuck'],
+  { need: ['Charged SPIKE Prime kits and devices', 'A line one metre long for each group', 'Tape measures and a student sheet for each group', 'One finished base with a loose wheel, for a group that gets stuck'],
     steps: [
       [5, 'Is it the code?', `Show or describe a robot that keeps driving off to one side. List every possible reason before anyone touches a laptop.`, `It will not drive straight. Why?`],
       [20, 'Build the base', `Groups build a simple driving base with two wheels. If this is their first SPIKE build, give the build a lesson of its own.`, `Simple. Strong. Straight.`],
@@ -415,7 +415,7 @@ d6: [
   { need: ['Drones, laptops with the crew\'s code, and spare batteries', 'A marked flying area, the floor map and a pad with its centre marked', 'Tape measures, flight plans, student sheets and the checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until every drone is down, the motors have stopped and the safety officer calls all clear.`, `Safety officer, is it all clear?`],
-      [15, 'Five landings', `Crews fly the mission five times. They measure from the centre of the pad to the drone each time.`, `Five flights. Measure every landing.`],
+      [15, 'Five landings', `Crews fly the mission five times and measure from the centre of the pad to the drone. If crews have to take turns, do three flights each time instead of five and spread the lesson over two days.`, `Five flights. Measure every landing.`],
       [5, 'Talk before you touch', `Land, stop and work out the average of the five results. Choose one value to change.`, `Which one number will you change?`],
       [15, 'Five more', `Fly it again with the one change and record the new landings.`, `Five more. Is it better?`],
       [5, 'Say it with numbers', `Each crew works out its new average and counts the landings that met its target. It compares before and after in one sentence.`, `Before and after. What do the numbers say?`]],
