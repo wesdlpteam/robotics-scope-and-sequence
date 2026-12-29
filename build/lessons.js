@@ -407,18 +407,18 @@ d6: [
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Set the marker', `Put a measured scale on the wall, up to 150 cm. The height sensor reads no further than that. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
-      [15, 'Hover and read', `Crews hover at a set height, read the sensor and compare it with the scale. They write down both.`, `What does the drone say? What does the wall say?`],
+      [15, 'Hover and read', `Crews hover, then write down the height on the scale and in Blockly (View Sensor Data). The others code their flight plan, then swap.`, `What does the drone say? What does the wall say?`],
       [10, 'How far out is it?', `Compare crews. Is the reading always out by the same amount, or does it jump around?`, `Is it out by the same amount each time?`],
-      [5, 'Use it', `Each crew changes one number in its flight plan because of what it found.`, `What will you change in your plan?`]],
+      [5, 'Use it', `Each crew uses what it found to change one height in its plan, then saves its code.`, `What will you change in your plan?`]],
     ask: `How much do you trust that number?`,
     stuck: `Hover at one height only and take three readings.`, more: `Fly over a box and see what happens to the reading.` },
-  { need: ['Drones with spare charged batteries, and the floor map', 'A landing pad with its centre marked', 'Tape measures, student sheets and the crew checklist'],
+  { need: ['Drones, spare charged batteries and the crew\'s code', 'The floor map and marked landing pad', 'Tape measures, student sheets and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until the safety officer calls all clear.`, `Safety officer, is it all clear?`],
       [15, 'Five landings', `Crews fly the mission five times. They measure from the centre of the pad to the drone each time.`, `Five flights. Measure every landing.`],
-      [5, 'Talk before you touch', `Land, stop and look at the five results together. Choose one value to change.`, `Which one number will you change?`],
+      [5, 'Talk before you touch', `Land, stop and work out the average of the five results. Choose one value to change.`, `Which one number will you change?`],
       [15, 'Five more', `Fly it again with the one change and record the new landings.`, `Five more. Is it better?`],
-      [5, 'Say it with numbers', `Each crew finishes with one sentence that uses both averages.`, `Before and after. What do the numbers say?`]],
+      [5, 'Say it with numbers', `Each crew works out its new average, then says one sentence that uses both.`, `Before and after. What do the numbers say?`]],
     ask: `Is it better, or only different?`,
     stuck: `Fly a shorter mission with one leg.`, more: `Help a newer crew improve their plan.` }
 ]
