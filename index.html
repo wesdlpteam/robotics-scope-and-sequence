@@ -705,10 +705,10 @@ const UNITS=[{"id": 0, "theme": "How We Express Ourselves", "ci": "Stories are s
 // All teacher-facing wording lives here. Australian spelling, plain words, no dashes as punctuation.
 const STRANDS = [
   { k: 'steps', name: 'Plan the steps', q: 'Can they say what should happen, in order, before the robot moves?' },
-  { k: 'code', name: 'Code the robot', q: 'Can they turn the plan into something the robot understands?' },
-  { k: 'sense', name: 'Sense and measure', q: 'Can they use what the robot notices, or what they measure, to make a choice?' },
+  { k: 'code', name: 'Code the robot', q: 'Can they turn the plan into instructions the robot can follow?' },
+  { k: 'sense', name: 'Sense and measure', q: 'Can they use what the robot detects, or what they measure, to make a decision?' },
   { k: 'fix', name: 'Test and fix', q: 'Can they find out why it went wrong and change one thing?' },
-  { k: 'people', name: 'Work with people', q: 'Can they share the work, and make something that helps someone?' }
+  { k: 'people', name: 'Work with people', q: 'Can they share the work and make something that helps someone?' }
 ];
 
 const YEARS = [
@@ -716,47 +716,47 @@ const YEARS = [
   id: 0, short: 'P', label: 'Prep', robot: 'Tale-Bot Pro', bg: '#FFA245', ink: '#3D1B46', deep: '#F37024', light: true,
   head: 'Say it in order.',
   idea: 'A robot does exactly what it is told, in the order it is told.',
-  intro: 'Children press buttons on top of Tale-Bot to send it across a mat. There is no screen. The hard part is the thinking: deciding which move comes first.',
+  intro: 'Tale-Bot has no screen: children press buttons on top of it to send it across a mat. The challenge is deciding which move comes first.',
   fresh: 'Order', end: 'Tell a short story by sending Tale-Bot through three pictures.',
   pins: [ { x: 44, y: 16, t: 'Forward', side: 't', l: 20, o: -9, m: -5 }, { x: 56, y: 11, t: 'Go', side: 't', l: 16, o: 3, m: 4 }, { x: 9, y: 60, t: 'The front', side: 'b', l: 25, o: -7 } ],
   skills: {
-    steps: ['Put two to five moves in order to reach a place.', 'Children lay arrow cards on the mat and walk the path with a finger before anyone touches a button.'],
+    steps: ['Put two to five moves in order to reach a place.', 'Children lay arrow cards on the mat and trace the path with a finger before anyone touches a button.'],
     code: ['Press the matching buttons in order, then press go.', 'They clear the old code first. One child reads the cards aloud while another presses.'],
     sense: ['Count the steps in a move and say which way the robot is facing.', 'They point to Tale-Bot\'s eyes before they choose a turn.'],
-    fix: ['Notice when the robot goes somewhere else, and change one move.', '\"It turned too early.\" The child swaps one card and tries again.'],
-    people: ['Take turns, and tell a friend where the robot is going and why.', 'Reader, presser and watcher swap jobs after every run.']
+    fix: ['Notice when the robot goes off course and change one move.', '\"It turned too early.\" The child swaps one card and tries again.'],
+    people: ['Take turns and tell a classmate where the robot is going and why.', 'Reader, presser and watcher swap roles after every run.']
   },
   lessons: [
     ['Be the robot', 'No robot yet. Tape squares on the floor. One child is the robot and can only follow \"forward\", \"turn left\" and \"turn right\". Leave an instruction out on purpose and see what happens.', 'Follow and give one clear instruction at a time.', 1],
-    ['Meet Tale-Bot', 'Each group presses one button, then go, and draws what that button does. Hold the cross button to clear the code before each new try.', 'Match each button to the move it makes.'],
-    ['Cards first, buttons second', 'Lay arrow cards for a path of two or three moves. Trace it with a finger. Then press it in and watch.', 'Plan a path before pressing anything.'],
-    ['Turn, then go', 'A turn spins Tale-Bot on the spot. It needs another forward to leave the square. Children stand up and try this with their own bodies first.', 'Tell the difference between a turn and a step.'],
+    ['Meet Tale-Bot', 'Each group presses one button, then go, and draws what that button does. Hold the cross button to clear the code before each new attempt.', 'Match each button to the move it makes.'],
+    ['Cards first, buttons second', 'Lay arrow cards for a path of two or three moves, trace it with a finger, then press the buttons and watch.', 'Plan a path before pressing anything.'],
+    ['Turn, then go', 'A turn spins Tale-Bot on the spot, so it needs a forward step to leave the square. Children stand up and try this with their own bodies first.', 'Tell the difference between a turn and a step.'],
     ['Fix the path', 'Show a path with one wrong card. Groups act it out, find the card and swap it.', 'Find one wrong step and fix it.'],
-    ['Tell it with Tale-Bot', 'Choose three pictures from a story you know well. Send Tale-Bot to each one in order while the group retells the story out loud.', 'Put a story and a set of moves in the same order.']
+    ['Tell it with Tale-Bot', 'Choose three pictures from a familiar story. Send Tale-Bot to each one in order while the group retells the story aloud.', 'Match a set of moves to the order of a story.']
   ],
   look: ['Presses buttons and watches what happens. Can say where the robot should go.', 'Lays out three or more moves, presses them in order and can point to the move that went wrong.', 'Plans a longer path with two turns, or finds a second way to the same square.'],
-  mix: [['The child thinks a turn also moves the robot forward.', 'Stand up, turn on the spot, and ask: \"Have I left my square?\"'], ['The child keeps adding buttons to fix a mistake.', 'Hold clear together for more than a second. Start the whole path again from the cards.']],
+  mix: [['The child thinks a turn also moves the robot forward.', 'Stand up, turn on the spot, and ask: \"Have I left my square?\"'], ['The child keeps adding moves to fix a mistake.', 'Hold clear with the child for more than a second, then restart the whole path from the cards.']],
   words: ['forward', 'back', 'turn', 'order', 'clear', 'go'],
   groups: 'Groups of three: a reader, a presser and a watcher.',
-  before: ['Charge every robot the day before.', 'Turn Tale-Bot on with the power button on its back, next to the charging port. To stop it while it is moving, press the orange play button.', 'Use a mat with 10 cm squares. One press of forward moves Tale-Bot 10 cm.', 'Show children how to clear: hold the cross button for more than a second. A quick press only takes away the last move.', 'Put a sticky dot beside Tale-Bot\'s left side until children know left from right.'],
-  care: 'Use the floor. The maker says to keep Tale-Bot away from high places and edges, because a fall can damage it.',
+  before: ['Charge every robot the day before.', 'Turn Tale-Bot on with the power button on its back, next to the charging port. To stop it while it is moving, press the orange play button.', 'Use a mat with 10 cm squares. One press of forward moves Tale-Bot 10 cm.', 'Show children how to clear: hold the cross button for more than a second. A quick press only removes the last move.', 'Put a sticky dot beside Tale-Bot\'s left side until children know left from right.'],
+  care: 'Use Tale-Bot on the floor. The maker advises keeping it away from high places and edges, because a fall can damage it.',
   alt: 'A child presses the buttons on top of a Tale-Bot robot', photoCredit: 'MatataStudio',
   links: [['Tale-Bot Pro, from the maker', 'https://www.matatastudio.com/tale-bot-pro.html']],
   ac: ['AC9TDIFK01', 'AC9TDIFK02'], vc: ['VC2TDI2C02', 'VC2TDI2S01'],
-  acNote: 'The Australian Curriculum does not ask for algorithms until Years 1 and 2. This is early practice, through play.'
+  acNote: 'The Australian Curriculum does not require algorithms until Years 1 and 2. This is early practice through play.'
 },
 {
   id: 1, short: '1', label: 'Year 1', robot: 'Sphero Indi', bg: '#FFD157', ink: '#4F2759', deep: '#DFAB57', light: true,
   head: 'Colours are commands.',
   idea: 'A robot can read a signal, and each signal means one thing.',
-  intro: 'Indi is a little car that reads the colour underneath it. Children lay coloured tiles on the floor and the tiles are the code. Blue turns right. Pink turns left. Purple sets off a celebration.',
+  intro: 'Indi is a small car that reads the colour underneath it. Children lay coloured tiles on the floor as the code: blue turns right, pink turns left and purple sets off a celebration.',
   fresh: 'Signals', end: 'Design a road that delivers something, then swap it with another group to read.',
   pins: [ { x: 18, y: 72, t: 'Front lights', side: 'b', l: 17 }, { x: 49, y: 33, t: 'Top light shows the colour it read', side: 't', l: 31 }, { x: 49, y: 95, t: 'Colour sensor is underneath', side: 'b', l: 10 } ],
   skills: {
     steps: ['Plan a road of five to eight tiles with a start, two turns and an end.', 'Groups draw the road on grid paper before they collect any tiles.'],
-    code: ['Use one colour for one command, and read a road of tiles aloud.', '\"Green go, blue right, green go, purple celebrate.\"'],
+    code: ['Use one colour per command and read a road of tiles aloud.', '\"Green go, blue right, green go, purple celebrate.\"'],
     sense: ['Explain that Indi reads the colour under it and reacts.', 'Children cover a tile and predict what Indi will do without it.'],
-    fix: ['Find the tile that caused the problem, and swap only that tile.', 'They start Indi again from green and stop at the first surprise.'],
+    fix: ['Find the tile that caused the problem and swap only that tile.', 'They start Indi again from green and stop at the first surprise.'],
     people: ['Build a road for someone else and check they can read it.', 'Another group predicts the route first, then runs it.']
   },
   lessons: [
@@ -764,14 +764,14 @@ const YEARS = [
     ['Meet Indi', 'Start on green. Add one new colour at a time and record what Indi does in a class colour key. Allow about five metres of clear floor.', 'Match at least four colours to their commands.'],
     ['Turn the corner', 'Use pink and blue to make an L shape, then a square. Crouch behind Indi so its left is your left.', 'Choose the correct turn from the robot\'s point of view.'],
     ['Read before you roll', 'Cover Indi with a cup. The group reads the road aloud and points to where it will finish. Then lift the cup and go.', 'Predict a route before running it.'],
-    ['The mystery tile', 'One child changes a single tile in secret. The others run the road, spot the problem and put it right.', 'Track down one mistake in a set of commands.'],
-    ['Special delivery', 'Design a road that takes something to someone: mail to the office, food to a pet. It must start on green, end on purple and turn at least twice.', 'Plan, build and test a road with a purpose.']
+    ['The mystery tile', 'One child changes a single tile in secret. The others run the road, spot the problem and put it right.', 'Find one mistake in a set of commands.'],
+    ['Special delivery', 'Design a road that delivers something to someone, such as mail to the office or food to a pet. It must start on green, end on purple and turn at least twice.', 'Plan, build and test a road with a purpose.']
   ],
   look: ['Knows green starts Indi and red stops it. Lays tiles by trial and error.', 'Plans a road with two turns, predicts where it ends and fixes one wrong tile.', 'Predicts which way Indi will face as well as where it stops, or builds a different road to the same place.'],
   mix: [['The child picks left or right from where they are sitting.', 'Crouch behind Indi together: \"If you were driving, which hand?\"'], ['The child changes five tiles at once.', 'Ask: \"Which tile was Indi on when it surprised you?\" Change that one.']],
   words: ['signal', 'command', 'tile', 'left', 'right', 'predict'],
   groups: 'Two or three children to each Indi.',
-  before: ['Charge every Indi the day before. Blue eyes mean charging and green eyes mean full. Eyes that flash red mean it needs a charge.', 'Press the power button to turn Indi on. It reads the tiles straight away, with no app or screen.', 'Give each group only the colours they need today.', 'Every road starts with a green tile. If the next tile is too far away, Indi stops by itself, so move them closer.', 'Keep the tiles out of direct sun. Faded colours confuse the sensor.', 'For children who cannot tell the colours apart, put a sticky note with the colour name beside each tile, clear of the road.'],
+  before: ['Charge every Indi the day before. The eyes show battery level: blue means charging, green means full and flashing red means it needs a charge.', 'Press the power button to turn Indi on. It reads the tiles straight away, with no app or screen.', 'Give each group only the colours needed for the task.', 'Every road starts with a green tile. If the next tile is too far away, Indi stops by itself, so move the tiles closer.', 'Keep the tiles out of direct sunlight. Faded colours confuse the sensor.', 'For children who cannot tell the colours apart, put a sticky note with the colour name beside each tile, clear of the road.'],
   care: 'Wipe or shake the tiles clean. Grit and shiny floors make the colours harder to read.',
   alt: 'Two children crouch on a library floor sending an Indi robot along coloured tiles', photoCredit: 'Sphero',
   links: [['Sphero Edu (Indi lessons and app)', 'https://edu.sphero.com/']],
@@ -781,28 +781,28 @@ const YEARS = [
   id: 2, short: '2', label: 'Year 2', robot: 'Ozobot Ari', bg: '#FDAFBD', ink: '#4F2759', deep: '#FA7F95', light: true,
   head: 'Choose at the corner.',
   idea: 'A rule can decide what happens next, and people choose the rule.',
-  intro: 'Ari follows a line drawn in marker. Small colour codes on the line tell it to speed up, slow down or turn. With no code at a corner, Ari picks a way at random. That is the moment to teach.',
-  fresh: 'Choices', end: 'Draw a map that gets Ari to a place someone needs to go.',
-  pins: [ { x: 48, y: 10, t: 'Touchscreen', side: 't', l: 11 }, { x: 60, y: 57, t: 'Sensors that notice things nearby', side: 'r', l: 42, w: 118 }, { x: 50, y: 98, t: 'Line and colour sensors are underneath', side: 'b' } ],
+  intro: 'Ari follows a line drawn in marker. Small colour codes on the line tell it to speed up, slow down or turn. With no code at a corner, Ari chooses a direction at random. That is the teaching moment.',
+  fresh: 'Choices', end: 'Draw a map that guides Ari to where someone needs to go.',
+  pins: [ { x: 48, y: 10, t: 'Touchscreen', side: 't', l: 11 }, { x: 60, y: 57, t: 'Sensors that detect nearby objects', side: 'r', l: 42, w: 118 }, { x: 50, y: 98, t: 'Line and colour sensors are underneath', side: 'b' } ],
   skills: {
     steps: ['Plan a route with a choice in it: at this corner, go this way.', 'Children mark each junction on paper and write a direction beside it.'],
-    code: ['Use colour codes for speed and direction, in the right place and order.', 'They can say why \"green, black, red\" is not the same as \"red, black, green\".'],
+    code: ['Use colour codes for speed and direction, in the right place and order.', 'They can explain why "green, black, red" is not the same as "red, black, green".'],
     sense: ['Show that Ari follows a dark line and reads colours along it.', 'They test a thin line, a thick line and a gap, then describe what Ari can read.'],
-    fix: ['Check the line, the colours and the spacing before changing the plan.', 'A wobbly code gets redrawn. The idea stays the same.'],
+    fix: ['Check the line, the colours and the spacing before changing the plan.', 'They redraw a wobbly code and keep the same plan.'],
     people: ['Make a route for a real person and explain each choice.', '\"We went past the toilets because Grandad needs to stop there.\"']
   },
   lessons: [
-    ['Human crossroads', 'No robot yet. Tape a crossroad on the floor. Walk up to it with no sign and toss a coin to decide. Add a sign and walk it again. What changed?', 'Tell the difference between chance and a rule.', 1],
+    ['Human crossroads', 'No robot yet. Tape a crossroads on the floor. Walk up to it with no sign and toss a coin to decide, then add a sign and walk it again. What changed?', 'Tell the difference between chance and a rule.', 1],
     ['What can Ari read?', 'Draw lines about 5 mm thick in black marker. Try curves, corners, gaps and thin lines. Make a class poster of lines that work.', 'Draw a line that Ari can follow from start to end.'],
     ['Fast and slow', 'Add codes for slow, cruise and fast. Time each one over the same distance.', 'Place a speed code and describe what it changed.'],
     ['Choose at the corner', 'Run Ari through a junction ten times with no code and tally where it goes. Add a direction code and tally ten more.', 'Use a code to replace a random choice.'],
-    ['Check my map', 'Swap maps. Predict the route, run it, then help each other fix codes that are messy, crowded or in the wrong order.', 'Find out whether the line, the code or the plan is the problem.'],
-    ['A map for someone', 'Choose a person who needs to get somewhere. Draw a route with at least two junctions and be ready to explain every code.', 'Design a route with choices that suit a person.']
+    ['Check my map', 'Swap maps. Predict the route, run it, then help each other fix codes that are messy, crowded or in the wrong order.', 'Identify whether the problem is the line, the code or the plan.'],
+    ['A map for someone', 'Choose a person who needs to get somewhere. Draw a route with at least two junctions and be ready to explain every code.', 'Design a route with choices suited to that person.']
   ],
-  look: ['Draws a line Ari can follow. Copies a code from the chart.', 'Uses direction codes at two junctions and explains what would happen without them.', 'Combines speed and direction codes, and can give a reason for each one.'],
+  look: ['Draws a line Ari can follow and copies a code from the chart.', 'Uses direction codes at two junctions and explains what would happen without them.', 'Combines speed and direction codes and gives a reason for each one.'],
   mix: [['The child thinks Ari \"knew\" where to go when it guessed correctly.', 'Run it five more times. \"Is that knowing, or luck?\"'], ['The child thinks Ari is broken when a code does not work.', 'Check in this order: line thickness, code colours, space around the code.']],
   words: ['rule', 'choice', 'junction', 'code', 'random', 'route'],
-  groups: 'Two children to each Ari. One draws, one drives, then swap.',
+  groups: 'Two children to each Ari: one draws, one drives, then they swap.',
   before: ['Turn Ari on by holding the side button for three seconds. When the eyes blink, swipe left, tap Computer Science and choose Color Codes.', 'Use Ozobot markers on white matte paper. Write the colour names on the markers and the code chart for children who cannot tell the colours apart.', 'Draw codes as small 5 mm squares that touch each other. Put them in a gap in the line, not over the black.', 'Keep codes about 5 cm apart, and 2.5 cm away from any corner or junction.'],
   care: 'Ari charges in about an hour and runs for about four. Dock the class set at recess.',
   alt: 'A hand steadies an Ozobot Ari on a thick black line', photoCredit: 'Ozobot',
@@ -812,32 +812,32 @@ const YEARS = [
 },
 {
   id: 3, short: '3', label: 'Year 3', robot: 'Ozobot Ari', bg: '#D33252', ink: '#FFFFFF', deep: '#983859', light: false,
-  head: 'Repeat it. Then let it decide.',
+  head: 'Repeat steps, then let Ari decide.',
   idea: 'Code can repeat itself, and it can react without being told each time.',
   intro: 'Same robot, new language. Children leave the markers behind and drive Ari with blocks on a screen. A repeat block saves them writing the same steps again and again. An if block lets Ari respond to what is in front of it.',
-  fresh: 'Loops and conditions', end: 'Code a helper robot that patrols, and stops when something is in the way.',
+  fresh: 'Loops and conditions', end: 'Code a helper robot that patrols and stops when something is in the way.',
   pins: [ { x: 25, y: 20, t: 'Touchscreen', side: 'l', l: 30 }, { x: 62, y: 80, t: 'Notices things nearby', side: 'b', l: 17 }, { x: 94, y: 42, t: 'Power button', side: 'r', l: 9, w: 70 } ],
   skills: {
-    steps: ['Spot a pattern that repeats, and describe a choice as if, then, otherwise.', 'Children circle the repeated part of a clapping pattern before they see a repeat block.'],
+    steps: ['Identify a repeating pattern and describe a choice as if, then, otherwise.', 'Children circle the repeated part of a clapping pattern before they see a repeat block.'],
     code: ['Build block code with a repeat and an if.', 'A square takes eight blocks the long way and three with a repeat.'],
     sense: ['Use the distance sensor to make Ari respond to something in front of it.', 'They hold a hand in front of Ari and say which part of the code is running.'],
-    fix: ['Predict, run, then follow the code block by block to find the problem.', 'A finger moves down the blocks while a partner watches the robot.'],
-    people: ['Code in pairs, and check the robot is safe around other people\'s things.', 'One child has the mouse and the other has the plan. They swap every few minutes.']
+    fix: ['Predict, run, then follow the code block by block to find the problem.', 'One child follows the blocks with a finger while a partner watches the robot.'],
+    people: ['Code in pairs and check the robot is safe around other people\'s things.', 'One child has the mouse and the other has the plan. They swap every few minutes.']
   },
   lessons: [
     ['Shrink the song', 'No robot yet. Write out a clapping pattern or chorus in full. Find the part that repeats and rewrite it with \"repeat 4 times\". How much shorter is it?', 'Describe a repeated pattern as a loop.', 1],
-    ['Same robot, new language', 'Connect Ari and code one move they made last year with markers. Compare the two ways of saying it.', 'Run block code and match each block to a move.'],
-    ['Repeat to draw', 'Drive a square the long way. Then do it with one repeat block. Try a triangle and a hexagon.', 'Use a loop in place of copied blocks.'],
+    ['Same robot, new language', 'Connect Ari and code one move children made last year with markers. Compare the two ways of saying it.', 'Run block code and match each block to a move.'],
+    ['Repeat to draw', 'Drive a square the long way, then code it with one repeat block. Try a triangle and a hexagon.', 'Use a loop in place of copied blocks.'],
     ['If something is there', 'Add a distance check. If something is close, stop and flash. Otherwise, keep driving.', 'Write one if with two outcomes.'],
     ['Keep checking', 'Put the if inside the repeat so Ari checks again and again. Then take it out and see why one check is not enough.', 'Explain why the check belongs inside the loop.'],
-    ['Helper robot', 'Choose a place, such as the library or a corridor. Code a patrol that copes when a surprise object appears.', 'Combine a loop and a condition for a real purpose.']
+    ['Helper robot', 'Choose a place, such as the library or a corridor. Code a patrol that responds when an unexpected object appears.', 'Combine a loop and a condition for a real purpose.']
   ],
-  look: ['Builds a list of blocks in order. Copies a repeat with help.', 'Uses a repeat to make code shorter, and an if that gives two different results.', 'Puts an if inside a loop, and explains what happens each time around.'],
+  look: ['Builds a sequence of blocks and copies a repeat with help.', 'Uses a repeat to make code shorter, and an if that gives two different results.', 'Puts an if inside a loop and explains what happens each time around.'],
   mix: [['The child thinks the robot keeps checking after a single if.', 'Read the code aloud together. \"Where does it say check again?\"'], ['The child puts the whole program in the repeat.', 'Ask: \"Which part should only happen once?\" Pull that part out.']],
   words: ['loop', 'repeat', 'condition', 'if', 'otherwise', 'sensor'],
   groups: 'Pairs: one drives the screen, one reads the plan.',
-  before: ['On Ari, swipe left and choose Computer Science, then Blockly. In Ozobot Editor, open Devices and press +Ari.', 'On a laptop, use Chrome. Choose \"Connect over BLE only\" (that is Bluetooth, with no WiFi needed), press Connect Ari and pick the name shown on Ari\'s screen. Ready means it is connected.', 'Bluetooth needs Ozobot\'s 2026 update on every Ari. It goes on by USB cable in two parts, with a restart after each, so do it well before the first lesson.', 'On an iPad, Ari must already be on WiFi, which takes a computer to set up. Choose \"Connect over WiFi\", press Connect Ari, switch to manual mode, type the 8-digit key on Ari\'s screen and press Connect.', 'Number each robot and match it to a device.', 'Lessons 5 and 6 build on earlier code. In Ozobot Editor, Download keeps the code as a file and Share gives you a code to open it again.'],
-  care: 'Ari sees up to about a metre ahead, but only in front. Start tests with a big, light-coloured box.',
+  before: ['On Ari, swipe left and choose Computer Science, then Blockly. In Ozobot Editor, open Devices and press +Ari.', 'On a laptop, use Chrome. Choose \"Connect over BLE only\" (that is Bluetooth, with no WiFi needed), press Connect Ari and pick the name shown on Ari\'s screen. Ready means it is connected.', 'Bluetooth needs Ozobot\'s 2026 update on every Ari. It is installed by USB cable in two parts, with a restart after each, so do it well before the first lesson.', 'On an iPad, Ari must already be on WiFi, which takes a computer to set up. Choose \"Connect over WiFi\", press Connect Ari, switch to manual mode, type the 8-digit key on Ari\'s screen and press Connect.', 'Number each robot and match it to a device.', 'Lessons 5 and 6 build on earlier code. In Ozobot Editor, Download saves the code as a file and Share gives you a code to reopen it.'],
+  care: 'Ari can sense objects up to about a metre away, but only in front. Start tests with a big, light-coloured box.',
   alt: 'An Ozobot Ari with a glowing star map on its screen, following a black line', photoCredit: 'Ozobot',
   links: [['Connect Ari, step by step', 'https://ozobot.com/ari-resources-page-editor-and-wifi/'], ['Update Ari for Bluetooth', 'https://ozobot.com/blogs/news/update-ozobot-ari-bluetooth-no-wifi'], ['Ozobot Editor', 'https://editor.ozobot.com/'], ['Ozobot lessons', 'https://classroom.ozobot.com/']],
   ac: ['AC9TDI4P02', 'AC9TDI4P04', 'AC9TDI4K01'], vc: ['VC2TDI4C02', 'VC2TDI4C04', 'VC2TDI4S01'],
@@ -851,26 +851,26 @@ const YEARS = [
   fresh: 'Values and fair tests', end: 'Roll a three-part rescue route, with data to back up every number in the code.',
   pins: [ { x: 45, y: 34, t: 'Lights that show words, pictures or data', side: 't', l: 39, o: -18 }, { x: 82, y: 72, t: 'Motors drive the ball from inside', side: 'b', l: 18 }, { x: 78, y: 10, t: 'Sealed, waterproof shell', side: 'r' } ],
   skills: {
-    steps: ['Break a route into parts and give each part a direction, a speed and a time.', 'Children label a sketch: 90 degrees, speed 60, 2 seconds.'],
-    code: ['Change the values in a block and say what each one controls.', '\"If I only change the time, it keeps the same heading.\"'],
-    sense: ['Measure, record and graph what BOLT does, and use the graph to predict.', 'The class graphs distance against time and reads off the next answer.'],
-    fix: ['Run the same code three times and change one value at a time.', 'They record all three results, including the odd one.'],
-    people: ['Share jobs in a test team and argue from the evidence.', '\"We chose 2.4 seconds because our three rolls averaged 118 cm.\"']
+    steps: ['Break a route into parts and give each part a direction, a speed and a time.', 'Students label a sketch: 90 degrees, speed 60, 2 seconds.'],
+    code: ['Change the values in a block and explain what each one controls.', '\"If I only change the time, it keeps the same heading.\"'],
+    sense: ['Measure, record and graph BOLT\'s runs, and use the graph to make predictions.', 'The class graphs distance against time and reads off the next value.'],
+    fix: ['Run the same code three times and change one value at a time.', 'They record all three results, including the unusual one.'],
+    people: ['Share roles in a test team and argue from the evidence.', '\"We chose 2.4 seconds because our three rolls averaged 118 cm.\"']
   },
   lessons: [
-    ['Walk the angle', 'No robot yet. Mark 0, 90, 180 and 270 degrees on the floor. Walk for a counted number of seconds at a steady pace and measure how far you went.', 'Link direction, speed and time to distance.', 1],
-    ['Aim and roll', 'Aim BOLT so it knows which way is forward. Roll with a heading, a speed and two seconds. Mark where it stops.', 'Run a roll block and explain its three numbers.'],
-    ['Change one thing', 'Keep speed and heading the same. Roll for 1, 2, 3 and 4 seconds. Measure each one and make a graph.', 'Run a fair test and record the results.'],
-    ['Same code, three times', 'Run exactly the same code three times. Are the results the same? Talk about why, and find the average.', 'Explain why one result is not enough.'],
+    ['Walk the angle', 'No robot yet. Mark 0, 90, 180 and 270 degrees on the floor. Walk at a steady pace for a counted number of seconds and measure the distance.', 'Link direction, speed and time to distance.', 1],
+    ['Aim and roll', 'Aim BOLT so it knows which way is forward. Roll it with a heading and speed for two seconds, then mark where it stops.', 'Run a roll block and explain its three values.'],
+    ['Change one thing', 'Keep speed and heading the same and roll for 1, 2, 3 and 4 seconds. Measure each distance and graph the results.', 'Run a fair test and record the results.'],
+    ['Same code, three times', 'Run exactly the same code three times. Do the results match? Discuss why, and calculate the average.', 'Explain why one result is not enough.'],
     ['Predict and hit', 'Call out a new distance. Groups use their graph to choose a time, then get two attempts.', 'Use data to make and test a prediction.'],
-    ['Rescue route', 'Plan a route with three legs to reach someone in trouble. Each number in the code needs a reason.', 'Build a program from measured values.']
+    ['Rescue route', 'Plan a route with three legs to reach someone in trouble. Justify each value in the code.', 'Build a program from measured values.']
   ],
-  look: ['Changes numbers and sees that the roll changes. Measures with help.', 'Changes one value at a time, records three trials and uses them to choose the next value.', 'Predicts a new distance from a graph, then explains why the real result was a little different.'],
-  mix: [['The child thinks doubling the time must exactly double the distance.', 'Test it, then look at the graph. Let the data answer.'], ['The child changes speed, time and heading in one go.', 'Cover two of the three values with a sticky note. Only one can move.']],
+  look: ['Changes values and notices how the roll changes. Measures with support.', 'Changes one value at a time, records three trials and uses them to choose the next value.', 'Predicts a new distance from a graph, then explains why the actual result differed slightly.'],
+  mix: [['The student assumes doubling the time must exactly double the distance.', 'Test it, then look at the graph. Let the data answer.'], ['The student changes speed, time and heading all at once.', 'Cover two of the three values with a sticky note so only one can change.']],
   words: ['value', 'heading', 'speed', 'seconds', 'trial', 'average'],
   groups: 'Groups of three: coder, measurer, recorder.',
-  before: ['A flat BOLT takes about six hours to charge, so start the night before.', 'Solid blue lights on the case mean charged. A full charge gives at least two hours of rolling.', 'Aim BOLT again before every run, so its blue tail light faces you.', 'BOLT connects by Bluetooth. Use the Sphero Edu app on an iPad, or open Sphero Edu in Chrome or Edge on a laptop. Safari and Firefox will not connect.', 'Hold the device near BOLT. In the app, choose Connect Robot, then BOLT, then the name on BOLT\'s lights, which starts with SB. If BOLT is not listed, sit it in its charging cradle until the lights finish and try again.'],
-  care: 'Roll on carpet or a mat with walls of books. BOLT is waterproof, but it must be dry before it goes back in the case.',
+  before: ['A flat BOLT takes about six hours to charge, so start the night before.', 'Solid blue lights on the case mean BOLT is charged. A full charge gives at least two hours of rolling.', 'Aim BOLT again before every run so its blue tail light faces you.', 'BOLT connects by Bluetooth. Use the Sphero Edu app on an iPad, or open Sphero Edu in Chrome or Edge on a laptop. Safari and Firefox will not connect.', 'Hold the device near BOLT. In the app, choose Connect Robot, then BOLT, then the name shown on BOLT\'s lights (starting with SB). If BOLT is not listed, place it in its charging cradle until the light sequence finishes, then try again.'],
+  care: 'Roll BOLT on carpet or a mat, using books as walls. It is waterproof, but it must be dry before going back in the case.',
   alt: 'Students use tablets to drive BOLT robots across a large floor map', photoCredit: 'Sphero',
   links: [['Connect BOLT, step by step', 'https://help.sphero.com/sphero-support/connecting-bolt'], ['Sphero Edu', 'https://edu.sphero.com/']],
   ac: ['AC9TDI4P01', 'AC9TDI4P04', 'AC9TDI4K03'], vc: ['VC2TDI4C01', 'VC2TDI4C04', 'VC2TDI4D01', 'VC2TDI4D02'],
@@ -880,59 +880,59 @@ const YEARS = [
   id: 5, short: '5', label: 'Year 5', robot: 'LEGO Computer Science & AI', plus: 'CoDrone EDU', bg: '#86C791', ink: '#3A1844', deep: '#6E9D60', light: true,
   head: 'Teach it with examples.',
   idea: 'Some machines follow rules we write. Others find patterns in examples we choose.',
-  intro: 'Students build and code a model, then train a small AI model by showing it examples. When it makes mistakes, they work out which examples were missing.',
+  intro: 'Students build and code a LEGO model, then train a small AI model by showing it examples. When it makes mistakes, they work out which examples were missing.',
   fresh: 'Variables and training data', end: 'Design a helper, and explain which parts should follow rules and which should learn.',
   pins: [ { x: 37, y: 34, t: 'Double motor', side: 't', l: 13 }, { x: 24, y: 72, t: 'Colour sensor', side: 'b', l: 6, o: 3 }, { x: 80, y: 55, t: 'Connection card', side: 'b', l: 14, o: -14 } ],
   skills: {
-    steps: ['Decide which parts of a job need a rule and which need examples.', 'Students sort a helper robot\'s jobs into two lists and defend the tricky ones.'],
+    steps: ['Decide which parts of a task need a rule and which need examples.', 'Students sort a helper robot\'s tasks into two lists and defend the tricky ones.'],
     code: ['Use events, loops, conditions and a variable that keeps count.', 'The score goes up by one each time the colour sensor sees red.'],
-    sense: ['Collect varied examples to train a model, then test it with new ones.', 'They keep some examples back so the test is honest.'],
+    sense: ['Collect varied examples to train a model, then test it with new ones.', 'They hold some examples back so the test is fair.'],
     fix: ['Find a pattern in the mistakes and add the examples that were missing.', '\"It only knew poses with our arms up.\"'],
-    people: ['Ask who they forgot to show the machine, and what a person should check.', 'It only learned from grown-ups, so it might not notice a child.']
+    people: ['Ask who was missing from the examples, and what a person should check.', 'It only learned from adults, so it might not recognise a child.']
   },
   lessons: [
-    ['Guess my rule', 'No robot yet. One group sorts picture cards by a secret rule. Another group works out the rule from the examples alone. Then try it with unfair examples.', 'Explain that a pattern depends on the examples you see.', 1, 'Teach it just before LEGO\'s AI & Data unit.'],
-    ['Break your own model', 'Try to fool it: new people, odd angles, different light. Record right and wrong in a table. Add what was missing and test again.', 'Use results to improve the training data.', 0, 'Teach it straight after Copy That.'],
+    ['Guess my rule', 'No robot yet. One group sorts picture cards by a secret rule while another works out the rule from the examples alone. Repeat with unfair examples.', 'Explain that a pattern depends on the examples you see.', 1, 'Teach it just before LEGO\'s AI & Data unit.'],
+    ['Break your own model', 'Try to fool it: new people, unusual angles, different lighting. Record results as right or wrong in a table, add what was missing and test again.', 'Use results to improve the training data.', 0, 'Teach it straight after Copy That.'],
     ['Rule or example?', 'Design a helper for someone at school. Decide what should be a rule, what should be learned and where a person must check.', 'Justify when AI is, and is not, the right tool.', 0, 'Teach it last, before a unit project.']
   ],
   look: ['Builds and runs a model with support. Says AI \"just knows\".', 'Trains a model with varied examples, tests it with new ones and explains a mistake using the data.', 'Spots who or what is missing from the examples, and argues when a plain rule would be better.'],
   mix: [['The student thinks the AI understands what it sees.', 'Show it something unrelated. It still gives an answer. \"What is it really matching?\"'], ['The student adds more of the same examples.', 'Ask: \"What kind of example have we never shown it?\"']],
   words: ['variable', 'event', 'train', 'example', 'pattern', 'fair'],
-  groups: 'Groups of four, one kit. Builder, coder, tester, data keeper.',
-  before: ['Make a free LEGO account. All but one of these lessons ask you to log in. Students do not need an account.', 'Each group needs one device: an iPad with the Coding Canvas app, or a laptop with Chrome or Edge. It needs Bluetooth, and a camera for the AI lessons. Try it before the first lesson.', 'Each lesson has a PIN on its slides. Students type it in to open that lesson.', 'Charge the motor and the colour sensor. A full charge takes up to 40 minutes and lasts at least two lessons in a row. A red flash means it needs charging.', 'Set out the first bag of parts in trays. There are 321 pieces in a kit.'],
+  groups: 'Groups of four with one kit: builder, coder, tester, data keeper.',
+  before: ['Create a free LEGO account. All but one of these lessons ask you to log in. Students do not need an account.', 'Each group needs one device: an iPad with the Coding Canvas app, or a laptop with Chrome or Edge. It needs Bluetooth, and a camera for the AI lessons. Test the setup before the first lesson.', 'Each lesson has a PIN on its slides. Students type it in to open that lesson.', 'Charge the motor and the colour sensor. A full charge takes up to 40 minutes and lasts at least two lessons in a row. A red flash means the part needs charging.', 'Set out the first bag of parts in trays. There are 321 pieces in a kit.'],
   care: 'LEGO says the AI runs on the device, deletes the camera images straight away and collects no personal data. Still, tell students and families what the camera is for.',
   alt: 'Students gather around a laptop and a LEGO model they have built', photoCredit: 'LEGO Education',
   links: [['LEGO Computer Science & AI lessons', 'https://teach.legoeducation.com/en-au/computer-science/lessons'], ['LEGO Education', 'https://education.lego.com/en-au/']],
   ac: ['AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6D02'],
-  acNote: 'Our extra lessons do not use spreadsheets. Students could enter and sort the ten test results from "Break your own model" in one (VC2TDI6D02).'
+  acNote: 'Our extra lessons do not use spreadsheets. Students could enter and sort the ten test results from "Break your own model" in a spreadsheet (VC2TDI6D02).'
 },
 {
   id: 6, short: '6', label: 'Year 6', robot: 'LEGO SPIKE Prime', plus: 'CoDrone EDU', bg: '#4F2759', ink: '#FFFFFF', deep: '#341640', light: false,
   head: 'Build it. Test it. Prove it.',
   idea: 'A good machine is one you can prove works, for the person who needs it.',
-  intro: 'Students engineer something for a real person. They write what it must do, build it, code it and run it enough times to show that it works. This is the year everything comes together.',
+  intro: 'Students engineer something for a real person. They write down what it must do, build it, code it and run it enough times to show that it works. This is the year everything comes together.',
   fresh: 'Systems and evidence', end: 'Present a working machine to the person it was made for, with the test results.',
   pins: [ { x: 36, y: 10, t: 'Hub: the brain of the machine', side: 't' }, { x: 80, y: 68, t: 'Motors and wheels', side: 'b', l: 18, o: -14 }, { x: 13, y: 72, t: 'Sensor end', side: 'b', l: 10 } ],
   skills: {
-    steps: ['Turn a person\'s need into a short list of things the machine must do.', '\"It must stop between 5 and 10 cm from the wall, four times out of five.\"'],
+    steps: ['Turn a person\'s need into a short list of requirements for the machine.', '\"It must stop between 5 and 10 cm from the wall, four times out of five.\"'],
     code: ['Combine loops, conditions, variables and your own blocks in one program.', 'Speed and stopping distance each live in a variable, so one change updates them everywhere.'],
-    sense: ['Choose a sensor limit using real readings, not a guess.', 'They read the sensor at five distances before they write the if.'],
+    sense: ['Choose a sensor limit using real readings, not a guess.', 'They read the sensor at five distances before writing the if condition.'],
     fix: ['Work out whether the build, the sensor or the code is at fault.', 'They roll the robot by hand first. If it drifts then, the code is not the problem.'],
-    people: ['Tell the class what their machine does well and what it still gets wrong.', 'The final talk includes one honest limit and the next thing they would change.']
+    people: ['Tell the class what your machine does well and what it still gets wrong.', 'The final presentation includes one honest limitation and what they would change next.']
   },
   lessons: [
-    ['Write the brief', 'No robot yet. Interview someone with a real need. Write three things the machine must do, with a number in each one.', 'Turn a need into something you can test.', 1],
+    ['Write the brief', 'No robot yet. Interview someone with a real need. Write three requirements for the machine, each with a number.', 'Turn a need into something you can test.', 1],
     ['A base you can trust', 'Build a driving base on wheels and run it one metre, five times. Record how far it drifts sideways. Fix the build before touching the code.', 'Tell a building problem from a coding problem.'],
     ['Sense, then decide', 'Read the sensor live at five distances. Use the readings to choose a limit, then make the robot stop before the wall.', 'Set a sensor limit from real data.'],
-    ['Give it a name', 'Put speed and distance into variables, which are named places to keep a number. Make your own block for a job you do more than once.', 'Write code that is easy to change.'],
-    ['Prove it', 'Run it ten times. Graph the results. Change one thing and run it ten more.', 'Compare two versions with evidence.'],
+    ['Give it a name', 'Store speed and distance in variables, which are named places that hold a number. Make your own block for a task you repeat.', 'Write code that is easy to change.'],
+    ['Prove it', 'Run it ten times and graph the results. Change one thing and run it ten more.', 'Compare two versions with evidence.'],
     ['Show the evidence', 'Present to the person you designed for: what it does, how often it works, where it fails and what comes next.', 'Evaluate a solution honestly.']
   ],
-  look: ['Builds from instructions and changes values by trial and error.', 'Sets a goal that can be tested, uses sensor readings to choose values and improves the machine using results.', 'Weighs up two designs with data, and explains the trade-offs to someone who is not a coder.'],
-  mix: [['The student rewrites the code when a wheel is loose.', 'Push it by hand first. \"Would any code fix that?\"'], ['The student says it works after one good run.', 'Ask: \"Would you trust it to work again next time?\" Run ten.']],
+  look: ['Builds from instructions and changes values by trial and error.', 'Sets a goal that can be tested, uses sensor readings to choose values and improves the machine using results.', 'Weighs up two designs with data and explains the trade-offs to someone who is not a coder.'],
+  mix: [['The student rewrites the code when a wheel is loose.', 'Push it by hand first. \"Would any code fix that?\"'], ['The student says it works after one good run.', 'Ask: "Would you trust it to work again next time?" Run ten trials.']],
   words: ['brief', 'system', 'variable', 'limit', 'evidence', 'trade-off'],
   groups: 'Groups of three: engineer, coder, tester.',
-  before: ['Charge every hub the day before. It takes two to five hours, depending on the charger. A flashing orange button means the battery is under 20 per cent.', 'The SPIKE app runs on iPads, laptops and Chromebooks, and there is a web version. Update the app and the hubs a week ahead. Update the hubs from a laptop with a USB cable, because an iPad cannot do it.', 'To connect, turn on Bluetooth on the device, open a project in the app and tap the hub icon. Hold the hub\'s centre button to turn it on, press its Bluetooth button, then pick it from the list and approve the pairing if asked. It plays a sound when it connects. To turn it off, hold the button for 10 seconds, until the light goes out.', 'Number the kits and check the motors and sensors are all there.', 'Give each group the same device every lesson, because SPIKE does not save projects online. In the iPad app they are under My programs. The web version downloads them as files.', 'Leave half-built models on a labelled shelf. Rebuilding uses up lesson time.', 'Charge the hubs before you store them over a long break, and at least every six months. LEGO says not to put a drained battery into storage.'],
+  before: ['Charge every hub the day before. It takes two to five hours, depending on the charger. A flashing orange button means the battery is under 20 per cent.', 'The SPIKE app runs on iPads, laptops and Chromebooks, and there is a web version. Update the app and hubs a week ahead, using a laptop with a USB cable for the hubs, as iPads cannot update them.', 'To connect, turn on Bluetooth on the device, open a project in the app and tap the hub icon. Hold the hub\'s centre button to turn it on, press its Bluetooth button, then pick it from the list and approve the pairing if asked. It plays a sound when it connects. To turn it off, hold the button for 10 seconds, until the light goes out.', 'Number the kits and check that all motors and sensors are present.', 'Give each group the same device every lesson, because SPIKE does not save projects online. In the iPad app, projects are under My programs, and the web version downloads them as files.', 'Leave half-built models on a labelled shelf. Rebuilding uses up lesson time.', 'Charge the hubs before you store them over a long break, and at least every six months. LEGO says not to put a drained battery into storage.'],
   care: 'LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and the lessons stay online until then, so you can keep using the sets you own for several years. LEGO is keeping spare parts until 30 June 2028, but it says those are for warranty repairs, so do not count on buying them.',
   alt: 'Two students laugh as they test a robotic arm built from LEGO SPIKE Prime', photoCredit: 'LEGO Education',
   links: [['Connect the SPIKE hub, step by step', 'https://education.lego.com/en-us/product-resources/spike-prime/troubleshooting/bluetooth-connectivity/'], ['LEGO\'s SPIKE update', 'https://education.lego.com/en-au/spike-update-2026/'], ['SPIKE lessons', 'https://education.lego.com/en-au/lessons/']],
@@ -944,19 +944,19 @@ const YEARS = [
 // LEGO's own lessons for the Year 3 to 6 Computer Science & AI kit, checked on the Teacher Portal on 23 December 2026. Goals are in our words.
 // [name, page, goal, 1 if no computer is needed, 1 if it is on the short path]. The fifth in each unit is a design challenge of two 45-minute sessions.
 const LEGO = [
-  ['Basics', 'Break a job into steps, and see how the parts work together.', [
+  ['Basics', 'Break a task into steps and see how the parts work together.', [
     ['Castle Quest', 'castle-quest', 'Break a problem into steps and put them in order.', 1, 1],
     ['Get the Gold', 'get-the-gold', 'Order the steps to finish a task.', 0, 1],
     ['Choreograph with Colour', 'choreograph-with-color', 'Describe how the parts work together.', 1],
-    ['Dance Designer', 'dance-designer', 'Join the model and the code to make a sequence.', 0],
-    ['Island Explorers', 'island-explorers', 'Design a machine that takes something in and does something back.', 1]
+    ['Dance Designer', 'dance-designer', 'Connect the model and code to make a sequence.', 0],
+    ['Island Explorers', 'island-explorers', 'Design a machine that takes an input and produces a response.', 1]
   ]],
-  ['Events', 'Make something happen when something else happens.', [
+  ['Events', 'Trigger an action when something happens.', [
     ['Bee-haviour', 'beehavior', 'Act out how an event works.', 1],
     ['Buzz and Bloom', 'buzz-and-bloom', 'Use events to start different actions.', 0, 1],
     ['Spin a Song', 'spin-a-song', 'Fix and code events for keys and colours.', 0],
     ['Rhythm Rescue', 'rhythm-rescue', 'Find and fix problems in code.', 0],
-    ['Putt and Play', 'putt-and-play', 'Code with events and explain the choices.', 0]
+    ['Putt and Play', 'putt-and-play', 'Code with events and explain your choices.', 0]
   ]],
   ['Loops', 'Repeat code without writing it again.', [
     ['Gold Patrol', 'gold-patrol', 'Use a forever loop.', 0, 1],
@@ -966,11 +966,11 @@ const LEGO = [
     ['Sensory Symphony', 'sensory-symphony', 'Make a repeating rhythm that more people can enjoy.', 0]
   ]],
   ['Conditionals', 'Let the code choose what to do.', [
-    ['Secret Solver', 'secret-solver', 'Use a condition, and link it to keeping things secure.', 0, 1],
+    ['Secret Solver', 'secret-solver', 'Use a condition and link it to keeping things secure.', 0, 1],
     ['Password Problem', 'password-problem', 'Use if and then to make safer passwords.', 0],
     ['Sailing to Safety', 'sailing-to-safety', 'Use if and then with the keyboard.', 0],
     ['All Hands on Deck', 'all-hands-on-deck', 'Add an else to the code.', 0],
-    ['Ride Rush', 'ride-rush', 'Plan a bigger problem in smaller parts.', 0]
+    ['Ride Rush', 'ride-rush', 'Break a larger problem into smaller parts.', 0]
   ]],
   ['Variables', 'Store a number and change it as the code runs.', [
     ['Space Scanner', 'space-scanner', 'Store a number and change it.', 0, 1],
@@ -983,7 +983,7 @@ const LEGO = [
     ['Monster Maze', 'monster-maze', 'Use a model that is already trained to start events.', 0],
     ['Monster Snack Time', 'monster-snack-time', 'Build code around a model that is already trained.', 0],
     ['Strike a Pose', 'strike-a-pose', 'Train a model with your own poses.', 0, 1],
-    ['Copy That', 'copy-that', 'Train a model, then make it better.', 0, 1],
+    ['Copy That', 'copy-that', 'Train a model, then improve it.', 0, 1],
     ['Story Studio', 'story-studio', 'Tell a story with AI, using examples the group collected.', 0]
   ]]
 ];
@@ -994,27 +994,27 @@ const DRONE = {
   pins: [ { x: 18, y: 20, t: 'Guards around the propellers', side: 't', o: -11 }, { x: 45, y: 35, t: 'Light you can code', side: 't', l: 26 }, { x: 76.5, y: 67, t: 'Four motors keep it level', side: 'b', l: 13, o: 0 } ],
   5: {
     head: 'Take it off the ground.',
-    why: 'Year 5 students already code direction, distance and turns. A drone adds height, and you cannot just pick it up and reset it when something goes wrong, so this is where the safe habits start. Fit it in once the LEGO units are under way.',
-    skills: [['Plan the steps', 'Plan a flight in three directions, with a safe way to end it.'], ['Code the robot', 'Code take off, hover, move and land, then join them into a path.'], ['Work with people', 'Run a flight crew of four: pilot, coder, spotter and safety officer.']],
+    why: 'Year 5 students already code direction, distance and turns. A drone adds height, and you cannot just pick it up and reset it when something goes wrong, so safe habits start here. Fit it in once the LEGO units are under way.',
+    skills: [['Plan the steps', 'Plan a flight in three directions, with a safe way to end it.'], ['Code the robot', 'Code take-off, hover, move and land, then combine them into a path.'], ['Work with people', 'Run a flight crew of four: pilot, coder, spotter and safety officer.']],
     lessons: [
-      ['Ground school', 'No drone yet. Learn the crew jobs, mark the flying area and practise the emergency stop until it is automatic.', 'Carry out each crew job safely.', 1],
-      ['Up, wait, down', 'Code take off, a three-second hover and land. Watch how still it holds.', 'Run a short flight that ends under control.'],
+      ['Ground school', 'No drone yet. Learn the crew roles, mark the flying area and practise the emergency stop until it is automatic.', 'Carry out each crew role safely.', 1],
+      ['Up, wait, down', 'Code a take-off, a three-second hover and a landing. Watch how still it holds.', 'Run a short flight that ends under control.'],
       ['Fly a shape', 'Fly a square, then change the height halfway round. Compare it with the square they coded in Year 3.', 'Combine direction, distance and height.']
     ]
   },
   6: {
     head: 'Fly a mission, then prove it.',
-    why: 'In Year 6 the drone is one more machine that has to meet a brief. Students plan a mission, use the height reading and show how often it lands where it should. Crews who flew in Year 5 can lead. If your campus is flying for the first time, start with the Year 5 Ground school lesson.',
-    skills: [['Sense and measure', 'Use height and distance readings to check the flight matches the plan.'], ['Test and fix', 'Land, stop and talk before changing anything, then change one value.'], ['Work with people', 'Swap safety plans with another crew and improve them.']],
+    why: 'In Year 6, the drone is another machine that must meet a brief. Students plan a mission, use the height reading and show how often it lands where it should. Crews who flew in Year 5 can lead. If your campus is flying for the first time, start with the Year 5 Ground school lesson.',
+    skills: [['Sense and measure', 'Use height and distance readings to check the flight matches the plan.'], ['Test and fix', 'Land, stop and discuss what happened before changing anything, then adjust one value.'], ['Work with people', 'Swap safety plans with another crew and improve them.']],
     lessons: [
-      ['Mission brief', 'Put a large map on the floor. Each crew writes where the drone must go, how high, and how close to the pad it must land.', 'Write a flight plan with numbers in it.', 1],
+      ['Mission brief', 'Put a large map on the floor. Each crew writes where the drone must go, how high and how close to the pad it must land.', 'Write a flight plan with specific numbers.', 1],
       ['Read the height', 'Hover at a set height and compare the drone\'s height reading with a marker on the wall. How close is it?', 'Use sensor data to check a flight.'],
       ['Land it five times', 'Fly the mission five times and measure how far each landing is from the centre of the pad. Change one value and fly five more.', 'Prove a flight works with evidence.']
     ]
   },
-  look: ['Can do each crew job. Runs a take-off and landing with support.', 'Codes a flight with height and direction, and lands on or near the pad.', 'Adjusts for drift using results, and improves another crew\'s safety plan.'],
-  first: ['Every crew has done Ground school, the first Year 5 drone lesson. In Year 6, teach it first if they have not flown before.', 'Every pilot can show you how to land and how to do an emergency stop.'],
-  before: ['Get permission from your campus first, and check the current CASA rules. The maker lists this drone for ages 12 and up.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut. Avoid concrete, dark carpet and shiny floors.', 'Charge every battery the day before. Each one lasts 7 to 8 minutes and takes an hour to charge.', 'Crews of four: pilot, coder, spotter and safety officer. Only a few drones in the air at once.', 'Code the drone on a laptop or Chromebook with Chrome and a USB-A port. iPads will not work. Use the cable from the drone kit.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight. Nobody walks in until every drone has landed and its motors have stopped.'],
+  look: ['Performs each crew role. Runs a take-off and landing with support.', 'Codes a flight with height and direction, and lands on or near the pad.', 'Adjusts for drift using results, and improves another crew\'s safety plan.'],
+  first: ['Every crew has completed Ground school, the first Year 5 drone lesson. In Year 6, teach it first if students have not flown before.', 'Every pilot can show you how to land and perform an emergency stop.'],
+  before: ['Get permission from your campus first, and check the current CASA rules. The maker lists this drone for ages 12 and up.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut. Avoid concrete, dark carpet and shiny floors.', 'Charge every battery the day before. Each one lasts 7 to 8 minutes and takes an hour to charge.', 'Crews of four: pilot, coder, spotter and safety officer. Keep only a few drones in the air at once.', 'Code the drone on a laptop or Chromebook with Chrome and a USB-A port. iPads will not work. Use the cable from the drone kit.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight. Nobody walks in until every drone has landed and its motors have stopped.'],
   words: ['hover', 'height', 'drift', 'spotter', 'emergency stop'],
   links: [['CoDrone EDU', 'https://www.robolink.com/products/codrone-edu'], ['CoDrone EDU manual', 'https://docs.robolink.com/docs/CoDroneEDU/Resources/Digital-User-Manual/'], ['CASA drone rules', 'https://www.casa.gov.au/drones']]
 };
@@ -1024,54 +1024,54 @@ const DRONE = {
 const FITS = [
   { c: 0, y: 0, u: 2, fit: 'good', title: 'Test the trip',
     why: 'Children can predict, test, count and test again. That is the method scientists use, and the squares on the mat show what happened.',
-    idea: 'Which goes further, two forward presses or four? Predict first. Run both from the same start and count the squares. Then run them again. Did the same thing happen?' },
+    idea: 'Which goes further, two forward presses or four? Predict first. Run both from the same starting point and count the squares. Then run them again. Did the same thing happen?' },
   { c: 0, y: 1, u: 7, fit: 'good', title: 'Pattern roads',
     why: 'A repeating colour pattern becomes a path on the floor. Children can read the pattern, predict the shape and see whether they were right.',
-    idea: 'Make a road from a repeating colour pattern. Read it, predict the shape it will draw on the floor, then roll it.' },
+    idea: 'Make a road from a repeating colour pattern. Read it, predict the shape it will draw on the floor, then roll the robot.' },
   { c: 0, y: 2, u: 13, fit: 'part', title: 'Does it need a push?',
     why: 'Children can run the same robot on a flat surface and a slope, time both and talk about the forces at work.', limit: 'It tests one powered robot. The laws of motion need other examples too.',
     idea: 'Use speed codes on a flat line and on a gentle slope. Time both and talk about what slows Ari down.' },
   { c: 0, y: 3, u: 19, fit: 'part', title: 'Test the stopping gap',
-    why: 'Students can check a claim about Ari the way a scientist would, by measuring the same thing more than once.', limit: 'It leaves out how scientific discoveries change what people do.',
-    idea: 'Code Ari to stop before a box. Predict the gap, run Ari from the same line three times and measure each one. What can you say for sure, and what would you test next?' },
+    why: 'Students can test a claim about Ari as scientists do, by taking the same measurement more than once.', limit: 'It leaves out how scientific discoveries change what people do.',
+    idea: 'Code Ari to stop before a box. Predict the gap, run Ari from the same line three times and measure the gap each time. What can you say for sure, and what would you test next?' },
   { c: 0, y: 4, u: 25, fit: 'good', title: 'One change at a time',
-    why: 'BOLT gives students real measurements to graph and argue about, which is what the unit asks them to do with evidence.',
-    idea: 'Use BOLT for a full fair test. Change the surface, the time or the speed, but only one. Present the graph, not the opinion.' },
+    why: 'BOLT gives students real measurements to graph and debate, matching what the unit asks them to do with evidence.',
+    idea: 'Use BOLT for a full fair test. Change only one variable: the surface, the time or the speed. Present the graph, not an opinion.' },
   { c: 0, y: 4, u: 24, fit: 'good', title: 'The connected city',
-    why: 'Sharing one floor shows how a change in one part of a system holds up the rest. Students can time it, change it and time it again.',
+    why: 'Sharing one floor shows how a change in one part of a system holds up the rest. Students can time the trips, make a change and time them again.',
     idea: 'Each group codes one route in a transport network, and the routes share a crossing. Time every trip, then make one BOLT leave late. Which other trips have to change so that nobody crashes?' },
   { c: 0, y: 5, u: 31, fit: 'good', title: 'Design for the wild',
-    why: 'Students take a design through building, testing and changing it, and the test tells them if it works.',
-    idea: 'Build a LEGO device that responds to a natural hazard, such as a gate that closes when the sensor sees a warning colour.' },
+    why: 'Students build, test and adjust a design, using the test to see whether it works.',
+    idea: 'Build a LEGO device that responds to a natural hazard, such as a gate that closes when the sensor detects a warning colour.' },
   { c: 0, y: 6, u: 37, fit: 'good', title: 'Follow the energy',
-    why: 'Students can see stored energy turn into movement, then measure what a heavier load does to it.',
+    why: 'Students can see stored energy turn into movement, then measure how a heavier load affects it.',
     idea: 'Build a SPIKE machine that turns stored energy into movement. Run the motor for the same time in every test. Change only the gears or only the load, and measure how far it travels.' },
   { c: 0, y: 6, u: 36, fit: 'part', title: 'A working prototype for Exhibition',
     why: 'It fits when a student\'s issue needs something built and tested for a real person. Many issues will not need this.',
     idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who only wants to use a robot should start from what a person needs instead.' },
   { c: 1, y: 0, u: 43, fit: 'good', title: 'Bumpy, smooth, slippery',
-    why: 'The code stays the same and only the surface changes, so children can see what the material does to the movement.',
-    idea: 'Run the same Tale-Bot code over carpet, card, foil and a towel. Count the squares it really moves. Which material changes the trip?' },
+    why: 'The code stays the same and only the surface changes, so children can see how each material affects the robot\'s movement.',
+    idea: 'Run the same Tale-Bot code over carpet, card, foil and a towel. Count the squares it actually moves. Which material changes the trip?' },
   { c: 1, y: 1, u: 48, fit: 'part', title: 'The bin truck run',
-    why: 'One changed street affects every stop after it, so children can see that the parts of a system depend on each other.', limit: 'It leaves out the people who make a community work.',
+    why: 'Changing one street affects every stop after it, so children can see that the parts of a system depend on each other.', limit: 'It leaves out the people who make a community work.',
     idea: 'Lay a tile road that visits every house once. Change one street and see what happens to the whole system.' },
   { c: 1, y: 1, u: 49, fit: 'good', title: 'Ramp it up',
-    why: 'Children can change the height of a ramp, predict what will happen and check it with a moving object.',
+    why: 'Children can change the height of a ramp, predict what will happen and check their prediction with a moving object.',
     idea: 'Roll Indi up and down ramps of different heights. Does the yellow tile still slow it enough?' },
   { c: 1, y: 3, u: 60, fit: 'part', title: 'Ari has something to say',
     why: 'Students use code to express an idea, then find out whether other people understand it.', limit: 'It leaves out how texts and images work together.',
     idea: 'Code Ari to send a message using only movement, light and sound. Another pair says what they think it means. Change one thing and try again. Keep the code short.' },
   { c: 1, y: 3, u: 61, fit: 'good', title: 'The helper we need',
-    why: 'Students start with a real need, build something that answers it and find out whether it helps.',
+    why: 'Students start with a real need, build something to address it and find out whether it helps.',
     idea: 'Find a small annoyance at school. Code Ari as a helper that repeats a job and stops when someone is in the way.' },
   { c: 1, y: 4, u: 70, fit: 'part', title: 'Plot the voyage',
-    why: 'Small errors in heading and time add up to a missed landing, which shows why finding the way was so hard for explorers.', limit: 'It leaves out why people explored and what happened because of it.',
+    why: 'Small errors in heading and time add up to a missed landing, showing why navigation was so hard for explorers.', limit: 'It leaves out why people explored and what happened because of it.',
     idea: 'BOLT is the ship. Give it headings and times to cross a large map, then work out how far off course it drifted and why that mattered to real explorers.' },
   { c: 1, y: 4, u: 68, fit: 'part', title: 'Which surface wins?',
-    why: 'Students measure how each material behaves in use, so they know what each one is good for before they weigh up its cost to nature.', limit: 'The robot cannot show harm to the natural world. That needs other evidence.',
+    why: 'Students measure how each material performs in use to see what it is suited for before weighing its environmental cost.', limit: 'The robot cannot show harm to the natural world. That needs other evidence.',
     idea: 'Test paths made of different materials. Compare how well BOLT rolls on each, then weigh that up against what each material costs the planet.' },
   { c: 1, y: 5, u: 72, fit: 'good', title: 'Made for you',
-    why: 'There is a real person to design for, and a working model to test with them.',
+    why: 'Students design for a real person and test a working model with them.',
     idea: 'Interview a younger student and build a LEGO helper for them. Decide which parts follow rules and which parts learn from examples.' },
   { c: 1, y: 5, u: 74, fit: 'part', title: 'Can it see in the dark?',
     why: 'The unit looks at how light is used in science and technology. Students can test how much a sensor and a camera depend on it.', limit: 'It leaves out living things, weathering and erosion.',
@@ -1080,67 +1080,67 @@ const FITS = [
     why: 'The unit is about testing claims. A robot can repeat a test closely enough for another group to check it.',
     idea: 'One group publishes a claim about their SPIKE robot. A second group repeats the test and tries to disprove it. Compare the data.' },
   { c: 2, y: 2, u: 97, fit: 'part', title: 'Safe crossing',
-    why: 'Children can test how speed and road rules change the traffic through a habitat.', limit: 'It cannot show how real animals respond.',
+    why: 'Children can test how speed and road rules affect traffic through a habitat.', limit: 'It cannot show how real animals respond.',
     idea: 'Draw a road through an animal habitat. Use slow codes near the crossings. Is a slow code enough, or should the road move?' },
   { c: 2, y: 3, u: 106, fit: 'part', title: 'The city that thinks',
-    why: 'A blocked street shows how a city\'s layout decides who can reach a hospital or a park.', limit: 'It leaves out how cities grow over time.',
+    why: 'A blocked street shows how a city\'s layout determines who can reach a hospital or a park.', limit: 'It leaves out how cities grow over time.',
     idea: 'Each group builds a block of a floor city, with homes, a park and one hospital to share. Code Ari to drive from the homes to the hospital, then block a street. Who can still get there? What would you move, and why?' },
   { c: 2, y: 3, u: 102, fit: 'part', title: 'Say it without words',
     why: 'Children can send a message with only light, sound and movement, then find out what people understood.', limit: 'It leaves out spoken and written language.',
-    idea: 'Code Ari to send a message with light, sound and movement. Try it on someone who has not seen the code. What did they understand?' },
+    idea: 'Code Ari to send a message with light, sound and movement. Test it with someone who has not seen the code. What did they understand?' },
   { c: 2, y: 4, u: 110, fit: 'good', title: 'Will it hold?',
-    why: 'BOLT is a moving load that students can repeat at the same speed, so they can tell whether their changes made the bridge move less.',
-    idea: 'Build a bridge for BOLT. Drive over it at three speeds and record what moves. Strengthen the weak point, then run the same three tests again.' },
+    why: 'BOLT provides a moving load at a repeatable speed, so students can tell whether their changes made the bridge move less.',
+    idea: 'Build a bridge for BOLT. Drive BOLT over it at three speeds and record what moves. Strengthen the weak point, then run the same three tests again.' },
   { c: 2, y: 5, u: 116, fit: 'good', title: 'Invent the next one',
-    why: 'Students redesign an invention for a need people have now, then test whether it meets that need.',
+    why: 'Students redesign an invention for a current need, then test whether it meets that need.',
     idea: 'Choose an old invention and build the LEGO version that today\'s user needs. Explain what changed: the need, the materials or the technology.' },
   { c: 2, y: 6, u: 122, fit: 'part', title: 'A machine that keeps time',
     why: 'A moving model lets students set the timing of the Earth and Moon and compare it with real data.', limit: 'It leaves out how different cultures understand the sky, and it does not explain tides or seasons.',
     idea: 'Build a SPIKE model of the Earth and Moon. Use variables for the speed of each turn, then check the model against real data.' },
   { c: 2, y: 6, u: 123, fit: 'part', title: 'Nature\'s alarm',
-    why: 'Students use real readings to decide when a warning should go off, then ask whether a warning changes what people do.', limit: 'It cannot measure the health of an ecosystem.',
+    why: 'Students use real readings to decide when a warning should trigger, then ask whether it changes how people respond.', limit: 'It cannot measure the health of an ecosystem.',
     idea: 'Build a monitor that warns when something is out of balance, such as a bin that is nearly full. Set the limit using real readings.' },
   { c: 0, y: 5, drone: 1, u: 31, fit: 'part', title: 'Drone: the flood route',
-    why: 'Crews design a flight path, test it and use what they measured to improve it.', limit: 'It does not show what a drone could do in a real flood.',
-    idea: 'Tape a flooded area onto the floor between two landing pads. Crews plan a flight across it, predict where the drone will land, measure how close they came, change one distance and try again.' },
+    why: 'Crews design a flight path, test it and use their measurements to improve it.', limit: 'It does not show what a drone could do in a real flood.',
+    idea: 'Use tape to mark a flooded area on the floor between two landing pads. Crews plan a flight across it, predict where the drone will land, measure how close they came, change one distance and try again.' },
   { c: 1, y: 6, drone: 1, u: 80, fit: 'good', title: 'Drone: test the claim',
     why: 'Crews test a claim with repeated flights, change only one thing and let the measurements decide.',
-    idea: 'The claim: longer flights land further from the target. Choose two safe distances and fly each one three times. Measure every landing. Do the results back the claim?' },
+    idea: 'The claim: longer flights land further from the target. Choose two safe distances and fly each one three times. Measure every landing. Do the results support the claim?' },
   { c: 2, y: 5, drone: 1, u: 116, fit: 'part', title: 'Drone: no ladder needed',
-    why: 'Crews design for a real need, checking high places without climbing, and test whether their flight does the job.', limit: 'It leaves out the history of inventions and the global goals.',
-    idea: 'Mark three points at different heights that someone might need a ladder to check. Crews code a flight that hovers at each one. A spotter behind the line checks each hover against its mark, then the crew changes one thing.' }
+    why: 'Crews design for a real need, checking high places without climbing, and test whether their flight meets that need.', limit: 'It leaves out the history of inventions and the global goals.',
+    idea: 'Mark three points at different heights that someone might need a ladder to check. Crews code a flight that hovers at each one. A spotter behind the line checks each hover against its mark. The crew then changes one thing.' }
 ];
 // Units we looked at where the robot would only be decoration, and why.
 const LEAVE = [
   { c: 0, y: 0, u: 0, why: 'Children can put pictures in order and retell the story on paper. The robot adds movement, but nothing about how stories are shared.' },
-  { c: 0, y: 0, u: 3, why: 'The unit is about what living things do in nature. Garden time and close looking will teach more than a route on a mat.' },
+  { c: 0, y: 0, u: 3, why: 'The unit is about what living things do in nature. Time in the garden and close observation will teach more than a route on a mat.' },
   { c: 0, y: 1, u: 6, why: 'Children need to meet the people behind local services. A route to the hospital works just as well on paper.' },
   { c: 0, y: 2, u: 15, why: 'The stories and the places matter here. A paper map and a storyteller are all you need.' },
   { c: 0, y: 3, u: 18, why: 'Rules, rights and responsibilities are about people and judgement. Children can discuss them without any code.' },
   { c: 0, y: 3, u: 21, why: 'The unit asks why people explore and what changed because of it. Finding an object under a sheet does not help answer that.' },
   { c: 0, y: 5, u: 29, why: 'Students need to look closely at real messages and who they are aimed at. Sorting examples works on paper.' },
-  { c: 1, y: 0, u: 46, why: 'Children learn who helps them by walking around the school and meeting them.' },
+  { c: 1, y: 0, u: 46, why: 'Children learn who helps them by walking around the school and meeting those people.' },
   { c: 1, y: 2, u: 54, why: 'Picture cards show what happens when a step goes missing, and they are quicker to change than a robot\'s path.' },
-  { c: 1, y: 2, u: 53, why: 'The unit is about how words, pictures and other methods carry meaning. A paper story map can branch just as well.' },
+  { c: 1, y: 2, u: 53, why: 'The unit is about how words, pictures and other forms carry meaning. A paper story map can branch just as well.' },
   { c: 1, y: 3, u: 64, why: 'The unit is about how people see and value places, including First Nations connections to Country. Driving across a map does not help with that.' },
   { c: 1, y: 6, u: 81, why: 'The questions are about what we buy and who it affects. Sorting packages with a machine does not answer them.' },
   { c: 2, y: 0, u: 85, why: 'Children learn more from talking to the people who do these jobs. Picture cards cover the order of a day.' },
   { c: 2, y: 0, u: 87, why: 'A real clean-up, or a look at a real creek, teaches this better than a robot on a mat.' },
   { c: 2, y: 1, u: 95, why: 'The unit is about feelings, friends and fairness in games. Any good game will bring those out.' },
   { c: 2, y: 1, u: 91, why: 'A picture path from farm to shop shows the same steps, with more time to talk about each one.' },
-  { c: 2, y: 2, u: 100, why: 'The unit is about what people learn from their journeys. Stories and conversation do that better than a drawn road.' },
+  { c: 2, y: 2, u: 100, why: 'The unit is about what people learn from their journeys. Stories and conversation explore that better than a drawn road.' },
   { c: 2, y: 4, u: 112, why: 'The big questions are why people explored and what it meant for the people already there. Steering BOLT does not help with those.' },
-  { c: 2, y: 5, u: 114, why: 'Unfair examples in AI make a good comparison, but the unit is about people. Keep it for a conversation, and teach the AI lessons on their own.' }
+  { c: 2, y: 5, u: 114, why: 'Unfair examples in AI make a good comparison, but the unit is about people. Keep that comparison for a conversation, and teach the AI lessons on their own.' }
 ];
 const CAMPUS = ['Elsternwick', 'Glen Waverley', 'St Kilda Road'];
 
 const MOVES = [
-  ['Start without the robot', 'Every year in this guide opens with a lesson that uses bodies, cards or tape. Children can make mistakes without using up robot time, and nobody is waiting for a turn.', 'A review that pooled 13 studies found a large average gain in computational thinking from unplugged activities, including in primary classes. Results varied a lot, and these were programs of a week or more, not single lessons. Nobody has settled whether unplugged should come first. Opening with it is our choice.', ['Chen and others, 2023', 'https://doi.org/10.1186/s40594-023-00434-7']],
-  ['Predict, then press', 'Before any run, ask: \"Where will it stop?\" Pointing is enough in Prep. By Year 4 they should be writing a number down.', 'Lessons that begin with a prediction (the PRIMM method) helped in a study of 493 students aged 11 to 14. It tested the whole method, not predicting alone, and we could not find a test with primary children. It costs nothing to try.', ['Sentance, Waite and Kallia, 2019', 'https://doi.org/10.1080/08993408.2019.1608781']],
+  ['Start without the robot', 'Every year in this guide opens with a lesson that uses bodies, cards or tape. Children can make mistakes without using up robot time, and nobody is waiting for a turn.', 'A review that pooled 13 studies found a large average gain in computational thinking from unplugged activities, including in primary classes. Results varied widely, and these were programs of a week or more, not single lessons. Research has not settled whether unplugged activities should come first, so opening with them is our choice.', ['Chen and others, 2023', 'https://doi.org/10.1186/s40594-023-00434-7']],
+  ['Predict, then press', 'Before any run, ask: "Where will it stop?" Pointing is enough in Prep. By Year 4, students should be writing a number down.', 'Lessons that begin with a prediction (the PRIMM method) helped in a study of 493 students aged 11 to 14. It tested the whole method, not predicting alone, and we could not find a test of the method with primary children. It costs nothing to try.', ['Sentance, Waite and Kallia, 2019', 'https://doi.org/10.1080/08993408.2019.1608781']],
   ['Give everyone a job', 'One child drives, one reads the plan, one watches and records. Swap after every run, not every lesson. When the jobs rotate, no one child can take over the robot.', 'This is classroom practice, not a curriculum requirement. Clear roles can also help a group that is struggling to work together.'],
-  ['Change one thing', 'When it goes wrong, children want to change everything. Let them change one thing and run it again. Then they have a better idea of what that change did.', 'The same habit carries into science, where they will call it a fair test.'],
-  ['Teach the thinking out loud', 'A robot can keep a class busy without teaching them much. Stop twice a lesson and ask someone to explain what the code is doing.', '<p><b>Reviews disagree on whether robots build computational thinking.</b> A 2025 overview lists three that found a medium average gain, though results varied a lot between studies. A 2024 review of 21 studies found robots helped learning and attitudes. Only four of those studies measured computational thinking, and together they showed no clear gain.</p><p><b>Children up to about six.</b> Another 2024 review pooled 10 studies and found a large average gain. Results varied a lot, and its authors warn that weaker results may never have been published.</p><p><b>Two lessons with Ozobots.</b> A 2025 trial with 40 primary schools in Iraq gave Grade 4 students in some of them two 45-minute lessons. On their own, those lessons made no clear difference to computational thinking overall. Girls who began with lower maths scores did gain.</p><p><b>Our judgement.</b> Few reviews focus on primary children. So do not count on the robot to teach the thinking, and do not expect one or two lessons to be enough.</p>', ['Zhang and others, 2025 (the overview)', 'https://doi.org/10.3390/jintelligence13120157'], ['Ouyang and Xu, 2024', 'https://doi.org/10.1186/s40594-024-00469-4'], ['Alonso-García and others, 2024 (young children)', 'https://doi.org/10.1016/j.heliyon.2024.e33249'], ['Shimizutani and others, 2025 (Ozobots)', 'https://doi.org/10.1371/journal.pone.0323166'], ['Zhang and others, 2021 (in the overview)', 'https://doi.org/10.1177/0735633121994070']],
-  ['Make it for someone', 'A maze only holds interest for so long. A delivery, a rescue or a helper for a Prep buddy gives students a reason to keep improving their work. It can also draw in children who do not see robotics as something for them.', 'This advice is classroom practice. The closest study we found is small. Six-year-old girls who spent 20 minutes programming a robot were keener on programming, and felt better at robots, straight afterwards than girls who had not. It did not test making something for someone, or whether the interest lasted.', ['Master and others, 2017', 'https://doi.org/10.1016/j.jecp.2017.03.013']]
+  ['Change one thing', 'When something goes wrong, children want to change everything. Ask them to change one thing and run it again, so they have a better idea of what that change did.', 'The same habit carries into science, where they will call it a fair test.'],
+  ['Teach the thinking out loud', 'A robot can keep a class busy without teaching them much. Stop twice a lesson and ask someone to explain what the code is doing.', '<p><b>Reviews disagree on whether robots build computational thinking.</b> A 2025 overview lists three reviews that found a medium average gain, though results varied widely between studies. A 2024 review of 21 studies found robots helped learning and attitudes. Only four of those studies measured computational thinking, and together they showed no clear gain.</p><p><b>Children up to about six.</b> Another 2024 review pooled 10 studies and found a large average gain. Results varied widely, and its authors warn that weaker results may never have been published.</p><p><b>Two lessons with Ozobots.</b> A 2025 trial with 40 primary schools in Iraq gave Grade 4 students in some of those schools two 45-minute lessons. On their own, those lessons made no clear difference to computational thinking overall. Girls who began with lower maths scores did gain.</p><p><b>Our judgement.</b> Few reviews focus on primary children, so do not rely on the robot to teach the thinking, and do not expect one or two lessons to be enough.</p>', ['Zhang and others, 2025 (the overview)', 'https://doi.org/10.3390/jintelligence13120157'], ['Ouyang and Xu, 2024', 'https://doi.org/10.1186/s40594-024-00469-4'], ['Alonso-García and others, 2024 (young children)', 'https://doi.org/10.1016/j.heliyon.2024.e33249'], ['Shimizutani and others, 2025 (Ozobots)', 'https://doi.org/10.1371/journal.pone.0323166'], ['Zhang and others, 2021 (in the overview)', 'https://doi.org/10.1177/0735633121994070']],
+  ['Make it for someone', 'A maze only holds interest for so long. A delivery, a rescue or a helper for a Prep buddy gives students a reason to keep improving their work. It can also draw in children who do not see robotics as something for them.', 'This advice is classroom practice, and the closest study we found is small. Six-year-old girls who had spent 20 minutes programming a robot were keener on programming and felt better at using robots straight afterwards than girls who had not. It did not test making something for someone, or whether the interest lasted.', ['Master and others, 2017', 'https://doi.org/10.1016/j.jecp.2017.03.013']]
 ];
 
 // Beside our Year 5 extras. Whole paper read 2026-12-29, notes in the loop's RESEARCH.md.
@@ -1151,19 +1151,19 @@ const STUDY5 = ['A study with this kit',
 const SCHOOLS = [
   ['International School of Amsterdam', 'Netherlands, Grade 2', 'Built a whole city for Ozobots as part of a PYP unit on community systems. The mayor came to open it.', 'Borrow this for Year 2: one shared floor city, with each group in charge of a block.', 'https://www.isa.nl/mayor-of-amstelveen-visits-grade-2-for-grand-opening-of-2msville/'],
   ['Pakenham Springs Primary School', 'Victoria', 'Noticed students were using robots without really knowing what the code blocks meant. Their advice: teach the first coding ideas before the robots come out.', 'This is why every year in this guide starts without a robot.', 'https://dltv.vic.edu.au/case-study-pakenham-springs'],
-  ['Mackellar Primary School', 'Victoria', 'Classroom teachers run the lessons, with a digital coach and a STEM specialist beside them.', 'Ask for a coach in the first lesson with the robot. It settles everyone, teachers included.', 'https://dltv.vic.edu.au/case-study-mackellar-primary-school'],
+  ['Mackellar Primary School', 'Victoria', 'Classroom teachers run the lessons, with a digital coach and a STEM specialist alongside them.', 'Ask for a coach in the first lesson with the robot. It settles everyone, teachers included.', 'https://dltv.vic.edu.au/case-study-mackellar-primary-school'],
   ['Poly Prep', 'Brooklyn, Grade 4', 'Older students teach younger ones to use robots, Tale-Bot included.', 'Year 4 students make excellent Tale-Bot helpers for Prep.', 'https://www.polyprep.org/news/life-is-a-boolean-logic-statement-inside-a-conditional/'],
-  ['Quarry Bay School', 'Hong Kong, Year 3', 'Students coded their own step counters with micro:bits and showed them in a Body Health Museum, to finish their Who We Are unit.', 'Let the unit set the problem. The technology is there to answer it.', 'https://www.qbs.esf.edu.hk/en/', 'Their school website (December 2026 news)'],
+  ['Quarry Bay School', 'Hong Kong, Year 3', 'Students coded their own step counters with micro:bits and displayed them in a Body Health Museum to finish their Who We Are unit.', 'Let the unit set the problem. The technology is there to answer it.', 'https://www.qbs.esf.edu.hk/en/', 'School website (December 2026 news)'],
   ['Wheatley Primary School', 'England, Years 1 to 6', 'Floor robots first, then loops in Years 3 and 4, then conditions and sensors in Years 5 and 6.', 'The order matches ours. We bring conditions in a little earlier because Ari can sense distance.', 'https://www.wheatley.oxon.sch.uk/programming/']
 ];
 
 const CHECKS = [
-  ['SPIKE Prime for Year 6', 'LEGO stopped selling it directly on 30 June 2026. Count the sets you own and list any missing parts now. LEGO says the spares it keeps are for warranty repairs, so do not count on buying more. The app is supported until 30 June 2031. LEGO has not named a direct replacement, but it now points schools to its Computer Science & AI kits.', 1],
-  ['Ari and the WiFi', 'iPads can only reach Ari over WiFi, and the first setup needs a computer. Laptops with Chrome can use Bluetooth instead, once each Ari has been updated by USB cable. Ari can only join a 2.4 GHz network, so tell ICT that first. Ask them to try one robot on the school network before you buy or hand out the class set.', 1],
-  ['CoDrone EDU', 'The maker lists this drone for ages 12 and up, and most Year 5 and 6 students are younger than that. Agree on whether your students will fly it, and who approves flying at each campus. Check the current CASA rules too. Nothing leaves the ground until that is in writing. Crews also need a laptop or Chromebook to code it, because iPads will not work.', 1],
+  ['SPIKE Prime for Year 6', 'LEGO stopped selling it directly on 30 June 2026. Count your sets and list any missing parts now. LEGO says the spare parts it keeps are for warranty repairs, so do not rely on buying more. The app is supported until 30 June 2031. LEGO has not named a direct replacement, but it now directs schools to its Computer Science & AI kits.', 1],
+  ['Ari and WiFi', 'iPads can only connect to Ari over WiFi, and initial setup needs a computer. Laptops with Chrome can use Bluetooth instead once each Ari has been updated by USB cable. Ari can only join a 2.4 GHz network, so let ICT know that first. Ask them to test one robot on the school network before you buy or hand out the class set.', 1],
+  ['CoDrone EDU', 'The maker lists this drone for ages 12 and up, and most Year 5 and 6 students are younger than that. Agree on whether your students will fly it and who approves flying at each campus. Check the current CASA rules as well. Nothing leaves the ground until that is in writing. Crews also need a laptop or Chromebook to code it, because iPads will not work.', 1],
   ['Tale-Bot Pro', 'The maker\'s guide says one step is 10 cm and one turn is a quarter turn, so check that your mats have 10 cm squares. Tale-Bot turns itself off after an hour without use, and it will not run while it is charging.'],
   ['BOLT', 'Sphero now sells BOLT+ in place of the original. Both suit this sequence, but the charging cases are different, so do not mix them.'],
-  ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, agree on who has them when before the year starts.']
+  ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, agree before the year starts on who has them and when.']
 ];
 
 const AC = {
@@ -1207,65 +1207,65 @@ const PLANS = {
   { need: ['Masking tape, to mark a grid of squares on the floor for each group', 'Arrow cards: forward, turn left, turn right', 'A soft toy or star for each group'],
     steps: [
       [5, 'Robot on the loose', `You are the robot. Let the class steer you to the door with any words they like, and get stuck on purpose when the words are vague.`, `I am a robot. How do I get to the door?`],
-      [10, 'Three words only', `Show the three arrow cards and stand up together. Say each word and do it. Forward is one square. A turn stays on the spot. Repeat until nobody takes a step when they turn.`, `Forward. Turn left. Turn right.`],
-      [15, 'Drive your friend', `In threes, on taped squares. One child is the robot, one gives the words or holds up the arrow cards, and one watches for mistakes. Swap after every trip. If walking is hard for a child, they can move the toy or star along the squares.`, `Drive your friend to the star.`],
+      [10, 'Three words only', `Show the three arrow cards and stand up together. Say each word and act it out: forward is one square, and a turn stays on the spot. Repeat until nobody takes a step when they turn.`, `Forward. Turn left. Turn right.`],
+      [15, 'Drive your friend', `Children work in threes on taped squares. One is the robot, one says the words or holds up the arrow cards, and one watches for mistakes. Swap roles after each trip. If walking is difficult for a child, they can move the toy or star along the squares.`, `Drive your friend to the star.`],
       [10, 'The missing word', `Read out a path with one instruction left out. Let the robot end up in the wrong place, then ask where the missing word goes.`, `Oh no! What did we forget?`],
-      [5, 'Where does it stop?', `Sit down together. One child says three words. Everyone points to the square where the robot would end up. Repeat with a new child.`, `Say three words. Where does the robot stop?`]],
+      [5, 'Where does it stop?', `Sit down together. One child says three words, and everyone points to the square where the robot would end up. Repeat with a new child.`, `Say three words. Where does the robot stop?`]],
     ask: `What did the robot do that you did not mean?`,
     stuck: `Walk beside the child and say each word together.`, more: `Give the whole path first, then let the robot walk it from memory.` },
   { need: ['One charged Tale-Bot for each group of three', 'A mat with 10 cm squares for each group', 'Paper and crayons'],
     steps: [
-      [5, 'Look, do not press', `Sit in a circle with one Tale-Bot in the middle. Ask what they notice and what each button might do. Find the eyes, which show the way it is facing.`, `What do you notice? Where are its eyes?`],
-      [5, 'Clear, press, go', `Do it once and say it out loud: hold clear, press one button, go. Clear is the white button with a cross. Hold it for more than a second, because a quick press only takes away the last move. Have the class chant it back to you.`, `Hold clear. Press. Go!`],
-      [20, 'Button detectives', `Groups test one button at a time and draw what happened. Start with the four coloured arrows, then the dancer. Stop halfway and ask one group to show something that surprised them.`, `Press one button. What does it do? Draw it.`],
-      [10, 'Make a button wall', `Stick the drawings up, button by button. Green goes forward, red goes back, yellow turns left and blue turns right. The dancer does a dance. If two groups disagree, run that button again while everyone watches.`, `What does each button do?`],
-      [5, 'Guess the button', `Press one button in secret, then go. Children call out which one it was.`, `Which button did I press?`]],
+      [5, 'Look, do not press', `Sit in a circle with one Tale-Bot in the middle. Ask what the children notice and what each button might do. Find the eyes, which show which way it is facing.`, `What do you notice? Where are its eyes?`],
+      [5, 'Clear, press, go', `Demonstrate once, saying the steps aloud: hold clear, press one button, go. Clear is the white button with a cross; hold it for more than a second, because a quick press only removes the last move. Have the class chant the steps back to you.`, `Hold clear. Press. Go!`],
+      [20, 'Button detectives', `Groups test one button at a time and draw what happens. Start with the four coloured arrows, then the dancer. Stop halfway and ask one group to share something that surprised them.`, `Press one button. What does it do? Draw it.`],
+      [10, 'Make a button wall', `Stick the drawings up, button by button. Green goes forward, red goes back, yellow turns left and blue turns right. The dancer makes Tale-Bot dance. If two groups disagree, test that button again while everyone watches.`, `What does each button do?`],
+      [5, 'Guess the button', `Press one button in secret, then press go. Children call out which one it was.`, `Which button did I press?`]],
     ask: `How do you know that is what the button does?`,
-    stuck: `Cover the other buttons with your hand and test only forward and back.`, more: `Press forward, then the green loop button twice, then go. What does the loop do? (It runs the code twice.)` },
+    stuck: `Cover the other buttons with your hand and test only forward and back.`, more: `Press forward, then the green loop button twice, then press go. What does the loop do? (It runs the code twice.)` },
   { need: ['Charged Tale-Bots and mats', 'A set of arrow cards for each group', 'A small toy to drive to'],
     steps: [
-      [5, 'Read my cards', `Lay three arrow cards on the floor. The class reads them aloud, then one child walks them.`, `Read the cards. Walk the cards.`],
+      [5, 'Read my cards', `Lay three arrow cards on the floor. The class reads them aloud, then one child walks the path.`, `Read the cards. Walk the cards.`],
       [5, 'Cards, finger, buttons', `Put a toy two squares ahead of Tale-Bot. Lay the cards, trace the path with a finger, then press the same moves in the same order.`, `Cards. Finger. Buttons. Go!`],
-      [20, 'Plan it, then press it', `Groups choose a square, lay two or three cards and trace the path. The reader reads, the presser presses and the watcher checks. Swap jobs every run.`, `Make a plan with cards. Then press it.`],
+      [20, 'Plan it, then press it', `Groups choose a square, lay two or three cards and trace the path. The reader reads aloud, the presser enters the moves and the watcher checks. Swap roles each run.`, `Make a plan with cards. Then press it.`],
       [10, 'Stop and point', `Freeze the room. Two groups show their cards, and everyone points to where Tale-Bot will stop before it moves.`, `Where will it stop? Point to the square.`],
-      [5, 'Pack up in order', `Give three packing-up jobs. Ask what would happen if you did them in a different order.`, `First. Next. Last.`]],
+      [5, 'Pack up in order', `Give three packing-up jobs and ask what would happen if they were done in a different order.`, `First. Next. Last.`]],
     ask: `How did the cards help you?`,
-    stuck: `Use only forward cards until the presses match the cards.`, more: `Find a second set of cards that reaches the same square.` },
+    stuck: `Use only forward cards until the button presses match the cards.`, more: `Find a second set of cards that reaches the same square.` },
   { need: ['Charged Tale-Bots, mats and arrow cards', 'A sticky dot beside each robot\'s left side', 'The taped squares from lesson 1', 'A small toy for each group'],
     steps: [
-      [5, 'Stand and turn', `Everyone stands in a square. Call "turn right" and look down. Nobody's feet should have left the square.`, `Turn! Are you still in your square?`],
-      [10, 'A turn is not a step', `Put Tale-Bot in front of the class. Predict what one turn will do, then run it. Add a forward and compare.`, `What will one turn do? What will forward do?`],
-      [15, 'Around the corner', `Groups put a toy around a corner and plan a path with one turn in it. They check the eyes before they choose left or right.`, `Go around the corner to the toy.`],
-      [10, 'Two turns', `Move the toy so the path needs two turns. Expect mistakes here. Ask groups to act the path out first.`, `Can you do it with two turns?`],
-      [5, 'Step or turn?', `Run one path slowly. Children put a thumb up for a step and hands on heads for a turn.`, `Step? Thumb up. Turn? Hands on head.`]],
+      [5, 'Stand and turn', `Everyone stands in a square. Call "turn right", then have them look down. Nobody's feet should leave the square.`, `Turn! Are you still in your square?`],
+      [10, 'A turn is not a step', `Put Tale-Bot in front of the class. Predict what one turn will do, then run it. Add a forward step and compare.`, `What will one turn do? What will forward do?`],
+      [15, 'Around the corner', `Groups put a toy around a corner and plan a path with one turn. They check Tale-Bot's eyes before choosing left or right.`, `Go around the corner to the toy.`],
+      [10, 'Two turns', `Move the toy so the path needs two turns. Expect mistakes here, so ask groups to act the path out first.`, `Can you do it with two turns?`],
+      [5, 'Step or turn?', `Run one path slowly. Children put a thumb up for a step and hands on their heads for a turn.`, `Step? Thumb up. Turn? Hands on head.`]],
     ask: `Which way is it facing now?`,
-    stuck: `Stand the child behind Tale-Bot so they share the same left and right.`, more: `Drive all the way around a toy and come back to the start. It takes at least eight forward cards, so share with another group.` },
-  { need: ['Charged Tale-Bots, mats and arrow cards', 'A path with one wrong card for each group', 'A picture of where each path should end'],
+    stuck: `Have the child stand behind Tale-Bot so they share the same left and right.`, more: `Drive all the way around a toy and come back to the start. It takes at least eight forward cards, so share with another group.` },
+  { need: ['Charged Tale-Bots, mats and arrow cards', 'For each group, a path with one wrong card', 'A picture of where each path should end'],
     steps: [
       [5, 'My silly mistake', `Lay a path with a wrong turn in it and run it proudly. Look puzzled. Let the class tell you what happened.`, `Uh oh. What went wrong?`],
-      [5, 'Find it, swap it', `Point to each card as you run it again. Stop at the first wrong move, swap that one card and run it once more. The small lights on top of Tale-Bot match the button colours, so children can check their moves against the cards before they press go.`, `Find it. Swap it. Try again.`],
-      [20, 'The fix-it team', `Each group gets a broken path and the picture of where it should end. They act it out, find the wrong card and swap it. When it works, they put the wrong card back and pass it to the next group.`, `One card is wrong. Can you find it?`],
-      [10, 'Make a tricky one', `Groups build a path, change one card in secret and swap with another group.`, `Hide one mistake for your friends.`],
+      [5, 'Find it, swap it', `Point to each card as you run the path again. Stop at the first wrong move, swap that one card and run it once more. The small lights on top of Tale-Bot match the button colours, so children can check their moves against the cards before they press go.`, `Find it. Swap it. Try again.`],
+      [20, 'The fix-it team', `Each group gets a broken path and the picture of where it should end. They act it out, find the wrong card and swap it. When it works, they put the wrong card back in and pass the path to the next group.`, `One card is wrong. Can you find it?`],
+      [10, 'Make a tricky one', `Groups build a path, change one card in secret and swap paths with another group.`, `Hide one mistake for your friends.`],
       [5, 'Good mistakes', `Ask who found a mistake and what helped them see it.`, `How did you find it?`]],
     ask: `Which move was the first one to go wrong?`,
     stuck: `Run one card at a time and hold clear in between.`, more: `Hide two mistakes in the same path.` },
-  { need: ['Charged Tale-Bots, mats and arrow cards', 'The button wall from lesson 2', 'A story the class knows by heart', 'Three pictures from it for each group, and a fourth for groups who are ready for more'],
+  { need: ['Charged Tale-Bots, mats and arrow cards', 'The button wall from lesson 2', 'A story the class knows by heart', 'Three pictures from the story for each group, and a fourth for groups ready for more'],
     steps: [
       [5, 'First, then, last', `Retell the story together with three actions, one for each part.`, `First, then, last. What happens?`],
-      [10, 'Plan the story', `Groups put their three pictures on the mat and lay cards to visit them in order. Hold the robots back until a path is ready.`, `Put the pictures down. Plan the path.`],
-      [15, 'Drive it and tell it', `Run it one picture at a time. As Tale-Bot arrives, the rest of the group tells that part of the story.`, `Drive to a picture. Tell that part.`],
+      [10, 'Plan the story', `Groups put their three pictures on the mat and lay cards to visit them in order. Hold each robot back until its group's path is ready.`, `Put the pictures down. Plan the path.`],
+      [15, 'Drive it and tell it', `Run the path one picture at a time. As Tale-Bot arrives, the rest of the group tells that part of the story.`, `Drive to a picture. Tell that part.`],
       [10, 'Story show', `Half the groups perform while the others watch, then swap. The audience says which picture comes next before the robot moves.`, `Which picture is next?`],
-      [5, 'Look what you know', `Go back to the button wall from lesson 2. Ask what they can do now that they could not do then.`, `What can you tell a robot to do?`]],
+      [5, 'Look what you know', `Go back to the button wall from lesson 2. Ask children what they can do now that they could not do then.`, `What can you tell a robot to do?`]],
     ask: `What if Tale-Bot went to the last picture first?`,
     stuck: `Use two pictures, close together.`, more: `Add a fourth picture, or drive the story backwards and hear how it changes.` }
 ],
 1: [
-  { need: ['Large colour cards: green, yellow, red, pink and blue, and a small set for each pair. Draw a different symbol on each colour for children who cannot tell the colours apart', 'A hall or playground', 'A big sheet of paper for the colour key'],
+  { need: ['Large colour cards (green, yellow, red, pink and blue), plus a small set for each pair. Draw a different symbol on each colour for children who cannot tell the colours apart', 'A hall or playground', 'A big sheet of paper for the colour key'],
     steps: [
       [5, 'Green means go', `Play with green, yellow and red only. Children walk, slow down and freeze.`, `Green, go. Yellow, slow. Red, stop.`],
-      [10, 'Add the turns', `Add pink for left and blue for right. Everyone starts by facing the same way. Call each colour as you hold it up, then stop calling it.`, `Pink turns left. Blue turns right.`],
-      [10, 'Read the colours', `In pairs, one child holds up cards and the other moves. Swap after five cards. If walking is hard for a child, they can show each move with their hands.`, `Watch the card. Do what it says.`],
-      [10, 'Change the rule', `Tell half the class, in secret, that green now means hop. Run it and let the confusion build. Then ask what went wrong.`, `Watch the card. Do what it says.`],
+      [10, 'Add the turns', `Add pink for left and blue for right. Everyone starts facing the same way. Call out the colours as you hold them up, then stop calling them out.`, `Pink turns left. Blue turns right.`],
+      [10, 'Read the colours', `In pairs, one child holds up cards and the other moves. Swap after five cards. If walking is difficult for a child, they can show each move with their hands.`, `Watch the card. Do what it says.`],
+      [10, 'Change the rule', `Secretly tell half the class that green now means hop. Run the game and let the confusion build, then ask what went wrong.`, `Watch the card. Do what it says.`],
       [10, 'Write the key', `Make a class colour key together. Agree that each colour means one thing, and have everyone sign it.`, `One colour. One job.`]],
     ask: `What happens if we do not agree on what a colour means?`,
     stuck: `Leave out the turns and play with three colours.`, more: `Let the child lead a group with a run of four cards.` },
@@ -1274,43 +1274,43 @@ const PLANS = {
       [5, 'A car that can see', `Turn Indi over and find the colour sensor. Ask what a car with no driver would need to know.`, `How does Indi know where to go?`],
       [5, 'Green first', `Start Indi on one green tile. It rolls straight ahead, then stops by itself if it does not reach another tile. Show how to stop it gently with a red tile.`, `Start on green. Watch it go.`],
       [20, 'One new colour', `Groups put down a green tile, then one new colour a little further along. They draw what Indi does before they try the next colour.`, `Try one new colour. What does Indi do?`],
-      [10, 'Check the key', `Fill in the class key together. If a colour gets two different answers, test it again in the middle of the room.`, `Do we all agree?`],
+      [10, 'Check the key', `Fill in the class key together. If groups give two different answers for a colour, test it again in the middle of the room.`, `Do we all agree?`],
       [5, 'Which colour?', `Describe something Indi did today and ask which colour it had just crossed.`, `Indi had a party. Which colour was it?`]],
     ask: `What did Indi do when it crossed that colour?`,
-    stuck: `Use only green and red until starting and stopping are sure.`, more: `Put the same colour down twice and describe what happens.` },
-  { need: ['Charged indis and tiles. A square needs four turn tiles of one colour, so groups may have to share', 'The class colour key', 'Masking tape to mark where Indi starts'],
+    stuck: `Use only green and red until starting and stopping are secure.`, more: `Put the same colour down twice and describe what happens.` },
+  { need: ['Charged Indis and tiles. A square needs four turn tiles of one colour, so groups may have to share', 'The class colour key', 'Masking tape to mark where Indi starts'],
     steps: [
       [5, 'You are the driver', `Children crouch behind a parked Indi and point the way it would turn on pink, then on blue.`, `You are the driver. Which way is left?`],
-      [10, 'One corner', `Build an L together with green, a gap, then blue. Predict where Indi will go and roll it. Move the blue tile further away and run it again.`, `Where will Indi go after blue?`],
+      [10, 'One corner', `Build an L together with green, a gap, then blue. Predict where Indi will go, then roll it. Move the blue tile further away and roll it again.`, `Where will Indi go after blue?`],
       [15, 'Make an L, then a square', `Groups build an L first, then try for a square. All four corners have to turn the same way.`, `Can you drive a square?`],
       [10, 'Spot the difference', `Visit one square that works and one that does not. Ask the class what is different before anyone fixes it.`, `One works. One does not. Why?`],
       [5, 'Pink or blue?', `Draw three corners. Children hold up the colour Indi would need at each one.`, `Pink or blue?`]],
     ask: `If you were sitting in the car, which hand is that?`,
     stuck: `Put a small sticker on Indi's left side.`, more: `Drive the square in the other direction. How many tiles have to change?` },
-  { need: ['Charged indis and tiles', 'A box or large cup to cover each Indi', 'Sticky notes'],
+  { need: ['Charged Indis and tiles', 'A box or large cup to cover each Indi', 'Sticky notes'],
     steps: [
       [5, 'Read it like a book', `Lay a short road and read it aloud together, one tile at a time: "Green go, blue right, purple celebrate."`, `Read the road out loud.`],
-      [10, 'Cover and guess', `Cover Indi. Each child puts a sticky note where they think it will finish. Lift the cover and roll.`, `Where will it finish? Stick your note there.`],
+      [10, 'Cover and guess', `Cover Indi. Each child puts a sticky note where they think it will finish. Lift the cover and roll Indi.`, `Where will it finish? Stick your note there.`],
       [15, 'Read it, guess it, roll it', `Groups build a road with at least two turns. They read it aloud and mark the finish before they roll.`, `Read it. Guess it. Roll it.`],
       [10, 'Swap roads', `Groups move to a new road and read it with no help from the builders.`, `Can you read their road?`],
       [5, 'Closer and closer', `Ask whose last guess was closer than their first, and what they did differently.`, `Did your guesses get better?`]],
     ask: `Which tile changed your mind?`,
-    stuck: `Move a finger along the road and stop at each tile.`, more: `Predict which way Indi will be facing when it stops, as well as where.` },
-  { need: ['Charged indis and tiles', 'A few spare tiles for each group to swap in'],
+    stuck: `Move a finger along the road and stop at each tile.`, more: `Predict where Indi will stop and which way it will be facing.` },
+  { need: ['Charged Indis and tiles', 'A few spare tiles for each group to swap in'],
     steps: [
-      [5, 'Spot my swap', `Lay a road. Everyone closes their eyes while you change one tile. Who can see it, and who can prove it?`, `Something changed. What was it?`],
-      [5, 'Go back to green', `Show how to check a road. Start from green, roll, and stop at the first surprise. That is the tile to look at.`, `Start at green. Stop at the first surprise.`],
-      [20, 'The mystery tile', `One child builds a road that works and runs it. The others look away while a tile is swapped, then roll the road, find the problem and fix it. Swap roles.`, `One tile is wrong. Find it. Fix it.`],
+      [5, 'Spot my swap', `Lay a road. Everyone closes their eyes while you change one tile. Ask who can spot the change and who can prove it.`, `Something changed. What was it?`],
+      [5, 'Go back to green', `Show how to check a road. Start from green, roll Indi and stop at the first surprise. That is the tile to look at.`, `Start at green. Stop at the first surprise.`],
+      [20, 'The mystery tile', `One child builds a road that works and runs it. The others look away while a tile is swapped, then roll Indi along it to find and fix the problem. Swap roles.`, `One tile is wrong. Find it. Fix it.`],
       [10, 'How did you find it?', `Share ways of finding the mistake. Listen for children who started at green, and for children who guessed.`, `How did you find it?`],
       [5, 'One tile only', `Show a road with a problem and ask for the single tile that would fix it.`, `Which one tile would you change?`]],
     ask: `Which tile was Indi on when it surprised you?`,
-    stuck: `Use a road with only three tiles.`, more: `Make two tiles trade places, so nothing is missing but the order is wrong.` },
-  { need: ['Charged indis and tiles', 'Pencils and a student sheet for each group, with a grid to draw on', 'Letters or pictures to deliver', 'Boxes or blocks for the buildings'],
+    stuck: `Use a road with only three tiles.`, more: `Swap the places of two tiles, so nothing is missing but the order is wrong.` },
+  { need: ['Charged Indis and tiles', 'Pencils and a student sheet for each group, with a grid to draw on', 'Letters or pictures to deliver', 'Boxes or blocks for the buildings'],
     steps: [
       [5, 'Who needs something?', `Decide who is waiting and what they need, such as a letter or a picture. Put a building at each end of the space.`, `Who are we helping?`],
-      [10, 'Draw the road', `Groups draw their road on grid paper: start on green, end on purple, at least two turns. Check the plan before you hand out tiles.`, `Green start. Two turns. Purple end.`],
+      [10, 'Draw the road', `Groups draw their road on grid paper: start on green, end on purple and include at least two turns. Check the plan before you hand out tiles.`, `Green start. Two turns. Purple end.`],
       [15, 'Build it and roll it', `Groups build from the drawing and test it. If it goes wrong, they change one tile and mark the change on the plan.`, `Build your road. Change one tile at a time.`],
-      [10, 'Read each other\'s roads', `Groups swap. The new group reads the road aloud, predicts the finish, then rolls it.`, `Read their road. Where does it go?`],
+      [10, 'Read each other\'s roads', `Groups swap. The new group reads the road aloud, predicts the finish and then rolls Indi.`, `Read their road. Where does it go?`],
       [5, 'Delivered', `Ask each group what they changed and why.`, `What did you change?`]],
     ask: `Could someone who has never met Indi read your road?`,
     stuck: `Build a road with one turn first, then draw what worked.`, more: `Go past two houses on the way to the last one.` }
@@ -1318,56 +1318,56 @@ const PLANS = {
 2: [
   { need: ['Masking tape, to mark two crossroads for each group', 'A coin and a student sheet for each group', 'Paper arrows to use as signs'],
     steps: [
-      [5, 'Which way?', `Walk up to a taped crossroad and stop. Ask which way to go. With no sign, one answer is as good as another.`, `No sign. Which way should I go?`],
-      [10, 'Toss for it', `Groups walk to the crossroad ten times and toss a coin each time: heads left, tails right. They tally every trip. If walking is hard for a child, tape a small crossroad on a table and trace it with a finger instead.`, `Heads left. Tails right. Keep a tally.`],
-      [10, 'Add a sign', `Give each group one arrow to put before the corner. They walk it ten more times and tally again.`, `Follow the sign. What does your tally say now?`],
+      [5, 'Which way?', `Walk up to a taped crossroads and stop. Ask which way to go. With no sign, one answer is as good as another.`, `No sign. Which way should I go?`],
+      [10, 'Toss for it', `Groups walk to the crossroads ten times and toss a coin each time: heads left, tails right. They tally every trip. If a child finds walking difficult, tape a small crossroads on a table for them to trace with a finger instead.`, `Heads left. Tails right. Keep a tally.`],
+      [10, 'Add a sign', `Give each group one arrow to put before the corner. They walk through ten more times and tally again.`, `Follow the sign. What does your tally say now?`],
       [15, 'Two crossroads', `Join two crossroads together and name the place at each end. Groups add signs that always lead to the library.`, `Can your signs always get us to the library?`],
-      [5, 'Chance or rule?', `Read out five things, such as rolling a dice or walking on the left in the corridor. Children vote.`, `Is it chance, or is it a rule?`]],
-    ask: `Who decided where you went, the coin or the sign?`,
-    stuck: `Use one crossroad and walk it together.`, more: `Write a sign with an if in it, such as "left if you are hungry".` },
+      [5, 'Chance or rule?', `Read out five examples, such as rolling a dice or walking on the left in the corridor. Children vote.`, `Is it chance, or is it a rule?`]],
+    ask: `Who decided where you went: the coin or the sign?`,
+    stuck: `Use one crossroads and walk it together.`, more: `Write a sign using "if", such as "left if you are hungry".` },
   { need: ['One charged Ari for each pair', 'Ozobot markers and white matte paper', 'A sample line 5 mm thick for each pair'],
     steps: [
-      [5, 'Watch it go', `Open Color Codes on Ari, under Computer Science. Put it on one good line and let it run. Ask how it might be staying on.`, `How does Ari stay on the line?`],
-      [5, 'What should we test?', `List the lines worth testing: thick, thin, curvy, a sharp corner, a gap. Children predict which ones will work.`, `Which lines can Ari read?`],
-      [20, 'Line lab', `Pairs draw and test one kind of line at a time. They sort them into works, sometimes works and does not work.`, `Draw one line. Test it. Sort it.`],
+      [5, 'Watch it go', `Open Color Codes on Ari, under Computer Science. Put Ari on one good line and let it run. Ask how it might be staying on the line.`, `How does Ari stay on the line?`],
+      [5, 'What should we test?', `List the lines worth testing: thick, thin, curvy, a sharp corner and a gap. Children predict which ones will work.`, `Which lines can Ari read?`],
+      [20, 'Line lab', `Pairs draw and test one kind of line at a time, sorting the lines into "works", "sometimes works" and "does not work".`, `Draw one line. Test it. Sort it.`],
       [10, 'Make the poster', `Each pair adds one line to the class poster and finishes a sentence: "Ari can read" or "Ari cannot read".`, `Ari can read... Ari cannot read...`],
       [5, 'Fix my line', `Show a line with three problems and ask what to fix first.`, `What is wrong with my line?`]],
     ask: `How do you know it was the line, and not Ari?`,
     stuck: `Trace over the sample line until the thickness feels right.`, more: `Find the smallest gap that stops Ari.` },
   { need: ['Charged Aris, markers and paper', 'The Ozobot colour code chart', 'A timer and a student sheet for each pair'],
     steps: [
-      [5, 'Creep, walk, run', `Children move along a line as you hold up slow, cruise and fast.`, `Slow. Cruise. Fast.`],
-      [10, 'How to draw a code', `Draw a straight line with one code on it. Leave a gap in the black line and fill it with the small squares, touching and in the right order. Ari cannot read colours drawn over black. Run it.`, `Small squares. Touching. In the right order.`],
-      [15, 'Time the trip', `Pairs draw three lines of the same length, put a different speed code at the same spot on each and time them.`, `Same length. Different speed. Time each one.`],
+      [5, 'Creep, walk, run', `Children move along a line as you hold up "slow", "cruise" and "fast".`, `Slow. Cruise. Fast.`],
+      [10, 'How to draw a code', `Draw a straight line with one code on it. Leave a gap in the black line and fill it with the small squares, touching and in the right order. Ari cannot read colours drawn over black. Then run Ari along the line.`, `Small squares. Touching. In the right order.`],
+      [15, 'Time the trip', `Pairs draw three lines of the same length, put a different speed code at the same spot on each, then time each trip.`, `Same length. Different speed. Time each one.`],
       [10, 'What did the code change?', `Put the times on the board. Ask what changed and what stayed the same. If one looks strange, run it again.`, `What changed? What stayed the same?`],
       [5, 'The backwards code', `Draw a code the wrong way around and ask what Ari will read.`, `Does the order matter?`]],
     ask: `What did you keep the same so that it was fair?`,
-    stuck: `Rule the small boxes for them, so they only have to colour.`, more: `Use two codes on one line, so Ari slows down for a crossing and then speeds up.` },
-  { need: ['Charged Aris, markers and the colour code chart', 'Two copies of the same junction for each pair: one with an unbroken line, and one with a gap at least 2.5 cm before the corner for the code', 'A student sheet for each pair, to tally the trips'],
+    stuck: `Rule the small boxes so children only have to colour them.`, more: `Use two codes on one line so Ari slows down for a crossing and then speeds up.` },
+  { need: ['Charged Aris, markers and the colour code chart', 'Two copies of the same junction for each pair: one with an unbroken line and one with a gap for the code, at least 2.5 cm before the corner', 'A student sheet for each pair, to tally the trips'],
     steps: [
       [5, 'Predict ten', `Show a junction with no code. Each pair writes down how many times out of ten Ari will go left.`, `Ten trips. How many will go left?`],
       [15, 'Let Ari guess', `Pairs run Ari through ten times and tally each trip. Add all the tallies together on the board.`, `No code. Ten trips. Keep a tally.`],
-      [10, 'Now you choose', `Move to the junction with the gap and fill the gap with a direction code. Run ten more and tally again.`, `Add a code. What happens now?`],
+      [10, 'Now you choose', `Move to the junction with the gap and fill it with a direction code. Run ten more trips and tally again.`, `Add a code. What happens now?`],
       [10, 'Compare', `Put the two tallies side by side. Ask who made the choice each time.`, `Who made the choice?`],
       [5, 'Say the rule', `Children finish the sentence "At this corner, Ari will", and explain how they can be sure.`, `At this corner, Ari will...`]],
     ask: `Is Ari choosing, or is it chance?`,
     stuck: `Do five runs together and share one tally.`, more: `Draw two junctions in a row and list every place Ari could end up.` },
   { need: ['Charged Aris, markers and the colour code chart', 'Large paper', 'A map of your own with one mistake in it', 'A student sheet for each pair, to check the line, the code and the plan'],
     steps: [
-      [5, 'Three places to look', `Show a map that fails. Check it in order. Is the line thick enough? Is the code clear? Is the plan right?`, `Check the line, then the code, then the plan.`],
-      [10, 'Draw a map', `Pairs draw a quick map with two junctions, a direction code before each one and a place at each end. They write on the back where Ari should finish.`, `Two corners. Where will Ari finish?`],
-      [15, 'Swap and check', `Pairs swap maps, predict the route, then run it. They write one note to the makers: line, code or plan.`, `Where will Ari go? Run it and see.`],
+      [5, 'Three places to look', `Show a map that fails. Check it in order: Is the line thick enough? Is the code clear? Is the plan right?`, `Check the line, then the code, then the plan.`],
+      [10, 'Draw a map', `Pairs draw a quick map with two junctions, a direction code before each one and a place at each end. On the back, they write where Ari should finish.`, `Two corners. Where will Ari finish?`],
+      [15, 'Swap and check', `Pairs swap maps, predict the route, then run Ari. They write one note to the makers: line, code or plan.`, `Where will Ari go? Run it and see.`],
       [10, 'Fix it together', `The two pairs sit together and fix one thing at a time until each map does what it should.`, `Fix one thing. Test it again.`],
-      [5, 'What was it?', `Count how many problems were the line, the code or the plan. Which should we check first next time?`, `Was it the line, the code or the plan?`]],
+      [5, 'What was it?', `Count how many problems came from the line, the code or the plan. Ask which one to check first next time.`, `Was it the line, the code or the plan?`]],
     ask: `What have you ruled out?`,
     stuck: `Give them a map where only the line needs fixing.`, more: `Write a help card for someone who gets stuck next week.` },
   { need: ['Charged Aris and markers', 'Large paper, with spare sheets', 'The class poster and the code chart', 'A person to design for, such as a new student or a grandparent'],
     steps: [
-      [5, 'Meet the person', `Introduce the person and where they need to go. Ask what would make the trip easy or hard for them.`, `Who is this map for? What do they need?`],
-      [10, 'Sketch the route', `Pairs sketch in pencil with at least two junctions. They write a reason beside each choice.`, `Two corners. A reason for each one.`],
+      [5, 'Meet the person', `Introduce the person and say where they need to go. Ask what would make the trip easy or hard for them.`, `Who is this map for? What do they need?`],
+      [10, 'Sketch the route', `Pairs sketch a route in pencil with at least two junctions and write a reason beside each choice.`, `Two junctions. A reason for each one.`],
       [15, 'Draw it and test it', `Draw the lines first, with a gap for each code. Add the codes last, then test. Keep spare paper ready, because most pairs will need more than one try.`, `Lines first. Codes last. Then test it.`],
       [10, 'Explain every code', `Pairs show their map to another pair, who point to a code and ask why it is there.`, `Why did you put that code there?`],
-      [5, 'Would they like it?', `Ask what the person would thank them for, and what they might ask to change.`, `What would they say about your map?`]],
+      [5, 'Would they like it?', `Ask what the person would appreciate, and what they might ask to change.`, `What would they say about your map?`]],
     ask: `Why that way, and not the other way?`,
     stuck: `Finish the first junction with them, then let them do the second.`, more: `Add a speed code where the person would need to take care.` }
 ],
@@ -1375,53 +1375,53 @@ const PLANS = {
   { need: ['A clapping pattern or a song with a chorus', 'Strips of paper', 'Coloured pencils'],
     steps: [
       [5, 'Write down every clap', `Clap a short pattern four times. Children write down exactly what you did.`, `Write down every clap.`],
-      [10, 'Find the part that repeats', `Look at what they wrote. Circle the part that comes back and count how often.`, `Which part comes back? Circle it.`],
+      [10, 'Find the part that repeats', `Have them review what they wrote, circle the repeating part and count the repeats.`, `Which part comes back? Circle it.`],
       [15, 'Make it shorter', `Pairs take a chorus or pattern, find the repeat and rewrite it with "repeat 4 times". They count the lines before and after.`, `How short can you make it?`],
-      [10, 'Perform the code', `Swap with another pair and perform only what is written. If it goes wrong, fix the words, not the performers.`, `Do exactly what it says.`],
-      [5, 'What else repeats?', `Collect things that repeat, such as brushing teeth, running laps or the days of the week.`, `What else repeats?`]],
+      [10, 'Perform the code', `Pairs swap work with another pair and perform only what is written. If it goes wrong, fix the words, not the performers.`, `Do exactly what it says.`],
+      [5, 'What else repeats?', `Gather examples of things that repeat, such as brushing teeth, running laps or the days of the week.`, `What else repeats?`]],
     ask: `What goes inside the repeat, and what stays outside?`,
     stuck: `Write each line on a strip of paper and stack the ones that match.`, more: `Find a song with a repeat inside another repeat.` },
   { need: ['One Ari and one device for each pair, already connected', 'Ozobot Editor open', 'A marker line that ends in a T junction, with one turn code at least 2.5 cm before it'],
     steps: [
       [5, 'Remember this?', `Run Ari on the marker line. Ask what the code told it to do.`, `What is the code telling Ari?`],
       [10, 'First blocks', `Share your screen. Join two blocks, such as forward and turn, and run them. Match each block to the move it made.`, `Which block made that move?`],
-      [15, 'Say it in blocks', `Pairs make Ari do the same trip as the marker line, this time with blocks on a clear floor.`, `Make Ari do the same trip with blocks.`],
-      [10, 'Markers or blocks?', `Make two lists: what markers are good for, and what blocks are good for.`, `Markers or blocks? What is each one good at?`],
+      [15, 'Say it in blocks', `Pairs code Ari to follow the same route as the marker line, this time using blocks on a clear floor.`, `Make Ari do the same trip with blocks.`],
+      [10, 'Markers or blocks?', `Make two lists: when markers work best and when blocks work best.`, `Markers or blocks? What is each one good at?`],
       [5, 'Explain a block', `The child who had the device explains one block to the child who had the plan.`, `Explain one block to your partner.`]],
     ask: `What can you say in blocks that you could not draw?`,
-    stuck: `Run a single block before adding the next one.`, more: `Change one number and predict where Ari will finish before running it.` },
+    stuck: `Run a single block before adding the next one.`, more: `Change one number and predict where Ari will finish before running the code.` },
   { need: ['Charged Aris and connected devices', 'A clear floor or large sheets of paper', 'A student sheet for each pair, or the same table on the board'],
     steps: [
-      [5, 'Walk a square', `One child walks a square while the class calls each move. Write down all eight instructions.`, `What are the moves in a square?`],
+      [5, 'Walk a square', `One child walks a square while the class calls out each move. Write down all eight instructions.`, `What are the moves in a square?`],
       [10, 'The long way', `Pairs code the square with every block written out, then run it.`, `Code a square. Write out every block.`],
-      [15, 'The short way', `Ask which two blocks keep coming back. Put them inside a repeat and run it again. Then try a triangle and a hexagon.`, `Can you do it with three blocks?`],
+      [15, 'The short way', `Ask which two blocks repeat. Have pairs put them inside a repeat block and run it again, then try a triangle and a hexagon.`, `Can you do it with three blocks?`],
       [10, 'What has to change?', `Fill in the table for each shape and look for a pattern. For every one of these shapes, the turns add up to 360.`, `A square is 4 turns of 90. What is a triangle?`],
       [5, 'Guess the shape', `Show a repeat with two numbers and ask what Ari will draw.`, `Repeat 6. Turn 60. What shape is it?`]],
     ask: `How do you know how many times to repeat?`,
     stuck: `Set the turn for them, and let them find the number of repeats.`, more: `Try a five-pointed star. Start with a turn of 144. Its turns add up to 720, because Ari spins around twice.` },
   { need: ['Charged Aris and connected devices', 'A big, light-coloured box for each pair', 'A clear floor'],
     steps: [
-      [5, 'If I clap', `Play a game: if I clap, sit down, otherwise stay standing. Then children make up a rule of their own.`, `If I clap, sit. Otherwise, stand.`],
+      [5, 'If I clap', `Play a game: "If I clap, sit down. Otherwise, stay standing." Then children make up a rule of their own.`, `If I clap, sit. Otherwise, stand.`],
       [10, 'What does Ari notice?', `Move a box slowly towards the front of Ari and watch for the moment it notices. Try it from the side too.`, `When does Ari notice the box?`],
-      [15, 'Stop or go', `Pairs build one if. If something is close, stop and flash. Otherwise, drive. They test it with the box there and with the box gone.`, `Box there? Stop and flash. No box? Drive.`],
+      [15, 'Stop or go', `Pairs build one if block that tells Ari to stop and flash if something is close, and otherwise to drive. They test it with and without the box.`, `Box there? Stop and flash. No box? Drive.`],
       [10, 'Which part ran?', `Run a few programs in front of everyone. Children point to the part of the code that is running.`, `Point to the part that ran.`],
-      [5, 'Finish the rule', `Say the first half of a rule and have children finish it. Before they pack up, pairs save their code with Download or Share. They need it next lesson.`, `If it is raining, then...`]],
+      [5, 'Finish the rule', `Say the first half of a rule and have children finish it. Before they pack up, pairs save their code with Download or Share. They will need it next lesson.`, `If it is raining, then...`]],
     ask: `What does Ari do when the answer is no?`,
     stuck: `Write the rule on paper with if, then and otherwise before touching the device.`, more: `Choose a different distance and explain why it works better.` },
   { need: ['The code each pair saved last lesson', 'Charged Aris and connected devices', 'A box for each pair, plus a toy car and a block'],
     steps: [
-      [5, 'One quick look', `Look at a clear desk, then push a toy car along it by a fixed plan: forward five times. A child slides a block in front after the second push. Keep to the plan and let it bump.`, `What went wrong?`],
+      [5, 'One quick look', `Look at a clear desk, then push a toy car following a fixed plan: forward five times. After the second push, a child slides a block in its path. Keep to the plan and let it bump the block.`, `What went wrong?`],
       [10, 'Check once', `Run last lesson's code, but add the box after Ari has started. It has already done its only check, so it keeps going.`, `Why did Ari not stop?`],
       [15, 'Check every time', `Pairs drag the if block into the repeat block, with a short drive each time around. They test it with the box in three different places.`, `Put the check inside the repeat.`],
-      [10, 'Inside or outside?', `Move the if outside the loop and run both versions. Pairs explain the difference to another pair.`, `Inside or outside? What changes?`],
-      [5, 'Always checking', `Think of things that keep checking, such as a smoke alarm, an automatic door or a lifeguard. Save the code again for next lesson.`, `What keeps checking all day?`]],
+      [10, 'Inside or outside?', `Move the if block outside the loop and run both versions. Pairs explain the difference to another pair.`, `Inside or outside? What changes?`],
+      [5, 'Always checking', `Discuss things that keep checking, such as a smoke alarm, an automatic door or a lifeguard. Save the code again for next lesson.`, `What keeps checking all day?`]],
     ask: `Where in the code does it check again?`,
     stuck: `Put a finger on the code and move it around the loop together.`, more: `Make Ari turn away from the box and carry on.` },
-  { need: ['The code each pair saved last lesson', 'Charged Aris and connected devices', 'A real place, such as a corner of the library', 'Boxes for surprise objects', 'A student sheet for each pair, to plan the job'],
+  { need: ['The code each pair saved last lesson', 'Charged Aris and connected devices', 'A real place, such as a corner of the library', 'Boxes for surprise objects', 'A student sheet for each pair to plan the job'],
     steps: [
-      [5, 'Who needs a helper?', `Visit the place or look at a photo of it. What job comes around again and again?`, `What job needs doing again and again?`],
-      [10, 'Plan it', `Pairs write what repeats, what Ari should look out for and what it should do then.`, `What repeats? What should it look out for?`],
-      [15, 'Code it and test it', `Pairs code the patrol. Then put a surprise object in the way and see whether Ari copes.`, `Can Ari cope with a surprise?`],
+      [5, 'Who needs a helper?', `Visit the place or look at a photo of it. Ask which job needs doing repeatedly.`, `What job needs doing again and again?`],
+      [10, 'Plan it', `Pairs write what repeats, what Ari should look out for and what it should do in response.`, `What repeats? What should it look out for?`],
+      [15, 'Code it and test it', `Pairs code the patrol. Then put a surprise object in the way to test how Ari responds.`, `Can Ari cope with a surprise?`],
       [10, 'Show the job', `Pairs run their patrol for another pair, who put the object somewhere new.`, `Show us your helper at work.`],
       [5, 'Would you trust it?', `Ask what a person would still need to do, and why.`, `What still needs a person?`]],
     ask: `What if something gets in the way twice?`,
@@ -1440,114 +1440,114 @@ const PLANS = {
   { need: ['One charged BOLT and one device for each group, already connected', 'Carpet or a mat, with books for walls', 'Masking tape to mark each stop'],
     steps: [
       [5, 'Which way is forward?', `Put BOLT on the floor and ask which side is the front. Nobody can tell, which is why it has to be aimed.`, `Which way is forward for a ball?`],
-      [10, 'Aim it', `Show how to aim. Stand behind BOLT, choose Aim in the app and turn BOLT until its blue tail light faces you. Now its forward is your forward. Each group does it twice.`, `Aim first. Every time.`],
-      [15, 'Three numbers', `Groups run one roll: a heading, a speed and two seconds. They mark the stop with tape and write the three numbers on it.`, `Heading. Speed. Time. Where does it stop?`],
+      [10, 'Aim it', `Show how to aim: stand behind BOLT, choose Aim in the app and turn BOLT until its blue tail light faces you, so its forward is your forward. Each group does it twice.`, `Aim first. Every time.`],
+      [15, 'Three numbers', `Groups run one roll: a heading, a speed and a time of two seconds. They mark the stop with tape and write the three numbers on it.`, `Heading. Speed. Time. Where does it stop?`],
       [10, 'What does yours control?', `Give each group one of the three numbers. They change it, then show the class what it controls.`, `What does your number control?`],
       [5, 'Read the roll', `Write one roll on the board. Students point to where BOLT would go.`, `Heading 90. Speed 60. 2 seconds. Point!`]],
     ask: `What will happen if you forget to aim?`,
     stuck: `Keep the heading at 0 and change only the speed.`, more: `Add a second roll that brings BOLT home.` },
-  { need: ['Charged BOLTs and devices', 'Tape measures and masking tape', 'A student sheet for each group, with a table and a graph to fill in'],
+  { need: ['Charged BOLTs and devices', 'Tape measures and masking tape', 'A student sheet for each group, with a table and a graph to complete'],
     steps: [
       [5, 'A terrible test', `Change the speed, the time and the surface all at once, then say you know which one mattered. Let the class object.`, `What is wrong with my test?`],
-      [5, 'What stays the same?', `Agree on it as a class: same speed, same heading, same start. Only the time changes. Choose a slow speed so four seconds still fits in the room.`, `Change the time. Keep the rest the same.`],
-      [20, 'Roll and record', `Groups roll for 1, 2, 3 and 4 seconds. They measure each one and write it down straight away. Swap jobs after every roll.`, `Roll for 1, 2, 3 and 4 seconds. Measure each one.`],
+      [5, 'What stays the same?', `Agree as a class to keep the speed, heading and start the same and change only the time. Choose a slow speed so a roll of four seconds still fits in the room.`, `Change the time. Keep the rest the same.`],
+      [20, 'Roll and record', `Groups roll for 1, 2, 3 and 4 seconds, measuring each distance and recording it straight away. Students swap jobs after every roll.`, `Roll for 1, 2, 3 and 4 seconds. Measure each one.`],
       [10, 'Draw the graph', `Put time along the bottom and distance up the side. Look at the shape before reading any numbers.`, `Time along the bottom. Distance up the side.`],
-      [5, 'What does it say?', `Ask for one sentence that uses the graph as its reason.`, `When the time goes up, the distance...`]],
+      [5, 'What does it say?', `Ask for one sentence that uses the graph as evidence.`, `When the time goes up, the distance...`]],
     ask: `How would you know if you had changed two things?`,
-    stuck: `Mark each stop with tape and compare them by eye before measuring.`, more: `Use the graph to predict 5 seconds without rolling it.` },
+    stuck: `Mark each stop with tape and compare them by eye before measuring.`, more: `Use the graph to predict how far BOLT travels in 5 seconds, without rolling it.` },
   { need: ['Charged BOLTs and devices', 'Tape measures and masking tape', 'A student sheet for each group'],
     steps: [
-      [5, 'Same spot?', `Roll once and mark where it stops. Ask where the same code will stop next time, and mark a few guesses with tape.`, `Same code again. Same spot?`],
-      [15, 'Three trials', `Groups run the same code three times and measure each one. They write down all three, including the odd one.`, `Run it three times. Write down all three.`],
+      [5, 'Same spot?', `Roll once and mark where BOLT stops. Ask where the same code will stop it next time, and mark a few guesses with tape.`, `Same code again. Same spot?`],
+      [15, 'Three trials', `Groups run the same code three times, measuring each distance and recording all three results, including any odd one.`, `Run it three times. Write down all three.`],
       [10, 'Find the average', `Add the three results and divide by three. Ask what the average tells you that one roll does not.`, `Add them up. Divide by three.`],
-      [10, 'Why do they differ?', `List what might make a difference: the aim, the carpet, the battery, the tape measure. Choose one to keep steadier and try again.`, `Why were they different?`],
+      [10, 'Why do they differ?', `List what might cause the difference: the aim, the carpet, the battery or the tape measure. Choose one to keep more consistent and try again.`, `Why were they different?`],
       [5, 'Which would you trust?', `Show two sets of three results, one close together and one spread out. Ask which they trust more, and why.`, `Which results would you trust?`]],
     ask: `What would you say to someone who left out the odd one?`,
     stuck: `Use a calculator for the average, and spend the time discussing why the results differ.`, more: `Find the gap between your highest and lowest roll. Can you shrink it?` },
   { need: ['The graphs from lesson 3', 'Charged BOLTs and devices', 'Tape targets, tape measures and a student sheet for each group'],
     steps: [
       [5, 'Read the graph', `Point to a distance that nobody tested and ask how many seconds would get there.`, `How many seconds for 150 cm?`],
-      [5, 'Across, then down', `Show the method. Go across from the distance, then down to the time. Write the number before you roll.`, `Across. Down. Write it. Roll it.`],
-      [20, 'Two attempts', `Call out a new distance. Each group uses its graph to choose a time and gets two attempts. They record where each roll stopped, then work out how far it missed by.`, `New distance. You get two rolls.`],
-      [10, 'Improve the graph', `Compare misses. Groups add the new points to their graph and see whether the line shifts.`, `How close did you get?`],
-      [5, 'One last call', `Give a final distance. Every group commits to a time, then you roll one of them together.`, `Final prediction. How many seconds?`]],
+      [5, 'Across, then down', `Show the method: go across from the distance, then down to the time, and write the number before rolling.`, `Across. Down. Write it. Roll it.`],
+      [20, 'Two attempts', `Call out a new distance. Each group uses its graph to choose a time and gets two attempts, then records where each roll stopped and works out how far it missed by.`, `New distance. You get two rolls.`],
+      [10, 'Improve the graph', `Compare the misses. Groups add the new points to their graph and see whether the line shifts.`, `How close did you get?`],
+      [5, 'One last call', `Give a final distance. Every group commits to a time, then you test one group's time together.`, `Final prediction. How many seconds?`]],
     ask: `What in your graph makes you say that?`,
     stuck: `Choose a distance close to one they have already tested.`, more: `Hit the same distance at a different speed.` },
-  { need: ['Charged BOLTs and devices', 'A floor map with someone to rescue and two obstacles', 'Tape measures, and the graphs from lessons 3 and 5', 'A student sheet for each group, to plan the three legs'],
+  { need: ['Charged BOLTs and devices', 'A floor map with someone to rescue and two obstacles', 'Tape measures and the graphs from lessons 3 and 5', 'A student sheet for each group to plan the three legs'],
     steps: [
       [5, 'Someone is stuck', `Show the map and the problem. Ask how BOLT could reach them in three rolls.`, `Can we reach them in three rolls?`],
-      [10, 'Plan three legs', `Groups measure each leg and work out its heading from the map. They choose the speed and time from their graphs. Every number gets a reason.`, `Three legs. A reason for every number.`],
+      [10, 'Plan three legs', `Groups measure each leg and work out its heading from the map, then choose the speed and time from their graphs. Every number needs a reason.`, `Three legs. A reason for every number.`],
       [15, 'One leg at a time', `Run leg one until it works, then add leg two. Change one value at a time.`, `Get leg one right first.`],
       [10, 'Rescue run', `Each group makes one final run while the recorder reads the reasons aloud.`, `Final run. Tell us your reasons.`],
       [5, 'An honest finish', `Ask which number they trust most, and which one they would test again.`, `Which number would you test again?`]],
     ask: `Where did that number come from?`,
-    stuck: `Start with two legs.`, more: `Do it in less time without losing accuracy.` }
+    stuck: `Start with two legs.`, more: `Run it in less time without losing accuracy.` }
 ],
 5: [
   { need: ['About 20 picture cards for each group', 'Room to sort cards into two piles'],
     steps: [
-      [5, 'Yes or no', `Sort cards into yes and no by a secret rule. Students can call out guesses, but you only ever answer by sorting another card.`, `Which pile does this one go in?`],
-      [15, 'Make a secret rule', `Groups choose a rule, sort ten cards and swap. The other group works out the rule from the examples alone.`, `What rule explains these piles?`],
+      [5, 'Yes or no', `Sort cards into yes and no piles using a secret rule. Students can call out guesses, but you only ever answer by sorting another card.`, `Which pile does this one go in?`],
+      [15, 'Make a secret rule', `Groups choose a rule, sort ten cards and swap piles. The other group works out the rule from the examples alone.`, `What rule explains these piles?`],
       [10, 'Unfair examples', `Now sort so that two rules would fit. For example, every yes is both red and round, and every no is neither. Ask how anyone could tell which rule is right.`, `Is it red? Or is it round? How can we tell?`],
       [10, 'The card that helps', `Groups choose one extra example that would settle it.`, `Which one card would settle it?`],
-      [5, 'Learning from examples', `Explain that some computer programs learn this way. They get examples, and nobody tells them the rule.`, `It only knows what it has seen.`]],
+      [5, 'Learning from examples', `Explain that some computer programs learn this way: they are given examples without being told the rule.`, `It only knows what it has seen.`]],
     ask: `Could a different rule fit the same examples?`,
     stuck: `Use a rule you can see straight away, such as legs or no legs.`, more: `Find the smallest set of examples that still gives the rule away.` },
-  { need: ['The model each group trained in Copy That, on the same device. LEGO saves projects on the device, so open one the day before to check it still works', 'A student sheet for each group, to record ten tests', 'A few volunteers who were not in the examples'],
+  { need: ['Each group\'s Copy That model, on the device used to train it. LEGO saves projects on the device, so open one the day before to check it still works', 'A student sheet for each group, to record ten tests', 'A few volunteers not included in the examples'],
     steps: [
-      [5, 'Try to fool it', `Take one group's model and show it something silly. It will still give an answer.`, `Can we fool it?`],
-      [15, 'Test it properly', `Groups test with new people, odd angles and different light, ten tries in all. Every result goes in the table.`, `New people. New angles. Write down every result.`],
+      [5, 'Try to fool it', `Take one group's model and show it something unrelated. It will still give an answer.`, `Can we fool it?`],
+      [15, 'Test it properly', `Groups run ten tests in total with new people, unusual angles and different lighting. Every result goes in the table.`, `Try new people and angles. Write down every result.`],
       [5, 'Look for a pattern', `Stop and read the tables. Do the mistakes have something in common?`, `What do the mistakes have in common?`],
       [15, 'Add what was missing', `Groups add the kind of example that was missing, train again and repeat the same ten tests. The new examples must not be the tests themselves. Training on those makes the second score look better than it should.`, `Add what was missing, but not your test examples. Test it again.`],
-      [5, 'Who was left out?', `Ask what could happen if a model like this was used on people who were missing from the examples. Then ask who could not do the pose at all, and what they could use instead, such as a button.`, `Who did we forget to show it?`]],
+      [5, 'Who was left out?', `Ask what could happen if a model like this were used on people left out of the examples. Then ask who could not do the pose at all, and what they could use instead, such as a button.`, `Who did we forget to show it?`]],
     ask: `What kind of example have we never shown it?`,
     stuck: `Change one thing only, such as the light or the person.`, more: `Make the test harder, and predict the new score first.` },
   { need: ['Paper and sticky notes', 'Someone at school who could use a helper', 'Kits, if there is time to build'],
     steps: [
-      [5, 'Three machines', `A light switch, a spam filter and a lift. Which ones follow a rule, and which one learned from examples?`, `Light switch. Spam filter. Lift. Rule or examples?`],
+      [5, 'Three machines', `Compare a light switch, a spam filter and a lift. Which ones follow a rule, and which one learned from examples?`, `Light switch, spam filter and lift: rule or examples?`],
       [10, 'Choose someone to help', `Groups choose a person at school and list the jobs their helper would do.`, `Who are you helping? What are the jobs?`],
-      [15, 'Rule, example or person', `Sort every job. Is it a rule we write, something learned from examples, or something a person should check? Ask groups to give reasons for the hard ones.`, `A rule, examples, or a person?`],
+      [15, 'Rule, example or person', `Sort every job. Is it a rule we write, something learned from examples, or something a person should check? Ask groups to give reasons for the hard ones.`, `A rule, examples or a person?`],
       [10, 'Defend it', `Groups present one easy choice and one hard one. The class asks what could go wrong.`, `Convince us.`],
       [5, 'Not for a machine', `Ask each group for one job they would never give to a model.`, `What should a person always decide?`]],
     ask: `What is the worst thing that happens if it gets this wrong?`,
     stuck: `Give them three jobs to sort: ring a bell at 9 am, recognise a wave, settle an argument.`, more: `Build the rule part, and act out the rest.` }
 ],
 6: [
-  { need: ['Someone with a real need to interview', 'A student sheet for each group, to write the brief', 'Something to write or record with'],
+  { need: ['Someone to interview about a real need', 'A student sheet for each group, to write the brief', 'Something to write or record with'],
     steps: [
       [5, 'A bad brief', `Write "Make it good and fast" on the board. Ask how anyone could check whether you had done it.`, `"Make it good and fast." How would you test that?`],
       [10, 'Ask better questions', `Practise questions that bring out a story, such as "Tell me about the last time that happened."`, `Ask for a story, not a yes or no.`],
-      [10, 'Interview', `Groups interview their person. One asks, one writes and one listens for numbers.`, `Listen for the problem.`],
+      [10, 'Interview', `Groups interview their chosen person. One asks, one writes and one listens for numbers.`, `Listen for the problem.`],
       [15, 'Put a number in it', `Groups write three things the machine must do, each with a number that can be checked.`, `What must it do? How well? How often?`],
       [5, 'Could it fail?', `Swap briefs. For each line, ask how you would know if the machine had failed.`, `How would you know if it failed?`]],
     ask: `How would you measure that?`,
-    stuck: `Start with "It must stop within" and let them finish the sentence.`, more: `Put the three lines in order, and say which one you would give up first.` },
+    stuck: `Start with "It must stop within" and let them finish the sentence.`, more: `Rank the three lines and say which one you would give up first.` },
   { need: ['Charged SPIKE Prime kits and devices, already connected', 'A line one metre long for each group', 'Tape measures and a student sheet for each group', 'One finished base with a loose wheel, for a group that gets stuck'],
     steps: [
       [5, 'Is it the code?', `Show or describe a robot that keeps driving off to one side. List every possible reason before anyone touches a laptop.`, `It will not drive straight. Why?`],
-      [20, 'Build the base', `Groups build a simple driving base with two wheels. If this is their first SPIKE build, give the build a lesson of its own.`, `Simple. Strong. Straight.`],
+      [20, 'Build the base', `Groups build a simple driving base with two wheels. If this is their first SPIKE build, allow a full lesson for it.`, `Simple, strong and straight.`],
       [10, 'Five runs', `Drive one metre, five times. Measure how far it drifts to the side each time.`, `One metre, five times. Measure the drift.`],
-      [10, 'Push it by hand', `Roll it by hand on a flat floor with an even push. If it still drifts, look for the problem in the build. Fix the build, run it again and share what helped.`, `Push it by hand. Does it still drift?`]],
+      [10, 'Push it by hand', `Roll it by hand on a flat floor with an even push. If it still drifts, check the build. Fix what is wrong, run the robot again and share what helped.`, `Push it by hand. Does it still drift?`]],
     ask: `Would any code fix that?`,
     stuck: `Give them a finished base with one loose wheel to find.`, more: `Add a load and see whether the drift changes.` },
   { need: ['Driving bases from last lesson, each with a distance sensor fitted to the front', 'A charged device for each group', 'Rulers and a student sheet for each group', 'A wall or a solid box'],
     steps: [
       [5, 'Guess the number', `Hold the robot at a measured distance from the wall and ask what the sensor will say. Then read it live.`, `What will the sensor say?`],
-      [10, 'Five readings', `Groups read the sensor at five distances. They write what it says beside what the ruler says.`, `Read it at five distances. Write it down.`],
-      [15, 'Choose a limit', `Groups use the readings to choose when to stop. The check goes inside a loop: if the wall is close, stop, otherwise keep driving. They run it, watch how far it rolls on, and adjust.`, `When should it stop? Choose a number and test it.`],
-      [10, 'Go faster', `Raise the speed and leave the limit alone. Ask why the robot now ends up closer to the wall.`, `Go faster. What happens to the stop?`],
+      [10, 'Five readings', `Groups take sensor readings at five distances and record each beside the ruler measurement.`, `Read it at five distances. Write it down.`],
+      [15, 'Choose a limit', `Groups use their readings to choose when to stop. The check goes inside a loop: if the wall is close, stop; otherwise, keep driving. They run it, watch how far it rolls on and adjust.`, `When should it stop? Choose a number and test it.`],
+      [10, 'Go faster', `Increase the speed and keep the limit the same. Ask why the robot now ends up closer to the wall.`, `Go faster. Where does it stop now?`],
       [5, 'Say why', `Each group gives its limit and the reading that led to it. Save the code, because the next lesson starts with it.`, `We chose this limit because...`]],
     ask: `Which reading made you choose that?`,
     stuck: `Keep the speed low and work only on the limit.`, more: `Make a table of speeds and the limit each one needs.` },
   { need: ['Working robots, and the code each group saved last lesson', 'A sample program that uses the same number in six places'],
     steps: [
-      [5, 'Find every 40', `Show code with the number 40 in six places. Ask them to change the speed, and count how many edits it takes.`, `Change the speed. How many places?`],
-      [10, 'Name the number', `A variable is a named place to keep a number. Swap each 40 for a variable called speed. Change it once and run it.`, `One name. One change.`],
+      [5, 'Find every 40', `Show code with the number 40 in six places. Ask students to change the speed and count how many edits it takes.`, `Change the speed. How many places?`],
+      [10, 'Name the number', `A variable is a named place to keep a number. Swap each 40 for a variable called speed. Change speed once and run the code.`, `One name, one change.`],
       [15, 'Tidy your own code', `Groups put speed and stopping distance into variables. Then they make their own block for a job that comes up more than once.`, `Which job do you do more than once?`],
-      [10, 'Read a stranger\'s code', `Groups swap devices. Can the other group tell what the code does from the names alone?`, `Can they read your code without you?`],
+      [10, 'Read someone else\'s code', `Groups swap devices. Can the other group tell what the code does from the names alone?`, `Can they read your code without you?`],
       [5, 'Best name', `Vote for the clearest name in the room.`, `Which name says exactly what it does?`]],
     ask: `If this number changed, where else would you have to change it?`,
-    stuck: `Make one variable together, then let them do the second.`, more: `Give your own block an input, so one block can do the job at two sizes.` },
+    stuck: `Make one variable together, then let them do the second.`, more: `Give your own block an input so it can do the job at two different sizes.` },
   { need: ['Working robots, code and the brief. If a machine needs more than the driving base, add a building lesson first', 'A student sheet for each group, with room for two sets of ten runs', 'Graph paper or a spreadsheet'],
     steps: [
       [5, 'One good run', `Run a robot once, get a good result and say you are finished. Let the class object.`, `It worked once. Are we done?`],
@@ -1556,7 +1556,7 @@ const PLANS = {
       [15, 'Change one thing', `Each group changes one thing, writes down why, and runs ten more.`, `Change one thing. Run ten more.`],
       [10, 'Better, or lucky?', `Plot the new results and put the two graphs side by side. Is version two better, or did it get lucky?`, `Is it better, or did it get lucky?`]],
     ask: `What result would change your mind?`,
-    stuck: `Do five runs each time and share the recording.`, more: `Test it somewhere new, such as on a different floor.` },
+    stuck: `Do five runs each time and take turns recording.`, more: `Test it somewhere new, such as on a different floor.` },
   { need: ['Working machines and test results', 'The person each machine was made for, or someone standing in', 'A quiet space to present'],
     steps: [
       [10, 'Four things to say', `Groups prepare one sentence each on what it does, how often it works, where it fails and what comes next.`, `What it does. How often. Where it fails. What is next.`],
@@ -2287,12 +2287,12 @@ function home() {
     <span class="say"><b class="sr">${y.label}. </b><strong>${y.head}</strong><span>${y.idea}</span><i class="btn" style="font-style:normal">Open ${y.label} ${ic('go')}</i></span>
     <span class="nm">${i === 5 ? 'LEGO CS & AI' : i === 6 ? 'SPIKE Prime' : y.robot}${y.plus ? '<small>, plus CoDrone EDU</small>' : ''}</span></a>`).join('')}
   </section>
-  <section class="tripw" aria-labelledby="triph"><div class="wrap"><div class="head"><h2 id="triph">One trip, seven ways to say it</h2><p>The robot always has to get to the library. What grows is the thinking the child does before it moves.</p></div></div><div class="trip" id="trip"></div></section>
-  <section class="wrap"><div class="head"><h2>The whole sequence, top to bottom</h2><p>Each year adds one new idea to the year before. By Year 6, students use all of them in one machine.</p></div>
+  <section class="tripw" aria-labelledby="triph"><div class="wrap"><div class="head"><h2 id="triph">One trip, seven ways to say it</h2><p>The robot always needs to reach the library. What grows is the thinking the child does before it moves.</p></div></div><div class="trip" id="trip"></div></section>
+  <section class="wrap"><div class="head"><h2>The whole sequence at a glance</h2><p>Each year adds one new idea to the year before. By Year 6, students use all of them in one machine.</p></div>
     <div class="gl-h" aria-hidden="true"><span>Year</span><span>Robot</span><span>The big idea</span><span>New this year</span><span>They finish by</span></div>
     <div class="glance">${YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}"><span class="n"><span class="sr">${i ? 'Year ' : 'Prep '}</span>${y.short}</span><img src="${IMG['r' + i]}" alt=""><span class="bi"><b>${y.head}</b><small>${y.robot}${y.plus ? ', plus ' + y.plus : ''}</small></span><span class="fresh">${y.fresh}</span><span class="cap">${y.end}</span></a>`).join('')}</div>
-    <div class="three"><div><h3>Teaching it this week?</h3><p>Open your year and try the robot on screen. Each of our lessons has a full 45-minute plan with slides for your board, and most have a sheet or cards to print. Year 5 follows LEGO's lessons.</p></div>
-    <div><h3>Planning a unit?</h3><p><a href="#units">Units that fit</a> shows which units a robot helps at your campus, and why. It also says when to leave the robot out.</p></div>
+    <div class="three"><div><h3>Teaching it this week?</h3><p>Open your year and try the robot on screen. Each of our lessons has a full 45-minute plan with slides for your board, and most include a printable sheet or cards. Year 5 follows LEGO's lessons.</p></div>
+    <div><h3>Planning a unit?</h3><p><a href="#units">Units that fit</a> shows which units at your campus benefit from a robot, and why. It also says when to leave the robot out.</p></div>
     <div><h3>New to robotics?</h3><p>Start with <a href="#teaching">Teaching well</a>. You do not need to be a coder to teach any year in this guide.</p></div></div>
   </section>`;
   const ps = $$('.panel'), on = p => ps.forEach(x => x.classList.toggle('on', x === p));
@@ -2371,13 +2371,13 @@ function paintRoad(L, box) {
 // Year 5 follows LEGO's own lessons. The list links straight to each one.
 function legoSection() {
   let n = 0; const all = LEGO.flatMap(u => u[2]);
-  return `<section class="lessons lego" id="lessons" style="--lb:${YEARS[5].bg};--lf:${YEARS[5].ink};--stop:${STOP[5]}"><div class="wrap les"><div class="side"><h2>Follow LEGO's lessons</h2><p>LEGO wrote ${all.length} lessons for this kit, and they are the main course for Year 5. Go through the units in order, because each one builds on the last.</p>
+  return `<section class="lessons lego" id="lessons" style="--lb:${YEARS[5].bg};--lf:${YEARS[5].ink};--stop:${STOP[5]}"><div class="wrap les"><div class="side"><h2>Follow LEGO's lessons</h2><p>LEGO wrote ${all.length} lessons for this kit, and they form the core sequence for Year 5. Work through the units in order, because each one builds on the last.</p>
     <div class="seg" role="group" aria-label="How many lessons to show"><button type="button" data-path="all" aria-pressed="true">All ${all.length}</button><button type="button" data-path="short" aria-pressed="false">Short path of ${all.filter(l => l[4]).length}</button></div>
     <p class="pathn" aria-live="polite"></p><p class="small">You will need a free LEGO account to open them. Strike a Pose opens without one, so look there first.</p></div>
     <ol class="road">${LEGO.map((u, k) => `<li><span class="stop" aria-hidden="true"><span>${k + 1}</span></span><div><h3>${u[0]}</h3><p>${u[1]}</p><ul class="lg5">${u[2].map((l, m) => { n++; return `<li class="${l[4] ? 'core' : 'extra'}"><div><a href="https://teach.legoeducation.com/en-au/computer-science/lesson/${l[1]}" target="_blank" rel="noopener">${l[0]}</a><p>${l[2]}</p>${l[3] || m === 4 ? `<p class="tag">${[m === 4 ? 'Design challenge, two sessions' : '', l[3] ? 'No computer needed' : ''].filter(Boolean).join('. ')}</p>` : ''}</div>${tickBox('lego', n, l[0])}</li>`; }).join('')}</ul></div></li>`).join('')}</ol></div></section>`;
 }
 function wireLego() {
-  const box = $('.lego'), say = { all: 'Allow 36 sessions of 45 minutes. That is most of a year at one a week.', short: 'Our pick if time is tight: eight sessions that touch every unit. LEGO has not set this path, so check each lesson still makes sense without the ones you skip.' };
+  const box = $('.lego'), say = { all: 'Allow 36 sessions of 45 minutes, which is most of a year at one a week.', short: 'If time is tight, we suggest eight sessions that touch on every unit. LEGO has not set this path, so check that each lesson still makes sense without the ones you skip.' };
   const show = k => { box.classList.toggle('short', k === 'short'); $('.pathn', box).textContent = say[k]; $$('[data-path]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.path === k)); store.set('wes-robot-lego', k); };
   $('.seg', box).onclick = e => { const b = e.target.closest('[data-path]'); if (b) show(b.dataset.path); };
   show(store.get('wes-robot-lego') === 'short' ? 'short' : 'all'); onTick(box, () => {});
@@ -2393,11 +2393,11 @@ function year(i) {
     <div class="bot">${i === 5 ? '' : pinKey(y)}<div class="fig" style="--hw:${HW[i]}"><img src="${i === 5 ? IMG.r5 : IMG['r' + i]}" alt="${y.robot}">${i === 5 ? '' : pins(y)}</div></div></section>
   <nav class="sub" aria-label="On this page"><a href="#y${i}/try">Try it</a><a href="#y${i}/skills">What to teach</a><a href="#y${i}/lessons">${i === 5 ? 'LEGO lessons' : words + ' lessons'}</a>${i === 5 ? '<a href="#y5/extras">Our extras</a>' : ''}<a href="#y${i}/when">Units that fit</a><a href="#y${i}/look">What to look for</a><a href="#y${i}/kit">Robot know-how</a><a href="#y${i}/curriculum">Curriculum</a>${DRONE[i] ? `<a href="#y${i}/drone">CoDrone</a>` : ''}<button type="button" id="print">${ic('print')}Print</button></nav>
   <section class="try" id="try"><div class="wrap"><div class="head"><h2>${SIMS[i].title}</h2><p>${SIMS[i].lead}</p></div><div class="sim" id="sim"></div><div class="learnt"><b>${SIMS[i].word}</b><p>${SIMS[i].means}</p></div></div></section>
-  <section id="skills"><div class="wrap"><div class="head"><h2>What to teach</h2><p>${i ? `Five skills, the same five as ${pr.label}, each one step further on.` : 'Five skills. They stay the same all the way to Year 6, and grow a little each year.'}</p></div>
+  <section id="skills"><div class="wrap"><div class="head"><h2>What to teach</h2><p>${i ? `The same five skills as ${pr.label}, each taken one step further.` : 'These five skills stay the same through to Year 6, building a little each year.'}</p></div>
     ${STRANDS.map(s => `<div class="skill"><h3>${s.name}</h3><p class="do">${y.skills[s.k][0]}</p><p class="see"><b>You might see</b>${y.skills[s.k][1]}</p></div>`).join('')}
     <p class="grow"><a class="btn line" href="#skills">See how each skill grows ${ic('go')}</a></p></div></section>
   ${i === 5 ? legoSection() : ''}
-  <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Our three extra lessons' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Teach them alongside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each. The first needs no robot at all. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div></div>
+  <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Our three extra lessons' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Teach them alongside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each, with no robot needed for the first. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div></div>
     <ol class="road" id="road">${roadItems(lessonSet(i))}
     <li class="fin" role="presentation"><div><span class="here"><img src="${IMG['r' + i]}" alt=""></span><p>${y.end}</p></div></li></ol>${i === 5 ? `<div class="study"><h3>${STUDY5[0]}</h3><p>${STUDY5[1]}</p><p><a href="${STUDY5[2][1]}" target="_blank" rel="noopener">${STUDY5[2][0]}</a></p></div>` : ''}</div></section>
   <section id="when"><div class="wrap"><div class="head"><h2>Units that fit, and why</h2><div id="cseg">${campusSeg()}</div></div><div id="fits"></div><p class="note">These are 2026 units, and they may change for 2027. Check your planner first.</p></div></section>
@@ -2405,7 +2405,7 @@ function year(i) {
     <div class="look3"><div><h3>Starting out</h3><p>${y.look[0]}</p></div><div><h3>On track</h3><p>${y.look[1]}</p></div><div><h3>Ready for more</h3><p>${y.look[2]}</p></div></div>
     <h3 class="mixh">Two common mix-ups</h3><dl class="mix">${y.mix.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl></div></section>
   <section class="kit${i === 6 ? ' retired' : ''}" id="kit"><figure><img src="${IMG['p' + i]}" alt="${y.alt}"><figcaption>Photo: ${y.photoCredit}</figcaption></figure><div class="kt"><h2>Robot know-how</h2><p>${y.groups}</p><h3>Before class</h3><ul>${y.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul><h3>${i === 6 ? 'How long will it last?' : 'Keep in mind'}</h3><p class="care">${y.care}</p>${i === 5 ? `<h3>Key parts in the kit</h3>${pinKey(y)}<div class="fig inbox"><img src="${IMG.kit5}" alt="LEGO double motor, colour sensor and connection card">${pins(y)}</div>` : ''}<h3>Words to use out loud</h3><p class="kw">${y.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
-  <section id="curriculum"><div class="wrap"><details class="cur"><summary>Curriculum this year works towards ${ic('down')}</summary><div class="curn">${y.acNote ? `<p><b>${y.acNote}</b></p>` : ''}<p>Most descriptions are shared by a band of years, so one year teaches part of them. The robot lessons do not cover every word.</p></div><div class="cur2">${[['Australian Curriculum v9', y.ac], ['Victorian Curriculum 2.0', y.vc]].map(([t, c]) => `<div><h3>${t}</h3><dl>${c.map(k => `<div class="cd"><dt>${k}</dt><dd>${AC[k]}</dd></div>`).join('')}</dl></div>`).join('')}</div></details><p class="links">${y.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></section>
+  <section id="curriculum"><div class="wrap"><details class="cur"><summary>Curriculum this year works towards ${ic('down')}</summary><div class="curn">${y.acNote ? `<p><b>${y.acNote}</b></p>` : ''}<p>Most content descriptions are shared across a band of years, so each year teaches part of them. The robot lessons do not cover them in full.</p></div><div class="cur2">${[['Australian Curriculum v9', y.ac], ['Victorian Curriculum 2.0', y.vc]].map(([t, c]) => `<div><h3>${t}</h3><dl>${c.map(k => `<div class="cd"><dt>${k}</dt><dd>${AC[k]}</dd></div>`).join('')}</dl></div>`).join('')}</div></details><p class="links">${y.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></section>
   ${DRONE[i] ? droneSection(i) : ''}
   <nav class="next" aria-label="Other years">${[pr, nx].map((o, k) => o ? `<a class="${!pr || !nx ? 'solo' : ''}" href="#y${o.id}" style="${vars(o)}"><img src="${IMG['r' + o.id]}" alt=""><b>${o.head}</b><span>${k ? 'Next, ' + o.label : 'Before this, ' + o.label}</span></a>` : '').join('')}</nav></div>`;
   const paint = () => { $('#fits').innerHTML = `<p class="pcamp">Units at ${CAMPUS[campus]}</p>${yearFits(i)}`;
@@ -2448,11 +2448,11 @@ function film(s) {
 }
 function skills(k) {
   let cur = STRANDS.find(s => s.k === k) || STRANDS[0];
-  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Watch a skill grow up</h1><p>Pick a skill and watch its short video. Then follow it from Prep to Year 6 to see where your class has come from and where they are heading.</p></div>
+  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Watch a skill develop</h1><p>Choose a skill and watch its short video. Then follow it from Prep to Year 6 to see where your class has come from and where they are heading.</p></div>
   <div class="tabs" role="group" aria-label="Skill">${STRANDS.map(s => `<button type="button" data-s="${s.k}" aria-pressed="${s === cur}">${s.name}</button>`).join('')}</div>
-  <div class="film"><div class="fv"></div><div class="fx"><p class="ask" aria-live="polite"></p><p class="fl"></p><details class="cur"><summary>Read the words ${ic('down')}</summary><div class="fw" tabindex="0" role="region" aria-label="Words of the video"></div></details></div></div>
+  <div class="film"><div class="fv"></div><div class="fx"><p class="ask" aria-live="polite"></p><p class="fl"></p><details class="cur"><summary>Read the transcript ${ic('down')}</summary><div class="fw" tabindex="0" role="region" aria-label="Words of the video"></div></details></div></div>
   <div class="stairs">${YEARS.map((y, i) => `<a class="stair" href="#y${i}/skills" style="${vars(y)}"><span class="si"><img src="${IMG['r' + i]}" alt=""></span><b>${y.label}</b><span class="t"></span></a>`).join('')}</div></section>
-  <section class="wrap" style="padding-top:0"><div class="head"><h2>All five skills on one page</h2><p>One row for each year. Good for a planning wall.</p></div><div class="gridw" tabindex="0" role="region" aria-label="All skills by year"><table class="all"><thead><tr><th>Year</th>${STRANDS.map(s => `<th>${s.name}</th>`).join('')}</tr></thead><tbody>${YEARS.map((y, i) => `<tr style="${vars(y)}"><td><a class="y" href="#y${i}" aria-label="${y.label}">${y.short}</a></td>${STRANDS.map(s => `<td>${y.skills[s.k][0]}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+  <section class="wrap" style="padding-top:0"><div class="head"><h2>All five skills on one page</h2><p>One row per year, useful for a planning wall.</p></div><div class="gridw" tabindex="0" role="region" aria-label="All skills by year"><table class="all"><thead><tr><th>Year</th>${STRANDS.map(s => `<th>${s.name}</th>`).join('')}</tr></thead><tbody>${YEARS.map((y, i) => `<tr style="${vars(y)}"><td><a class="y" href="#y${i}" aria-label="${y.label}">${y.short}</a></td>${STRANDS.map(s => `<td>${y.skills[s.k][0]}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
   const paint = () => { $('.ask').textContent = cur.q; film(cur); $$('.stair .t').forEach((t, i) => { t.textContent = YEARS[i].skills[cur.k][0]; t.classList.remove('new'); void t.offsetWidth; t.classList.add('new'); }); };
   paint();
   $('.tabs').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.s === cur.k) return; cur = STRANDS.find(s => s.k === b.dataset.s); $$('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); history.replaceState(null, '', '#skills/' + cur.k); paint(); };
@@ -2460,7 +2460,7 @@ function skills(k) {
 
 /* ---------- Units that fit ---------- */
 function units() {
-  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Which units fit, and why</h1><p>A robot earns its place when it shows students something about the unit that paper cannot. Teach the robot lessons first, then finish inside one of these.</p></div><div id="cseg">${campusSeg()}</div><p class="note">These matches are our judgement, made from 2026 units, and those may change for 2027. Check your planner. You know your unit best.</p><div id="pl"></div></section>`;
+  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Which units fit, and why</h1><p>A robot earns its place when it shows students something about the unit that paper cannot. Teach the robot lessons first, then finish inside one of these.</p></div><div id="cseg">${campusSeg()}</div><p class="note">These matches are our judgement, based on 2026 units that may change for 2027. Check your planner, as you know your unit best.</p><div id="pl"></div></section>`;
   const paint = () => {
     const mine = FITS.filter(f => f.c === campus);
     $('#pl').innerHTML = `<p class="pcamp">Units at ${CAMPUS[campus]}</p>
@@ -2474,7 +2474,7 @@ function teaching() {
   app.innerHTML = `<section class="th on-dark"><div><h1>The robot is not the lesson.</h1><p>Children will be excited whatever you do. These six habits are what turn that excitement into learning, whichever robot is on the table.</p></div><img src="${IMG.p1}" alt="${YEARS[1].alt}"></section>
   <section class="wrap"><div class="head"><h2>Six habits for every year</h2><p>The smaller text explains what the research says, and where the evidence is limited.</p></div>${MOVES.map(m => `<div class="habit${m[2].startsWith('<p>') ? ' long' : ''}"><h3>${m[0]}</h3><p>${m[1]}</p><div class="ev">${m[2]}${m.slice(3).map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></div>`).join('')}</section>
   <section class="schools"><div class="wrap"><div class="head"><h2>What other schools do</h2><p>Six schools worth learning from, with one idea to take from each.</p></div><div class="sch">${SCHOOLS.map(s => `<article><h3>${s[0]}</h3><p class="wh">${s[1]}</p><p>${s[2]}</p><p class="bo">${s[3]}</p><a href="${s[4]}" target="_blank" rel="noopener">${s[5] || 'Read their story'}</a></article>`).join('')}</div></div></section>
-  <section class="wrap"><div class="head"><h2>Sort these out before Term 1</h2><p>Doing these early will save lesson time. The first three need a decision before the year begins.</p></div><div class="chk">${CHECKS.map(c => `<div><h3>${c[0]}</h3><p>${c[1]}</p>${c[2] ? '<span class="urg">Needs a decision</span>' : ''}</div>`).join('')}</div></section>`;
+  <section class="wrap"><div class="head"><h2>What to organise before Term 1</h2><p>Doing these early will save lesson time. The first three need a decision before the year begins.</p></div><div class="chk">${CHECKS.map(c => `<div><h3>${c[0]}</h3><p>${c[1]}</p>${c[2] ? '<span class="urg">Needs a decision</span>' : ''}</div>`).join('')}</div></section>`;
 }
 
 /* ---------- Routing ---------- */
