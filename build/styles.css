@@ -286,6 +286,7 @@ details.cur summary { padding: 22px 0; font: 900 24px/1.2 var(--disp); color: va
 details.cur summary::-webkit-details-marker { display: none; }
 details.cur summary svg { width: 24px; flex: none; transition: rotate .3s var(--ease); }
 details.cur[open] summary svg { rotate: 180deg; }
+.curn { max-width: 68ch; padding: 16px 0 26px; } .curn p + p { margin-top: 10px; }
 .cur2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 64px; padding-bottom: 30px; }
 .cur2 h3 { margin-bottom: 10px; }
 .cur2 dt { font: 800 15px/1.3 var(--disp); color: var(--purple); margin-top: 12px; }
@@ -661,7 +662,7 @@ footer :focus-visible { outline-color: #fff; }
   .safe ~ .plan45 .mins li { padding: 4pt 0; } .safe ~ .plan45 .mins p { line-height: 1.35; } /* flight plans also carry the safety list, so close them up to stay on one page */
   .tabs, .film, .stairs { display: none !important; }
   .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::before { display: none; } table.all { min-width: 0; width: 100%; font-size: 8.5pt; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
-  .cd { break-inside: avoid; } .cur2 { grid-template-columns: 1fr 1fr !important; gap: 4pt 18pt; padding-bottom: 6pt; } .cur2 dt { margin-top: 5pt; font-size: 9pt; } .cur2 dd { font-size: 9pt; } .links { margin-top: 6pt; }
+  .curn { max-width: none; padding: 4pt 0 6pt; } .curn p { font-size: 9pt; } .curn p + p { margin-top: 3pt; } .cd { break-inside: avoid; } .cur2 { grid-template-columns: 1fr 1fr !important; gap: 4pt 18pt; padding-bottom: 6pt; } .cur2 dt { margin-top: 5pt; font-size: 9pt; } .cur2 dd { font-size: 9pt; } .links { margin-top: 6pt; }
   .schools { background: none !important; border-top: 2pt solid #4F2759; } .sch > * { break-inside: avoid; }
   .hero { background: #fff !important; border-top: 7pt solid var(--bg); } .hero, .hero * { color: #2B281F !important; } .hero h1 { color: #4F2759 !important; }
   .th { background: #fff !important; color: #2B281F !important; min-height: 0; grid-template-columns: 1.4fr 1fr; border-top: 7pt solid #4F2759; } .th h1 { color: #4F2759 !important; font-size: 28pt; } .th p { font-size: 11pt; } .th img { min-height: 0; max-height: 60mm; }

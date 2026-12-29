@@ -103,7 +103,8 @@ const YEARS = [
   care: 'Ari charges in about an hour and runs for about four. Dock the class set at recess.',
   alt: 'A hand steadies an Ozobot Ari on a thick black line', photoCredit: 'Ozobot',
   links: [['Ozobot Ari', 'https://ozobot.com/ari/'], ['Ozobot lessons', 'https://classroom.ozobot.com/']],
-  ac: ['AC9TDI2P02', 'AC9TDI2P01', 'AC9TDI2K02'], vc: ['VC2TDI2C02', 'VC2TDI2C01', 'VC2TDI2D01']
+  ac: ['AC9TDI2P02', 'AC9TDI2P01', 'AC9TDI2K02'], vc: ['VC2TDI2C02', 'VC2TDI2C01', 'VC2TDI2D01'],
+  acNote: 'These lessons teach sequence and decisions. Add a short activity on repetition this year as well, such as a clapping pattern written as "repeat 4 times". This guide mostly leaves repetition until Year 3 (AC9TDI2P02, VC2TDI2C02).'
 },
 {
   id: 3, short: '3', label: 'Year 3', robot: 'Ozobot Ari', bg: '#D33252', ink: '#FFFFFF', deep: '#983859', light: false,
@@ -135,7 +136,8 @@ const YEARS = [
   care: 'Ari sees up to about a metre ahead, but only in front. Start tests with a big, light-coloured box.',
   alt: 'An Ozobot Ari with a glowing star map on its screen, following a black line', photoCredit: 'Ozobot',
   links: [['Ozobot Editor', 'https://editor.ozobot.com/'], ['Ozobot lessons', 'https://classroom.ozobot.com/']],
-  ac: ['AC9TDI4P02', 'AC9TDI4P04', 'AC9TDI4K01'], vc: ['VC2TDI4C02', 'VC2TDI4C04', 'VC2TDI4S01']
+  ac: ['AC9TDI4P02', 'AC9TDI4P04', 'AC9TDI4K01'], vc: ['VC2TDI4C02', 'VC2TDI4C04', 'VC2TDI4S01'],
+  acNote: 'These lessons use one robot and its app. Look at other digital systems as well, and what each one is for (AC9TDI4K01, VC2TDI4S01).'
 },
 {
   id: 4, short: '4', label: 'Year 4', robot: 'Sphero BOLT', bg: '#2F60C7', ink: '#FFFFFF', deep: '#4242A1', light: false,
@@ -167,7 +169,8 @@ const YEARS = [
   care: 'Roll on carpet or a mat with walls of books. BOLT is waterproof, but it must be dry before it goes back in the case.',
   alt: 'Students use tablets to drive BOLT robots across a large floor map', photoCredit: 'Sphero',
   links: [['Sphero Edu', 'https://edu.sphero.com/']],
-  ac: ['AC9TDI4P01', 'AC9TDI4P04', 'AC9TDI4K03'], vc: ['VC2TDI4C01', 'VC2TDI4C04', 'VC2TDI4D01', 'VC2TDI4D02']
+  ac: ['AC9TDI4P01', 'AC9TDI4P04', 'AC9TDI4K03'], vc: ['VC2TDI4C01', 'VC2TDI4C04', 'VC2TDI4D01', 'VC2TDI4D02'],
+  acNote: 'Students draw their graphs by hand in these lessons. To use software as well, have them graph the same results in a spreadsheet and use it to predict (VC2TDI4D02). Loops and conditions are taught in Year 3 (AC9TDI4P04, VC2TDI4C04). User stories need a separate lesson (AC9TDI4P01).'
 },
 {
   id: 5, short: '5', label: 'Year 5', robot: 'LEGO Computer Science & AI', plus: 'CoDrone EDU', bg: '#86C791', ink: '#3A1844', deep: '#6E9D60', light: true,
@@ -196,7 +199,8 @@ const YEARS = [
   care: 'LEGO says the AI runs on the device, deletes the camera images straight away and collects no personal data. Still, tell students and families what the camera is for.',
   alt: 'Students gather around a laptop and a LEGO model they have built', photoCredit: 'LEGO Education',
   links: [['LEGO Computer Science & AI lessons', 'https://teach.legoeducation.com/en-au/computer-science/lessons'], ['LEGO Education', 'https://education.lego.com/en-au/']],
-  ac: ['AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6D02']
+  ac: ['AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6D02'],
+  acNote: 'Our extra lessons do not use spreadsheets. Students could enter and sort the ten test results from "Break your own model" in one (VC2TDI6D02).'
 },
 {
   id: 6, short: '6', label: 'Year 6', robot: 'LEGO SPIKE Prime', plus: 'CoDrone EDU', bg: '#4F2759', ink: '#FFFFFF', deep: '#341640', light: false,
@@ -228,7 +232,8 @@ const YEARS = [
   care: 'LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and the lessons stay online until then, so you can keep using the sets you own for several years. LEGO is keeping spare parts until 30 June 2028, but it says those are for warranty repairs, so do not count on buying them.',
   alt: 'Two students laugh as they test a robotic arm built from LEGO SPIKE Prime', photoCredit: 'LEGO Education',
   links: [['LEGO\'s SPIKE update', 'https://education.lego.com/en-au/spike-update-2026/'], ['SPIKE lessons', 'https://education.lego.com/en-au/lessons/']],
-  ac: ['AC9TDI6P01', 'AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C01', 'VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6S01']
+  ac: ['AC9TDI6P01', 'AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C01', 'VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6S01'],
+  acNote: 'Students use the SPIKE hub but do not look inside it. Plan a separate lesson on the main parts inside a digital system and what each one does (VC2TDI6S01). The brief in lesson 1 is a good place to write a user story (AC9TDI6P01).'
 }
 ];
 

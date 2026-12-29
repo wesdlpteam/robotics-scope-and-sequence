@@ -295,6 +295,7 @@ details.cur summary { padding: 22px 0; font: 900 24px/1.2 var(--disp); color: va
 details.cur summary::-webkit-details-marker { display: none; }
 details.cur summary svg { width: 24px; flex: none; transition: rotate .3s var(--ease); }
 details.cur[open] summary svg { rotate: 180deg; }
+.curn { max-width: 68ch; padding: 16px 0 26px; } .curn p + p { margin-top: 10px; }
 .cur2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 64px; padding-bottom: 30px; }
 .cur2 h3 { margin-bottom: 10px; }
 .cur2 dt { font: 800 15px/1.3 var(--disp); color: var(--purple); margin-top: 12px; }
@@ -670,7 +671,7 @@ footer :focus-visible { outline-color: #fff; }
   .safe ~ .plan45 .mins li { padding: 4pt 0; } .safe ~ .plan45 .mins p { line-height: 1.35; } /* flight plans also carry the safety list, so close them up to stay on one page */
   .tabs, .film, .stairs { display: none !important; }
   .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::before { display: none; } table.all { min-width: 0; width: 100%; font-size: 8.5pt; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
-  .cd { break-inside: avoid; } .cur2 { grid-template-columns: 1fr 1fr !important; gap: 4pt 18pt; padding-bottom: 6pt; } .cur2 dt { margin-top: 5pt; font-size: 9pt; } .cur2 dd { font-size: 9pt; } .links { margin-top: 6pt; }
+  .curn { max-width: none; padding: 4pt 0 6pt; } .curn p { font-size: 9pt; } .curn p + p { margin-top: 3pt; } .cd { break-inside: avoid; } .cur2 { grid-template-columns: 1fr 1fr !important; gap: 4pt 18pt; padding-bottom: 6pt; } .cur2 dt { margin-top: 5pt; font-size: 9pt; } .cur2 dd { font-size: 9pt; } .links { margin-top: 6pt; }
   .schools { background: none !important; border-top: 2pt solid #4F2759; } .sch > * { break-inside: avoid; }
   .hero { background: #fff !important; border-top: 7pt solid var(--bg); } .hero, .hero * { color: #2B281F !important; } .hero h1 { color: #4F2759 !important; }
   .th { background: #fff !important; color: #2B281F !important; min-height: 0; grid-template-columns: 1.4fr 1fr; border-top: 7pt solid #4F2759; } .th h1 { color: #4F2759 !important; font-size: 28pt; } .th p { font-size: 11pt; } .th img { min-height: 0; max-height: 60mm; }
@@ -805,7 +806,8 @@ const YEARS = [
   care: 'Ari charges in about an hour and runs for about four. Dock the class set at recess.',
   alt: 'A hand steadies an Ozobot Ari on a thick black line', photoCredit: 'Ozobot',
   links: [['Ozobot Ari', 'https://ozobot.com/ari/'], ['Ozobot lessons', 'https://classroom.ozobot.com/']],
-  ac: ['AC9TDI2P02', 'AC9TDI2P01', 'AC9TDI2K02'], vc: ['VC2TDI2C02', 'VC2TDI2C01', 'VC2TDI2D01']
+  ac: ['AC9TDI2P02', 'AC9TDI2P01', 'AC9TDI2K02'], vc: ['VC2TDI2C02', 'VC2TDI2C01', 'VC2TDI2D01'],
+  acNote: 'These lessons teach sequence and decisions. Add a short activity on repetition this year as well, such as a clapping pattern written as "repeat 4 times". This guide mostly leaves repetition until Year 3 (AC9TDI2P02, VC2TDI2C02).'
 },
 {
   id: 3, short: '3', label: 'Year 3', robot: 'Ozobot Ari', bg: '#D33252', ink: '#FFFFFF', deep: '#983859', light: false,
@@ -837,7 +839,8 @@ const YEARS = [
   care: 'Ari sees up to about a metre ahead, but only in front. Start tests with a big, light-coloured box.',
   alt: 'An Ozobot Ari with a glowing star map on its screen, following a black line', photoCredit: 'Ozobot',
   links: [['Ozobot Editor', 'https://editor.ozobot.com/'], ['Ozobot lessons', 'https://classroom.ozobot.com/']],
-  ac: ['AC9TDI4P02', 'AC9TDI4P04', 'AC9TDI4K01'], vc: ['VC2TDI4C02', 'VC2TDI4C04', 'VC2TDI4S01']
+  ac: ['AC9TDI4P02', 'AC9TDI4P04', 'AC9TDI4K01'], vc: ['VC2TDI4C02', 'VC2TDI4C04', 'VC2TDI4S01'],
+  acNote: 'These lessons use one robot and its app. Look at other digital systems as well, and what each one is for (AC9TDI4K01, VC2TDI4S01).'
 },
 {
   id: 4, short: '4', label: 'Year 4', robot: 'Sphero BOLT', bg: '#2F60C7', ink: '#FFFFFF', deep: '#4242A1', light: false,
@@ -869,7 +872,8 @@ const YEARS = [
   care: 'Roll on carpet or a mat with walls of books. BOLT is waterproof, but it must be dry before it goes back in the case.',
   alt: 'Students use tablets to drive BOLT robots across a large floor map', photoCredit: 'Sphero',
   links: [['Sphero Edu', 'https://edu.sphero.com/']],
-  ac: ['AC9TDI4P01', 'AC9TDI4P04', 'AC9TDI4K03'], vc: ['VC2TDI4C01', 'VC2TDI4C04', 'VC2TDI4D01', 'VC2TDI4D02']
+  ac: ['AC9TDI4P01', 'AC9TDI4P04', 'AC9TDI4K03'], vc: ['VC2TDI4C01', 'VC2TDI4C04', 'VC2TDI4D01', 'VC2TDI4D02'],
+  acNote: 'Students draw their graphs by hand in these lessons. To use software as well, have them graph the same results in a spreadsheet and use it to predict (VC2TDI4D02). Loops and conditions are taught in Year 3 (AC9TDI4P04, VC2TDI4C04). User stories need a separate lesson (AC9TDI4P01).'
 },
 {
   id: 5, short: '5', label: 'Year 5', robot: 'LEGO Computer Science & AI', plus: 'CoDrone EDU', bg: '#86C791', ink: '#3A1844', deep: '#6E9D60', light: true,
@@ -898,7 +902,8 @@ const YEARS = [
   care: 'LEGO says the AI runs on the device, deletes the camera images straight away and collects no personal data. Still, tell students and families what the camera is for.',
   alt: 'Students gather around a laptop and a LEGO model they have built', photoCredit: 'LEGO Education',
   links: [['LEGO Computer Science & AI lessons', 'https://teach.legoeducation.com/en-au/computer-science/lessons'], ['LEGO Education', 'https://education.lego.com/en-au/']],
-  ac: ['AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6D02']
+  ac: ['AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6D02'],
+  acNote: 'Our extra lessons do not use spreadsheets. Students could enter and sort the ten test results from "Break your own model" in one (VC2TDI6D02).'
 },
 {
   id: 6, short: '6', label: 'Year 6', robot: 'LEGO SPIKE Prime', plus: 'CoDrone EDU', bg: '#4F2759', ink: '#FFFFFF', deep: '#341640', light: false,
@@ -930,7 +935,8 @@ const YEARS = [
   care: 'LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and the lessons stay online until then, so you can keep using the sets you own for several years. LEGO is keeping spare parts until 30 June 2028, but it says those are for warranty repairs, so do not count on buying them.',
   alt: 'Two students laugh as they test a robotic arm built from LEGO SPIKE Prime', photoCredit: 'LEGO Education',
   links: [['LEGO\'s SPIKE update', 'https://education.lego.com/en-au/spike-update-2026/'], ['SPIKE lessons', 'https://education.lego.com/en-au/lessons/']],
-  ac: ['AC9TDI6P01', 'AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C01', 'VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6S01']
+  ac: ['AC9TDI6P01', 'AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C01', 'VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6S01'],
+  acNote: 'Students use the SPIKE hub but do not look inside it. Plan a separate lesson on the main parts inside a digital system and what each one does (VC2TDI6S01). The brief in lesson 1 is a good place to write a user story (AC9TDI6P01).'
 }
 ];
 
@@ -2398,7 +2404,7 @@ function year(i) {
     <div class="look3"><div><h3>Starting out</h3><p>${y.look[0]}</p></div><div><h3>On track</h3><p>${y.look[1]}</p></div><div><h3>Ready for more</h3><p>${y.look[2]}</p></div></div>
     <h3 class="mixh">Two common mix-ups</h3><dl class="mix">${y.mix.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl></div></section>
   <section class="kit${i === 6 ? ' retired' : ''}" id="kit"><figure><img src="${IMG['p' + i]}" alt="${y.alt}"><figcaption>Photo: ${y.photoCredit}</figcaption></figure><div class="kt"><h2>Robot know-how</h2><p>${y.groups}</p><h3>Before class</h3><ul>${y.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul><h3>${i === 6 ? 'How long will it last?' : 'Keep in mind'}</h3><p class="care">${y.care}</p>${i === 5 ? `<h3>Key parts in the kit</h3>${pinKey(y)}<div class="fig inbox"><img src="${IMG.kit5}" alt="LEGO double motor, colour sensor and connection card">${pins(y)}</div>` : ''}<h3>Words to use out loud</h3><p class="kw">${y.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
-  <section id="curriculum"><div class="wrap"><details class="cur"><summary>Curriculum this year covers ${ic('down')}</summary>${y.acNote ? `<p style="padding-bottom:16px">${y.acNote}</p>` : ''}<div class="cur2">${[['Australian Curriculum v9', y.ac], ['Victorian Curriculum 2.0', y.vc]].map(([t, c]) => `<div><h3>${t}</h3><dl>${c.map(k => `<div class="cd"><dt>${k}</dt><dd>${AC[k]}</dd></div>`).join('')}</dl></div>`).join('')}</div></details><p class="links">${y.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></section>
+  <section id="curriculum"><div class="wrap"><details class="cur"><summary>Curriculum this year works towards ${ic('down')}</summary><div class="curn">${y.acNote ? `<p><b>${y.acNote}</b></p>` : ''}<p>Most descriptions are shared by a band of years, so one year teaches part of them. The robot lessons do not cover every word.</p></div><div class="cur2">${[['Australian Curriculum v9', y.ac], ['Victorian Curriculum 2.0', y.vc]].map(([t, c]) => `<div><h3>${t}</h3><dl>${c.map(k => `<div class="cd"><dt>${k}</dt><dd>${AC[k]}</dd></div>`).join('')}</dl></div>`).join('')}</div></details><p class="links">${y.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></section>
   ${DRONE[i] ? droneSection(i) : ''}
   <nav class="next" aria-label="Other years">${[pr, nx].map((o, k) => o ? `<a class="${!pr || !nx ? 'solo' : ''}" href="#y${o.id}" style="${vars(o)}"><img src="${IMG['r' + o.id]}" alt=""><b>${o.head}</b><span>${k ? 'Next, ' + o.label : 'Before this, ' + o.label}</span></a>` : '').join('')}</nav></div>`;
   const paint = () => { $('#fits').innerHTML = `<p class="pcamp">Units at ${CAMPUS[campus]}</p>${yearFits(i)}`;
