@@ -179,7 +179,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 5: train it ---------------- */
-{ title: 'Train a monster spotter', lead: 'Grumpy monsters have spikes. Friendly ones are round. Somebody trained this model in a hurry, so test it first.', word: 'That is training data.', means: 'Nobody tells the model what to look for. It finds a pattern in the examples you choose. When a model is wrong, go and look at what it was shown.',
+{ title: 'Train a monster spotter', lead: 'Grumpy monsters have spikes. Friendly ones are round. Somebody trained this model in a hurry, so test it first.', word: 'That is training data.', means: 'The model works out which patterns matter from the examples you choose. When it is wrong, go and look at what it was shown.',
   mount(el) {
     // s = spiky 0..1, c = coral 0..1. A nearest average model, which is simple enough to see through.
     const pool = [[0, 0], [.05, .08], [.08, 0], [0, 1], [.08, .95], [1, 1], [.92, .94], [1, .9], [1, 0], [.94, .06]], lab = [0, 0, 0, null, null, 1, 1, 1, null, null], test = [[.04, 1], [.96, .03], [.02, .03], [.98, .97], [.1, .9], [.9, .1]];

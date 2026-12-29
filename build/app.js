@@ -237,7 +237,7 @@ function units() {
 /* ---------- Teaching well ---------- */
 function teaching() {
   app.innerHTML = `<section class="th on-dark"><div><h1>The robot is not the lesson.</h1><p>Children will be excited whatever you do. These six habits are what turn that excitement into learning, whichever robot is on the table.</p></div><img src="${IMG.p1}" alt="${YEARS[1].alt}"></section>
-  <section class="wrap"><div class="head"><h2>Six habits for every year</h2><p>The smaller text explains what the research says, and where the evidence is limited.</p></div>${MOVES.map(m => `<div class="habit${m[2].startsWith('<p>') ? ' long' : ''}"><h3>${m[0]}</h3><p>${m[1]}</p><div class="ev">${m[2]}${m.slice(3).map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></div>`).join('')}</section>
+  <section class="wrap"><div class="head"><h2>Six habits for every year</h2><p>The smaller text explains what the research says, and where the evidence is limited.</p></div>${MOVES.map(m => `<div class="habit${m[2].startsWith('<p>') ? ' long' : ''}"><h3>${m[0]}</h3><p>${m[1]}</p><div class="ev">${ev(m)}</div></div>`).join('')}</section>
   <section class="schools"><div class="wrap"><div class="head"><h2>What other schools do</h2><p>Six schools worth learning from, with one idea to take from each.</p></div><div class="sch">${SCHOOLS.map(s => `<article><h3>${s[0]}</h3><p class="wh">${s[1]}</p><p>${s[2]}</p><p class="bo">${s[3]}</p><a href="${s[4]}" target="_blank" rel="noopener">${s[5] || 'Read their story'}</a></article>`).join('')}</div></div></section>
   <section class="wrap"><div class="head"><h2>What to organise before Term 1</h2><p>Doing these early will save lesson time. The first three need a decision before the year begins.</p></div><div class="chk">${CHECKS.map(c => `<div><h3>${c[0]}</h3><p>${c[1]}</p>${c[2] ? '<span class="urg">Needs a decision</span>' : ''}</div>`).join('')}</div></section>`;
 }
@@ -284,6 +284,9 @@ function go(e) {
 }
 $('.yrs').innerHTML = YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}" aria-label="${y.label}, ${y.robot}">${y.short}</a>`).join('');
 $$('[data-img]').forEach(i => i.src = IMG[i.dataset.img]);
+// The research under a habit. Long notes show our judgement first and fold the studies away, open when printed.
+function ev(m) { const l = m.slice(3).map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join(''), k = m[2].indexOf('<p><b>Our judgement.'); return k < 0 ? m[2] + l : `${m[2].slice(k)}<details><summary>What the research says ${ic('down')}</summary><div class="evs">${m[2].slice(0, k)}${l}</div></details>`; }
+addEventListener('beforeprint', () => $$('.habit details').forEach(d => d.open = true));
 addEventListener('hashchange', go);
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey) return; if (a.hash === location.hash) { e.preventDefault(); go(); } else keepSpot(a.getAttribute('href')); });
 go();
