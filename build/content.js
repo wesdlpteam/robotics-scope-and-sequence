@@ -163,7 +163,7 @@ const YEARS = [
   mix: [['The child thinks doubling the speed must double the distance.', 'Test it, then look at the graph. Let the data answer.'], ['The child changes speed, time and heading in one go.', 'Cover two of the three values with a sticky note. Only one can move.']],
   words: ['value', 'heading', 'speed', 'seconds', 'trial', 'average'],
   groups: 'Groups of three: coder, measurer, recorder.',
-  before: ['A flat BOLT takes about six hours to charge, so start the night before.', 'Solid blue lights on the case mean charged. A full charge gives at least two hours of rolling.', 'Aim BOLT again before every run.', 'BOLT connects by Bluetooth. Use the Sphero Edu app on an iPad, or open Sphero Edu in Chrome or Edge on a laptop. Safari and Firefox will not connect.'],
+  before: ['A flat BOLT takes about six hours to charge, so start the night before.', 'Solid blue lights on the case mean charged. A full charge gives at least two hours of rolling.', 'Aim BOLT again before every run, so its blue tail light faces you.', 'BOLT connects by Bluetooth. Use the Sphero Edu app on an iPad, or open Sphero Edu in Chrome or Edge on a laptop. Safari and Firefox will not connect.'],
   care: 'Roll on carpet or a mat with walls of books. BOLT is waterproof, but it must be dry before it goes back in the case.',
   alt: 'Students use tablets to drive BOLT robots across a large floor map', photoCredit: 'Sphero',
   links: [['Sphero Edu', 'https://edu.sphero.com/']],
@@ -214,9 +214,9 @@ const YEARS = [
   },
   lessons: [
     ['Write the brief', 'No robot yet. Interview someone with a real need. Write three things the machine must do, with a number in each one.', 'Turn a need into something you can test.', 1],
-    ['A base you can trust', 'Build a driving base and run it one metre, five times. Record the drift. Fix the build before touching the code.', 'Tell a building problem from a coding problem.'],
+    ['A base you can trust', 'Build a driving base on wheels and run it one metre, five times. Record how far it drifts sideways. Fix the build before touching the code.', 'Tell a building problem from a coding problem.'],
     ['Sense, then decide', 'Read the sensor live at five distances. Use the readings to choose a limit, then make the robot stop before the wall.', 'Set a sensor limit from real data.'],
-    ['Give it a name', 'Put speed and distance into variables. Make your own block for a job you do more than once.', 'Write code that is easy to change.'],
+    ['Give it a name', 'Put speed and distance into variables, which are named places to keep a number. Make your own block for a job you do more than once.', 'Write code that is easy to change.'],
     ['Prove it', 'Run it ten times. Graph the results. Change one thing and run it ten more.', 'Compare two versions with evidence.'],
     ['Show the evidence', 'Present to the person you designed for: what it does, how often it works, where it fails and what comes next.', 'Evaluate a solution honestly.']
   ],

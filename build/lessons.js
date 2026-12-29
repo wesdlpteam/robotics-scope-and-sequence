@@ -211,7 +211,7 @@ const PLANS = {
     steps: [
       [5, 'One quick look', `Look at a clear desk, then push a toy car along it by a fixed plan: forward five times. A child slides a block in front after the second push. Keep to the plan and let it bump.`, `It looked once. What went wrong?`],
       [10, 'Check once', `Run last lesson's code, but add the box after Ari has started. It has already done its only check, so it keeps going.`, `Why did Ari not stop?`],
-      [15, 'Check every time', `Pairs put the if inside the repeat, with a short drive each time around. They test it with the box in three different places.`, `Put the check inside the repeat.`],
+      [15, 'Check every time', `Pairs drag the if block into the repeat block, with a short drive each time around. They test it with the box in three different places.`, `Put the check inside the repeat.`],
       [10, 'Inside or outside?', `Move the if outside the loop and run both versions. Pairs explain the difference to another pair.`, `Inside or outside? What changes?`],
       [5, 'Always checking', `Think of things that keep checking, such as a smoke alarm, an automatic door or a lifeguard. Save the code again for next lesson.`, `What keeps checking all day?`]],
     ask: `Where in the code does it check again?`,
@@ -239,7 +239,7 @@ const PLANS = {
   { need: ['One charged BOLT and one device for each group', 'Carpet or a mat, with books for walls', 'Masking tape to mark each stop'],
     steps: [
       [5, 'Which way is forward?', `Put BOLT on the floor and ask which side is the front. Nobody can tell, which is why it has to be aimed.`, `Which way is forward for a ball?`],
-      [10, 'Aim it', `Show how to aim BOLT so its forward matches yours. Each group does it twice.`, `Aim first. Every time.`],
+      [10, 'Aim it', `Show how to aim. Stand behind BOLT, choose Aim in the app and turn BOLT until its blue tail light faces you. Now its forward is your forward. Each group does it twice.`, `Aim first. Every time.`],
       [15, 'Three numbers', `Groups run one roll: a heading, a speed and two seconds. They mark the stop with tape and write the three numbers on it.`, `Heading. Speed. Time. Where does it stop?`],
       [10, 'What does yours control?', `Give each group one of the three numbers. They change it, then show the class what it controls.`, `What does your number control?`],
       [5, 'Read the roll', `Write one roll on the board. Students point to where BOLT would go.`, `Heading 90. Speed 60. 2 seconds. Point!`]],
@@ -341,7 +341,7 @@ const PLANS = {
   { need: ['Working robots, and the code each group saved last lesson', 'A sample program that uses the same number in six places'],
     steps: [
       [5, 'Find every 40', `Show code with the number 40 in six places. Ask them to change the speed, and count how many edits it takes.`, `Change the speed. How many places?`],
-      [10, 'Name the number', `Swap each 40 for a variable called speed. Change it once and run it.`, `One name. One change.`],
+      [10, 'Name the number', `A variable is a named place to keep a number. Swap each 40 for a variable called speed. Change it once and run it.`, `One name. One change.`],
       [15, 'Tidy your own code', `Groups put speed and stopping distance into variables. Then they make their own block for a job that comes up more than once.`, `Which job do you do more than once?`],
       [10, 'Read a stranger\'s code', `Groups swap devices. Can the other group tell what the code does from the names alone?`, `Can they read your code without you?`],
       [5, 'Best name', `Vote for the clearest name in the room.`, `Which name says exactly what it does?`]],
