@@ -236,7 +236,7 @@ const PLANS = {
       [5, 'In between', `Point to 45, then 135. Ask what heading would take you to the door.`, `What heading is the door?`]],
     ask: `Which numbers decide how far you go?`,
     stuck: `Use only the four main headings.`, more: `Work out the heading that brings the walker back to the start.` },
-  { need: ['One charged BOLT and one device for each group', 'Carpet or a mat, with books for walls', 'Masking tape to mark each stop'],
+  { need: ['One charged BOLT and one device for each group, already connected', 'Carpet or a mat, with books for walls', 'Masking tape to mark each stop'],
     steps: [
       [5, 'Which way is forward?', `Put BOLT on the floor and ask which side is the front. Nobody can tell, which is why it has to be aimed.`, `Which way is forward for a ball?`],
       [10, 'Aim it', `Show how to aim. Stand behind BOLT, choose Aim in the app and turn BOLT until its blue tail light faces you. Now its forward is your forward. Each group does it twice.`, `Aim first. Every time.`],
@@ -321,7 +321,7 @@ const PLANS = {
       [5, 'Could it fail?', `Swap briefs. For each line, ask how you would know if the machine had failed.`, `How would you know if it failed?`]],
     ask: `How would you measure that?`,
     stuck: `Start with "It must stop within" and let them finish the sentence.`, more: `Put the three lines in order, and say which one you would give up first.` },
-  { need: ['Charged SPIKE Prime kits and devices', 'A line one metre long for each group', 'Tape measures and a student sheet for each group', 'One finished base with a loose wheel, for a group that gets stuck'],
+  { need: ['Charged SPIKE Prime kits and devices, already connected', 'A line one metre long for each group', 'Tape measures and a student sheet for each group', 'One finished base with a loose wheel, for a group that gets stuck'],
     steps: [
       [5, 'Is it the code?', `Show or describe a robot that keeps driving off to one side. List every possible reason before anyone touches a laptop.`, `It will not drive straight. Why?`],
       [20, 'Build the base', `Groups build a simple driving base with two wheels. If this is their first SPIKE build, give the build a lesson of its own.`, `Simple. Strong. Straight.`],
