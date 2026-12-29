@@ -608,7 +608,7 @@ footer :focus-visible { outline-color: #fff; }
   .try .wrap { padding-top: 24px; padding-bottom: 60px; } .try .head { margin-bottom: 16px; align-items: center; } .try .head h2 { font-size: 34px; } .try .head h2 br { display: none; } .try .head p { font-size: 17px; }
   .sim .view > svg { max-height: max(300px, calc(100vh - 236px)); } .sim .ctl { padding: 20px 24px; gap: 13px; } .sim .msg { min-height: 66px; padding: 11px 14px; font-size: 16px; } .try .sim .view { align-content: start; }
 }
-@media screen and (min-width: 861px) and (max-height: 800px) { .try .blk.rep { padding: 6px 10px 8px; } .try .blk .in > div { min-height: 38px; padding: 5px 12px; } .try .slides { gap: 5px; } }
+@media screen and (min-width: 861px) and (max-height: 800px) { .sim .blk.rep { padding: 6px 10px 8px; } .sim .blk .in > div { min-height: 38px; padding: 5px 12px; } .sim .slides { gap: 5px; } #dsim .ctl { gap: 10px; } .dlead { margin-bottom: 16px; } }
 @media screen and (min-width: 861px) and (max-height: 700px) {
   .try .wrap { padding-top: 14px; } .try .head { margin-bottom: 10px; } .try .head h2 { font-size: 28px; } .sim .ctl { padding: 14px 22px; gap: 9px; } .sim .view > svg { max-height: max(300px, calc(100vh - 196px)); }
 }
