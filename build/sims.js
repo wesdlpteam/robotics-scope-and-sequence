@@ -25,7 +25,7 @@ const TOP = {
 
 const SIMS = [
 /* ---------------- Prep: press, go ---------------- */
-{ title: 'Get Tale-Bot to the library', lead: 'Same buttons as the real robot. Plan the whole trip first, then press go.', word: 'That is a sequence.', means: 'You put the moves in order and the robot followed them exactly, mistakes included. Every other idea in this guide builds on this one.',
+{ title: 'Get Tale-Bot to the library', lead: 'Same buttons as the real robot. Plan the whole trip first, then press go.', word: 'That is a sequence.', means: 'Put the moves in order and the robot follows them exactly, mistakes included. Every other idea in this guide builds on this one.',
   mount(el) {
     const N = 5, M = 4, C = 100, A = animator(), P = [];
     const ctr = (c, r) => [20 + c * C + C / 2, 20 + r * C + C / 2];
@@ -154,7 +154,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 4: heading, speed, time ---------------- */
-{ title: 'Roll BOLT onto the target', lead: 'Three numbers control every roll. Change one at a time and compare your results.', word: 'That is a fair test.', means: 'You changed a value, measured what happened and used the result to choose the next one. Roll the same code twice and see how much the results vary.',
+{ title: 'Roll BOLT onto the target', lead: 'Three numbers control every roll. Change one at a time and compare your results.', word: 'That is a fair test.', means: 'Change one value, measure what happens and use the result to choose the next one. Roll the same code twice and see how much the results vary.',
   mount(el) {
     const A = animator(), X0 = 70, Y0 = 385, px = 2, T = { h: 55, d: 215 }, runs = []; let busy = false; const rad = h => (h - 90) * Math.PI / 180;
     const tx = X0 + T.d * px * Math.cos(rad(T.h)), ty = Y0 + T.d * px * Math.sin(rad(T.h));
@@ -179,7 +179,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 5: train it ---------------- */
-{ title: 'Train a monster spotter', lead: 'Grumpy monsters have spikes. Friendly ones are round. Somebody trained this model in a hurry, so test it first.', word: 'That is training data.', means: 'Nobody told the model that colour mattered. It picked that up from your examples. When a model is wrong, go and look at what it was shown.',
+{ title: 'Train a monster spotter', lead: 'Grumpy monsters have spikes. Friendly ones are round. Somebody trained this model in a hurry, so test it first.', word: 'That is training data.', means: 'Nobody tells the model what to look for. It finds a pattern in the examples you choose. When a model is wrong, go and look at what it was shown.',
   mount(el) {
     // s = spiky 0..1, c = coral 0..1. A nearest average model, which is simple enough to see through.
     const pool = [[0, 0], [.05, .08], [.08, 0], [0, 1], [.08, .95], [1, 1], [.92, .94], [1, .9], [1, 0], [.94, .06]], lab = [0, 0, 0, null, null, 1, 1, 1, null, null], test = [[.04, 1], [.96, .03], [.02, .03], [.98, .97], [.1, .9], [.9, .1]];
@@ -206,7 +206,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 6: threshold and trials ---------------- */
-{ title: 'Stop before the wall', lead: 'The brief says: stop between 5 and 10 cm from the wall, at least four times out of five. Choose your values, then prove it.', word: 'That is evidence.', means: 'One good run could be luck, so you tested it five times. Going slower takes longer but makes the stopping distance more consistent. Weighing up a trade-off like that is real engineering.',
+{ title: 'Stop before the wall', lead: 'The brief says: stop between 5 and 10 cm from the wall, at least four times out of five. Choose your values, then prove it.', word: 'That is evidence.', means: 'One good run could be luck, so test it five times. Going slower takes longer but makes the stopping distance more consistent. Weighing up a trade-off like that is real engineering.',
   mount(el) {
     const A = animator(), cm = 9, WX = 56, FY = 318, W = 196, H = W * 710 / 1000; let busy = false, dots = [];
     el.style.setProperty('--floor', '#EFEDED');
@@ -229,7 +229,7 @@ const SIMS = [
   } },
 
 /* ---------------- Extra: drone ---------------- */
-{ title: 'Through the hoop, onto the pad', lead: 'Take-off is always the same. You choose how far up and how far forward to fly. The last block is always land.', word: 'That is a third dimension.', means: 'On the floor, the robot moved forward and turned. In the air, the drone can also move up and down, and every flight has to finish with a safe landing.',
+{ title: 'Through the hoop, onto the pad', lead: 'Take-off is always the same. You choose how far up and how far forward to fly. The last block is always land.', word: 'That is a third dimension.', means: 'On the floor, a robot moves forward and turns. In the air, the drone can also move up and down, and every flight has to finish with a safe landing.',
   mount(el) {
     const A = animator(), cm = 2, FY = 400, X0 = 80, W = 130, H = W * 519 / 860, hoop = [150, 130], padX = 270; let busy = false;
     const X = d => X0 + d * cm, Y = h => FY - h * cm;
