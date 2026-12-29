@@ -42,7 +42,7 @@ const PLANS = {
   { need: ['Charged Tale-Bots, mats and arrow cards', 'A path with one wrong card for each group', 'A picture of where each path should end'],
     steps: [
       [5, 'My silly mistake', `Lay a path with a wrong turn in it and run it proudly. Look puzzled. Let the class tell you what happened.`, `Uh oh. What went wrong?`],
-      [5, 'Find it, swap it', `Point to each card as you run it again. Stop at the first wrong move, swap that one card and run it once more.`, `Find it. Swap it. Try again.`],
+      [5, 'Find it, swap it', `Point to each card as you run it again. Stop at the first wrong move, swap that one card and run it once more. The small lights on top of Tale-Bot match the button colours, so children can check their moves against the cards before they press go.`, `Find it. Swap it. Try again.`],
       [20, 'The fix-it team', `Each group gets a broken path. They act it out, find the wrong card and swap it. When it works, they put the wrong card back and pass it to the next group.`, `One card is wrong. Can you find it?`],
       [10, 'Make a tricky one', `Groups build a path, change one card in secret and swap with another group.`, `Hide one mistake for your friends.`],
       [5, 'Good mistakes', `Ask who found a mistake and what helped them see it.`, `How did you find it?`]],

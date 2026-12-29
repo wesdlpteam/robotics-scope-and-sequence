@@ -37,7 +37,7 @@ const YEARS = [
   before: ['Charge every robot the day before.', 'Use a mat with 10 cm squares. One press of forward moves Tale-Bot 10 cm.', 'Show children how to clear: hold the cross button for more than a second. A quick press only takes away the last move.', 'Put a sticky dot beside Tale-Bot\'s left side until children know left from right.'],
   care: 'Use the floor. The maker says to keep Tale-Bot away from high places and edges, because a fall can damage it.',
   alt: 'A child presses the buttons on top of a Tale-Bot robot', photoCredit: 'MatataStudio',
-  links: [['MatataStudio', 'https://matatastudio.com/']],
+  links: [['Tale-Bot Pro, from the maker', 'https://www.matatastudio.com/tale-bot-pro.html']],
   ac: ['AC9TDIFK01', 'AC9TDIFK02'], vc: ['VC2TDI2C02', 'VC2TDI2S01'],
   acNote: 'The Australian Curriculum does not ask for algorithms until Years 1 and 2. This is early practice, through play.'
 },
