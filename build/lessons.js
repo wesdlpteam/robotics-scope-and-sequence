@@ -334,7 +334,7 @@ const PLANS = {
       [5, 'Guess the number', `Hold the robot at a measured distance from the wall and ask what the sensor will say. Then read it live, at the top left of the coding screen in the SPIKE app. Tap the hub icon to change what a sensor shows.`, `What will the sensor say?`],
       [10, 'Five readings', `Groups take sensor readings at five distances and record each beside the ruler measurement.`, `Read it at five distances. Write it down.`],
       [15, 'Choose a limit', `Groups use their readings to choose when to stop. The check goes inside a loop: if the wall is close, stop; otherwise, keep driving. They run it, watch how far it rolls on and adjust.`, `When should it stop? Choose a number and test it.`],
-      [10, 'Go faster', `Increase the speed and keep the limit the same. Ask why the robot now ends up closer to the wall.`, `Go faster. Where does it stop now?`],
+      [10, 'Go faster', `Increase the speed a little at a time and keep the limit the same. Use a soft box as the wall. Ask why the robot now ends up closer to the wall.`, `Go faster. Where does it stop now?`],
       [5, 'Say why', `Each group gives its limit and the reading that led to it. Save the code, because the next lesson starts with it.`, `We chose this limit because...`]],
     ask: `Which reading made you choose that?`,
     stuck: `Keep the speed low and work only on the limit.`, more: `Make a table of speeds and the limit each one needs.` },
@@ -411,7 +411,7 @@ d6: [
       [10, 'How far out is it?', `Compare results between crews. Is the reading always out by the same amount, or does it vary?`, `Is it out by the same amount each time?`],
       [5, 'Use it', `Each crew uses its findings to change one height in its plan, then saves its code.`, `What will you change in your plan?`]],
     ask: `How much do you trust that number?`,
-    stuck: `Hover at one height only and take three readings.`, more: `Fly over a box and see what happens to the reading.` },
+    stuck: `Hover at one height only and take three readings.`, more: `Fly well above a low, soft box and see what happens to the reading.` },
   { need: ['Drones, laptops with the crew\'s code, and spare batteries', 'A marked flying area, the floor map and a pad with its centre marked', 'Tape measures, flight plans, student sheets and the checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until every drone is down, the motors have stopped and the safety officer calls all clear.`, `Safety officer, is it all clear?`],
@@ -439,7 +439,7 @@ const TRIP = [
 // say: the task. keep: things that stay the same, with a line to fill in. cols and rows: the table. graph: [along the bottom, up the side]. end: a sentence to finish. wide: more room in the last column. cards: a page of arrow cards to cut out instead. first: width of the first column. squares: a grid to draw on. label: the name on the button. also: a second page to print.
 const nums = n => Array.from({ length: n }, (_, k) => String(k + 1));
 const swatch = (c, t) => `<i class="sw" style="background:${c}"></i>${t}`;
-const CREW = { label: 'Crew checklist', say: 'Read every line aloud before each flight. Nobody flies until the safety officer has ticked them all.', cols: ['Check', 'Flight 1', 'Flight 2', 'Flight 3'], rows: ['An adult is with us, and our campus has said yes in writing', 'The area is clear, with doors and windows shut', 'Long hair is tied back', 'Everyone is behind the line', 'The battery is charged', 'The pilot can show how to land and how to do an emergency stop'], first: 52, end: 'Our safety officer is' };
+const CREW = { label: 'Crew checklist', say: 'Read every line aloud before each flight. Nobody flies until the safety officer has ticked them all.', cols: ['Check', 'Flight 1', 'Flight 2', 'Flight 3'], rows: ['An adult is with us, and our campus has said yes in writing', 'The area is clear, with doors and windows shut', 'Long hair is tied back', 'Everyone is behind the line', 'The battery is charged, and is not damaged or swollen', 'The pilot can show how to land and how to do an emergency stop'], first: 52, end: 'Our safety officer is' };
 const CREW10 = { ...CREW, say: 'Read every line aloud before each flight, and tick the column for that flight. Nobody flies until the safety officer has ticked every line.', cols: ['Check before flight', ...nums(10)] };
 const SHEETS = {
   'y1:2': { say: 'Try one new colour at a time. Draw or write what Indi does.', cols: ['Colour', 'What Indi does'], rows: [swatch('#8CC63F', 'Green'), swatch('#FF6FB5', 'Pink'), swatch('#3BA7E0', 'Blue'), swatch('#FFE14D', 'Yellow'), swatch('#F0503C', 'Red'), swatch('#A678D8', 'Purple')], first: 28, end: 'The colour that surprised us was' },

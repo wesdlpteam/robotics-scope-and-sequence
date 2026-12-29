@@ -661,7 +661,7 @@ footer :focus-visible { outline-color: #fff; }
   .uy { display: block; padding: 10pt 0; } .uy > header a { display: block; position: static; padding: 5pt 8pt; margin-bottom: 8pt; break-after: avoid; } .uy > header img { display: none; } .uy > header h2 { font-size: 15pt; } .fits { margin-top: 8pt; gap: 10pt 18pt; } .leaveh { margin: 10pt 0 2pt; } .leave li { padding: 4pt 0; break-inside: avoid; } .leave b { font-size: 10pt; } .fit dl { gap: 5pt; } .fit dt { font-size: 10.5pt; } .fit .do { padding: 6pt 8pt; }
   .lego.short .extra { display: none; } .road .lg5 li { padding: 3pt 0; } .lg5 a { font-size: 10.5pt; } .road .lg5 p, .road .lg5 .tag { font-size: 9pt; margin-top: 0; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }
-  .safe ~ .plan45 .mins li { padding: 4pt 0; } .safe ~ .plan45 .mins p { line-height: 1.35; } /* flight plans also carry the safety list, so close them up to stay on one page */
+  .safe ~ .plan45 .mins li { padding: 2.5pt 0; } .safe ~ .plan45 .mins p { line-height: 1.35; } /* flight plans also carry the safety list, so close them up to stay on one page */
   .tabs, .film, .stairs { display: none !important; }
   .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::before { display: none; } table.all { min-width: 0; width: 100%; font-size: 8.5pt; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
   .curn { max-width: none; padding: 4pt 0 6pt; } .curn p { font-size: 9pt; } .curn p + p { margin-top: 3pt; } .cd { break-inside: avoid; } .cur2 { grid-template-columns: 1fr 1fr !important; gap: 4pt 18pt; padding-bottom: 6pt; } .cur2 dt { margin-top: 5pt; font-size: 9pt; } .cur2 dd { font-size: 9pt; } .links { margin-top: 6pt; }
