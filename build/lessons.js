@@ -298,7 +298,7 @@ const PLANS = {
       [15, 'Test it properly', `Groups test with new people, odd angles and different light, ten tries in all. Every result goes in the table.`, `New people. New angles. Write down every result.`],
       [5, 'Look for a pattern', `Stop and read the tables. Do the mistakes have something in common?`, `What do the mistakes have in common?`],
       [15, 'Add what was missing', `Groups add the examples nobody thought of, train again and repeat the same ten tests.`, `Add what was missing. Test it again.`],
-      [5, 'Who was left out?', `Ask what could happen if a model like this was used on people who were missing from the examples.`, `Who did we forget to show it?`]],
+      [5, 'Who was left out?', `Ask what could happen if a model like this was used on people who were missing from the examples. Then ask who could not do the pose at all, and what they could use instead, such as a button.`, `Who did we forget to show it?`]],
     ask: `What kind of example have we never shown it?`,
     stuck: `Change one thing only, such as the light or the person.`, more: `Make the test harder, and predict the new score first.` },
   { need: ['Paper and sticky notes', 'Someone at school who could use a helper', 'Kits, if there is time to build'],

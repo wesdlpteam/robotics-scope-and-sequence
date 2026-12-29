@@ -434,6 +434,11 @@ const MOVES = [
   ['Make it for someone', 'A maze is fine for ten minutes. A delivery, a rescue or a helper for a Prep buddy lasts all term, and it brings in children who do not see themselves as robot people.', 'This advice is classroom practice. The closest study we found is small. Six year old girls who spent 20 minutes programming a robot were keener on programming, and felt better at robots, straight afterwards than girls who had not. It did not test making something for someone, or whether the interest lasted.', ['Master and others, 2017', 'https://doi.org/10.1016/j.jecp.2017.03.013']]
 ];
 
+// Beside our Year 5 extras. Whole paper read 2026-12-29, notes in the loop's RESEARCH.md.
+const STUDY5 = ['A study with this kit',
+  'In 2026, 46 Grade 3 students at one school in Türkiye spent eight weeks building with this LEGO kit. They kept asking if each machine followed a rule or learned from examples. By the end they explained AI much better than 47 students in two other classes, who had their usual lessons with no AI. It was a small study. One of the two researchers, a robotics expert, taught the lessons. They also wrote the test of what students understood, so your results may differ.',
+  ['Erbaş and Topçubaşı, 2026', 'https://doi.org/10.3390/jintelligence14100257']];
+
 const SCHOOLS = [
   ['International School of Amsterdam', 'Netherlands, Grade 2', 'Built a whole city for Ozobots as part of a PYP unit on community systems. The mayor came to open it.', 'Borrow this for Year 2: one shared floor city, with each group in charge of a block.', 'https://www.isa.nl/mayor-of-amstelveen-visits-grade-2-for-grand-opening-of-2msville/'],
   ['Pakenham Springs Primary School', 'Victoria', 'Noticed students were using robots without really knowing what the code blocks meant. Their advice: teach the first coding ideas before the robots come out.', 'It is why every year here starts with no robot.', 'https://dltv.vic.edu.au/case-study-pakenham-springs'],

@@ -431,6 +431,8 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 .road h3 a { color: inherit; text-decoration: none; } .road h3 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
 /* LEGO's own lessons */
 .road p.slot { font: 900 17.5px/1.4 var(--disp); }
+.study { max-width: 25em; } .study h3 { font: 800 18.7px/1.35 var(--disp); } .study p { font: 400 16px/1.55 var(--body); margin-top: 6px; } .study a { display: inline-block; padding: 4px 0; font-weight: 600; }
+@media screen and (min-width: 861px) { #extras .les { grid-template-rows: auto 1fr; } #extras .side { position: static; } #extras .road { grid-area: 1 / 2 / 3 / 3; } }
 .lego .seg { margin-top: 24px; background: #ffffff8c; } .lego .side .small { font: 400 17px/1.5 var(--body); }
 .lg5 { margin-top: 14px; } .road .lg5 li { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px 24px; padding: 14px 0; border-top: 1.5px solid #3a184440; } .road .lg5 li::before { content: none; }
 .lg5 a { color: inherit; font: 900 20px/1.3 var(--disp); } .road .lg5 p { font-size: 17px; margin-top: 3px; } .road .lg5 .tag { font: 800 15.5px/1.35 var(--disp); }
@@ -1101,6 +1103,11 @@ const MOVES = [
   ['Make it for someone', 'A maze is fine for ten minutes. A delivery, a rescue or a helper for a Prep buddy lasts all term, and it brings in children who do not see themselves as robot people.', 'This advice is classroom practice. The closest study we found is small. Six year old girls who spent 20 minutes programming a robot were keener on programming, and felt better at robots, straight afterwards than girls who had not. It did not test making something for someone, or whether the interest lasted.', ['Master and others, 2017', 'https://doi.org/10.1016/j.jecp.2017.03.013']]
 ];
 
+// Beside our Year 5 extras. Whole paper read 2026-12-29, notes in the loop's RESEARCH.md.
+const STUDY5 = ['A study with this kit',
+  'In 2026, 46 Grade 3 students at one school in Türkiye spent eight weeks building with this LEGO kit. They kept asking if each machine followed a rule or learned from examples. By the end they explained AI much better than 47 students in two other classes, who had their usual lessons with no AI. It was a small study. One of the two researchers, a robotics expert, taught the lessons. They also wrote the test of what students understood, so your results may differ.',
+  ['Erbaş and Topçubaşı, 2026', 'https://doi.org/10.3390/jintelligence14100257']];
+
 const SCHOOLS = [
   ['International School of Amsterdam', 'Netherlands, Grade 2', 'Built a whole city for Ozobots as part of a PYP unit on community systems. The mayor came to open it.', 'Borrow this for Year 2: one shared floor city, with each group in charge of a block.', 'https://www.isa.nl/mayor-of-amstelveen-visits-grade-2-for-grand-opening-of-2msville/'],
   ['Pakenham Springs Primary School', 'Victoria', 'Noticed students were using robots without really knowing what the code blocks meant. Their advice: teach the first coding ideas before the robots come out.', 'It is why every year here starts with no robot.', 'https://dltv.vic.edu.au/case-study-pakenham-springs'],
@@ -1452,7 +1459,7 @@ const PLANS = {
       [15, 'Test it properly', `Groups test with new people, odd angles and different light, ten tries in all. Every result goes in the table.`, `New people. New angles. Write down every result.`],
       [5, 'Look for a pattern', `Stop and read the tables. Do the mistakes have something in common?`, `What do the mistakes have in common?`],
       [15, 'Add what was missing', `Groups add the examples nobody thought of, train again and repeat the same ten tests.`, `Add what was missing. Test it again.`],
-      [5, 'Who was left out?', `Ask what could happen if a model like this was used on people who were missing from the examples.`, `Who did we forget to show it?`]],
+      [5, 'Who was left out?', `Ask what could happen if a model like this was used on people who were missing from the examples. Then ask who could not do the pose at all, and what they could use instead, such as a button.`, `Who did we forget to show it?`]],
     ask: `What kind of example have we never shown it?`,
     stuck: `Change one thing only, such as the light or the person.`, more: `Make the test harder, and predict the new score first.` },
   { need: ['Paper and sticky notes', 'Someone at school who could use a helper', 'Kits, if there is time to build'],
@@ -2302,7 +2309,7 @@ function year(i) {
   ${i === 5 ? legoSection() : ''}
   <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Three extras of ours' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Slot them in beside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each. The first needs no robot at all. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div></div>
     <ol class="road" id="road">${roadItems(lessonSet(i))}
-    <li class="fin" role="presentation"><div><span class="here"><img src="${IMG['r' + i]}" alt=""></span><p>${y.end}</p></div></li></ol></div></section>
+    <li class="fin" role="presentation"><div><span class="here"><img src="${IMG['r' + i]}" alt=""></span><p>${y.end}</p></div></li></ol>${i === 5 ? `<div class="study"><h3>${STUDY5[0]}</h3><p>${STUDY5[1]}</p><p><a href="${STUDY5[2][1]}" target="_blank" rel="noopener">${STUDY5[2][0]}</a></p></div>` : ''}</div></section>
   <section id="when"><div class="wrap"><div class="head"><h2>Units that fit, and why</h2><div id="cseg">${campusSeg()}</div></div><div id="fits"></div><p class="note">These are 2026 units, and they may change for 2027. Check your planner first.</p></div></section>
   <section class="lookf" id="look"><div class="wrap"><div class="head"><h2>What to look for</h2><p>Watch and listen while groups work. You will learn more from what they say than from where the robot ends up.</p></div>
     <div class="look3"><div><h3>Starting out</h3><p>${y.look[0]}</p></div><div><h3>Got it</h3><p>${y.look[1]}</p></div><div><h3>Ready for more</h3><p>${y.look[2]}</p></div></div>
