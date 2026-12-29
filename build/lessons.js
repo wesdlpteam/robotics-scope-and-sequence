@@ -3,7 +3,7 @@
 // ask: one question to carry around the room. stuck / more: one move each for groups who need a hand and groups who are flying.
 const PLANS = {
 0: [
-  { need: ['Masking tape', 'Arrow cards: forward, turn left, turn right', 'A soft toy or star for each group'],
+  { need: ['Masking tape, to mark a grid of squares on the floor for each group', 'Arrow cards: forward, turn left, turn right', 'A soft toy or star for each group'],
     steps: [
       [5, 'Robot on the loose', `You are the robot. Let the class steer you to the door with any words they like, and get stuck on purpose when the words are vague.`, `I am a robot. How do I get to the door?`],
       [10, 'Three words only', `Show the three arrow cards and stand up together. Say each word and do it. Forward is one square. A turn stays on the spot. Repeat until nobody takes a step when they turn.`, `Forward. Turn left. Turn right.`],
@@ -43,12 +43,12 @@ const PLANS = {
     steps: [
       [5, 'My silly mistake', `Lay a path with a wrong turn in it and run it proudly. Look puzzled. Let the class tell you what happened.`, `Uh oh. What went wrong?`],
       [5, 'Find it, swap it', `Point to each card as you run it again. Stop at the first wrong move, swap that one card and run it once more. The small lights on top of Tale-Bot match the button colours, so children can check their moves against the cards before they press go.`, `Find it. Swap it. Try again.`],
-      [20, 'The fix-it team', `Each group gets a broken path. They act it out, find the wrong card and swap it. When it works, they put the wrong card back and pass it to the next group.`, `One card is wrong. Can you find it?`],
+      [20, 'The fix-it team', `Each group gets a broken path and the picture of where it should end. They act it out, find the wrong card and swap it. When it works, they put the wrong card back and pass it to the next group.`, `One card is wrong. Can you find it?`],
       [10, 'Make a tricky one', `Groups build a path, change one card in secret and swap with another group.`, `Hide one mistake for your friends.`],
       [5, 'Good mistakes', `Ask who found a mistake and what helped them see it.`, `How did you find it?`]],
     ask: `Which move was the first one to go wrong?`,
     stuck: `Run one card at a time and hold clear in between.`, more: `Hide two mistakes in the same path.` },
-  { need: ['Charged Tale-Bots, mats and arrow cards', 'A story the class knows by heart', 'Three pictures from it for each group, and a fourth for groups who are ready for more'],
+  { need: ['Charged Tale-Bots, mats and arrow cards', 'The button wall from lesson 2', 'A story the class knows by heart', 'Three pictures from it for each group, and a fourth for groups who are ready for more'],
     steps: [
       [5, 'First, then, last', `Retell the story together with three actions, one for each part.`, `First, then, last. What happens?`],
       [10, 'Plan the story', `Groups put their three pictures on the mat and lay cards to visit them in order. Hold the robots back until a path is ready.`, `Put the pictures down. Plan the path.`],
@@ -59,7 +59,7 @@ const PLANS = {
     stuck: `Use two pictures, close together.`, more: `Add a fourth picture, or drive the story backwards and hear how it changes.` }
 ],
 1: [
-  { need: ['Large colour cards: green, yellow, red, pink and blue', 'A hall or playground', 'A big sheet of paper for the colour key'],
+  { need: ['Large colour cards: green, yellow, red, pink and blue, and a small set for each pair', 'A hall or playground', 'A big sheet of paper for the colour key'],
     steps: [
       [5, 'Green means go', `Play with green, yellow and red only. Children walk, slow down and freeze.`, `Green, go. Yellow, slow. Red, stop.`],
       [10, 'Add the turns', `Add pink for left and blue for right. Everyone starts by facing the same way. Call each colour as you hold it up, then stop calling it.`, `Pink turns left. Blue turns right.`],
@@ -106,7 +106,7 @@ const PLANS = {
     stuck: `Use a road with only three tiles.`, more: `Make two tiles trade places, so nothing is missing but the order is wrong.` },
   { need: ['Charged indis and tiles', 'Pencils and a student sheet for each group, with a grid to draw on', 'Letters or pictures to deliver', 'Boxes or blocks for the buildings'],
     steps: [
-      [5, 'Who needs something?', `Decide who is waiting and what they need. Put a building at each end of the space.`, `Who are we helping?`],
+      [5, 'Who needs something?', `Decide who is waiting and what they need, such as a letter or a picture. Put a building at each end of the space.`, `Who are we helping?`],
       [10, 'Draw the road', `Groups draw their road on grid paper: start on green, end on purple, at least two turns. Check the plan before you hand out tiles.`, `Green start. Two turns. Purple end.`],
       [15, 'Build it and roll it', `Groups build from the drawing and test it. If it goes wrong, they change one tile and mark the change on the plan.`, `Build your road. Change one tile at a time.`],
       [10, 'Read each other\'s roads', `Groups swap. The new group reads the road aloud, predicts the finish, then rolls it.`, `Read their road. Where does it go?`],
@@ -115,7 +115,7 @@ const PLANS = {
     stuck: `Build a road with one turn first, then draw what worked.`, more: `Go past two houses on the way to the last one.` }
 ],
 2: [
-  { need: ['Masking tape', 'A coin and a student sheet for each group', 'Paper arrows to use as signs'],
+  { need: ['Masking tape, to mark two crossroads for each group', 'A coin and a student sheet for each group', 'Paper arrows to use as signs'],
     steps: [
       [5, 'Which way?', `Walk up to a taped crossroad and stop. Ask which way to go. With no sign, one answer is as good as another.`, `No sign. Which way should I go?`],
       [10, 'Toss for it', `Groups walk to the crossroad ten times and toss a coin each time: heads left, tails right. They tally every trip.`, `Heads left. Tails right. Keep a tally.`],
@@ -168,7 +168,7 @@ const PLANS = {
       [10, 'Explain every code', `Pairs show their map to another pair, who point to a code and ask why it is there.`, `Why did you put that code there?`],
       [5, 'Would they like it?', `Ask what the person would thank them for, and what they might ask to change.`, `What would they say about your map?`]],
     ask: `Why that way, and not the other way?`,
-    stuck: `Give them a map with one junction finished and one to do.`, more: `Add a speed code where the person would need to take care.` }
+    stuck: `Finish the first junction with them, then let them do the second.`, more: `Add a speed code where the person would need to take care.` }
 ],
 3: [
   { need: ['A clapping pattern or a song with a chorus', 'Strips of paper', 'Coloured pencils'],
@@ -216,7 +216,7 @@ const PLANS = {
       [5, 'Always checking', `Think of things that keep checking, such as a smoke alarm, an automatic door or a lifeguard. Save the code again for next lesson.`, `What keeps checking all day?`]],
     ask: `Where in the code does it check again?`,
     stuck: `Put a finger on the code and move it around the loop together.`, more: `Make Ari turn away from the box and carry on.` },
-  { need: ['Charged Aris and connected devices', 'A real place, such as a corner of the library', 'Boxes for surprise objects', 'A student sheet for each pair, to plan the job'],
+  { need: ['The code each pair saved last lesson', 'Charged Aris and connected devices', 'A real place, such as a corner of the library', 'Boxes for surprise objects', 'A student sheet for each pair, to plan the job'],
     steps: [
       [5, 'Who needs a helper?', `Visit the place or look at a photo of it. What job comes around again and again?`, `What job needs doing again and again?`],
       [10, 'Plan it', `Pairs write what repeats, what Ari should look out for and what it should do then.`, `What repeats? What should it look out for?`],
@@ -283,7 +283,7 @@ const PLANS = {
     stuck: `Start with two legs.`, more: `Do it in less time without losing accuracy.` }
 ],
 5: [
-  { need: ['About 20 picture cards for each group', 'Sticky notes', 'Room to sort cards into two piles'],
+  { need: ['About 20 picture cards for each group', 'Room to sort cards into two piles'],
     steps: [
       [5, 'Yes or no', `Sort cards into yes and no by a secret rule. Students can call out guesses, but you only ever answer by sorting another card.`, `Which pile does this one go in?`],
       [15, 'Make a secret rule', `Groups choose a rule, sort ten cards and swap. The other group works out the rule from the examples alone.`, `What rule explains these piles?`],
@@ -309,7 +309,7 @@ const PLANS = {
       [10, 'Defend it', `Groups present one easy choice and one hard one. The class asks what could go wrong.`, `Convince us.`],
       [5, 'Not for a machine', `Ask each group for one job they would never give to a model.`, `What should a person always decide?`]],
     ask: `What is the worst thing that happens if it gets this wrong?`,
-    stuck: `Give them six ready-made jobs to sort.`, more: `Build the rule part, and act out the rest.` }
+    stuck: `Give them three jobs to sort: ring a bell at 9 am, recognise a wave, settle an argument.`, more: `Build the rule part, and act out the rest.` }
 ],
 6: [
   { need: ['Someone with a real need to interview', 'A student sheet for each group, to write the brief', 'Something to write or record with'],
@@ -321,7 +321,7 @@ const PLANS = {
       [5, 'Could it fail?', `Swap briefs. For each line, ask how you would know if the machine had failed.`, `How would you know if it failed?`]],
     ask: `How would you measure that?`,
     stuck: `Start with "It must stop within" and let them finish the sentence.`, more: `Put the three lines in order, and say which one you would give up first.` },
-  { need: ['Charged SPIKE Prime kits and devices', 'A line one metre long', 'Tape measures and a student sheet for each group'],
+  { need: ['Charged SPIKE Prime kits and devices', 'A line one metre long', 'Tape measures and a student sheet for each group', 'One finished base with a loose wheel, for a group that gets stuck'],
     steps: [
       [5, 'Is it the code?', `Show or describe a robot that keeps driving off to one side. List every possible reason before anyone touches a laptop.`, `It will not drive straight. Why?`],
       [20, 'Build the base', `Groups build a simple driving base with two wheels. If this is their first SPIKE build, give the build a lesson of its own.`, `Simple. Strong. Straight.`],
@@ -329,7 +329,7 @@ const PLANS = {
       [10, 'Push it by hand', `Roll it by hand on a flat floor with an even push. If it still drifts, look for the problem in the build. Fix the build, run it again and share what helped.`, `Push it by hand. Does it still drift?`]],
     ask: `Would any code fix that?`,
     stuck: `Give them a finished base with one loose wheel to find.`, more: `Add a load and see whether the drift changes.` },
-  { need: ['Driving bases from last lesson, each with a distance sensor fitted to the front', 'Rulers and a student sheet for each group', 'A wall or a solid box'],
+  { need: ['Driving bases from last lesson, each with a distance sensor fitted to the front', 'A charged device for each group', 'Rulers and a student sheet for each group', 'A wall or a solid box'],
     steps: [
       [5, 'Guess the number', `Hold the robot at a measured distance from the wall and ask what the sensor will say. Then read it live.`, `What will the sensor say?`],
       [10, 'Five readings', `Groups read the sensor at five distances. They write what it says beside what the ruler says.`, `Read it at five distances. Write it down.`],
@@ -363,7 +363,7 @@ const PLANS = {
       [20, 'Show the person', `Groups present to the person the machine was made for, then let them try it.`, `Show us. Then let them try it.`],
       [5, 'What did they say?', `Groups write down the most useful thing they heard and what they would do about it.`, `What would you change next?`]],
     ask: `What are you still not sure about?`,
-    stuck: `Give them the four sentence starters on cards.`, more: `Explain a choice where making one thing better made another thing worse.` }
+    stuck: `Take one sentence at a time, using the four prompts on the board.`, more: `Explain a choice where making one thing better made another thing worse.` }
 ],
 d5: [
   { need: ['Job cards: pilot, coder, spotter, safety officer', 'Tape or cones to mark the flying area', 'Your campus\'s permission to fly, in writing', 'The drone\'s controller and its manual, with the battery out of the drone'],
@@ -403,7 +403,7 @@ d6: [
       [5, 'Ready to fly?', `Crews read their landing target aloud. That is the number they will be judged on.`, `How close is close enough?`]],
     ask: `Could another crew fly this without asking you anything?`,
     stuck: `Plan two legs and a landing.`, more: `Plan around a no-fly area on the map.` },
-  { need: ['Drones, laptops, spare charged batteries and a marked flying area', 'A height scale on the wall', 'Student sheets and the crew checklist'],
+  { need: ['Drones, laptops, spare charged batteries and a marked flying area', 'A height scale on the wall, and each crew\'s flight plan', 'Student sheets and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Set the marker', `Put a measured scale on the wall, up to 150 cm. The height sensor reads no further than that. Look straight across at the drone, not up or down at it. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
@@ -412,7 +412,7 @@ d6: [
       [5, 'Use it', `Each crew uses what it found to change one height in its plan, then saves its code.`, `What will you change in your plan?`]],
     ask: `How much do you trust that number?`,
     stuck: `Hover at one height only and take three readings.`, more: `Fly over a box and see what happens to the reading.` },
-  { need: ['Drones, laptops with the crew\'s code, and spare batteries', 'The floor map, and a landing pad with its centre marked', 'Tape measures, student sheets and the crew checklist'],
+  { need: ['Drones, laptops with the crew\'s code, and spare batteries', 'A marked flying area, the floor map and a pad with its centre marked', 'Tape measures, flight plans, student sheets and the checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until every drone is down, the motors have stopped and the safety officer calls all clear.`, `Safety officer, is it all clear?`],
       [15, 'Five landings', `Crews fly the mission five times. They measure from the centre of the pad to the drone each time.`, `Five flights. Measure every landing.`],
