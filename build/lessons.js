@@ -371,7 +371,7 @@ d5: [
       [5, 'What could go wrong?', `Ask for every way an indoor flight could go wrong. Write them all down.`, `What could go wrong?`],
       [10, 'Four jobs', `Explain the pilot, coder, spotter and safety officer. Match each problem on the list to the person who would stop it.`, `Pilot. Coder. Spotter. Safety officer.`],
       [10, 'Mark it out', `Crews mark the flying area, the landing pad and the line that everyone stands behind.`, `Where is it safe to stand?`],
-      [15, 'Practise the stop', `Practise two actions on the controller. To land, hold L1 for three seconds, and the drone comes down under control. For an emergency stop, hold L1 and pull the left joystick down. That cuts the motors at once, so it is only for danger. Then walk through pretend flights where anyone can call stop. Swap jobs and repeat until every student can do it without prompting.`, `If anyone calls stop, we stop.`],
+      [15, 'Practise the stop', `Practise two actions on the controller. To land, hold L1 for three seconds, and the drone comes down under control. For an emergency stop, hold L1 and pull the left joystick down. That cuts the motors at once, so it is only for danger. Then walk through pretend flights where anyone can call stop. Swap jobs and repeat until every student can do both actions without prompting.`, `If anyone calls stop, we stop.`],
       [5, 'Crew check', `Each student explains somebody else's job.`, `What does the spotter do?`]],
     ask: `Who is allowed to call stop?`,
     stuck: `Give each job a one-line card to read aloud.`, more: `Write a checklist that another crew could use.` },
