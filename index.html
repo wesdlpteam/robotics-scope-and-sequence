@@ -666,6 +666,7 @@ footer :focus-visible { outline-color: #fff; }
   .uy { display: block; padding: 10pt 0; } .uy > header a { display: block; position: static; padding: 5pt 8pt; margin-bottom: 8pt; break-after: avoid; } .uy > header img { display: none; } .uy > header h2 { font-size: 15pt; } .fits { margin-top: 8pt; gap: 10pt 18pt; } .leaveh { margin: 10pt 0 2pt; } .leave li { padding: 4pt 0; break-inside: avoid; } .leave b { font-size: 10pt; } .fit dl { gap: 5pt; } .fit dt { font-size: 10.5pt; } .fit .do { padding: 6pt 8pt; }
   .lego.short .extra { display: none; } .road .lg5 li { padding: 3pt 0; } .lg5 a { font-size: 10.5pt; } .road .lg5 p, .road .lg5 .tag { font-size: 9pt; margin-top: 0; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }
+  .safe ~ .plan45 .mins li { padding: 4pt 0; } .safe ~ .plan45 .mins p { line-height: 1.35; } /* flight plans also carry the safety list, so close them up to stay on one page */
   .tabs, .film, .stairs { display: none !important; }
   .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::before { display: none; } table.all { min-width: 0; width: 100%; font-size: 8.5pt; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
   .cd { break-inside: avoid; } .cur2 { grid-template-columns: 1fr 1fr !important; gap: 4pt 18pt; padding-bottom: 6pt; } .cur2 dt { margin-top: 5pt; font-size: 9pt; } .cur2 dd { font-size: 9pt; } .links { margin-top: 6pt; }
@@ -1005,7 +1006,7 @@ const DRONE = {
   },
   look: ['Can do each crew job. Runs a take off and landing with support.', 'Codes a flight with height and direction, and lands on or near the pad.', 'Adjusts for drift using results, and improves another crew\'s safety plan.'],
   first: ['Every crew has done Ground school, the first Year 5 drone lesson. In Year 6, teach it first if they have not flown before.', 'Every pilot can show you how to land and how to do an emergency stop.'],
-  before: ['Get permission from your campus first, and check the current CASA rules. The maker lists this drone for ages 12 and up.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut. Avoid concrete, dark carpet and shiny floors.', 'Charge every battery the day before. Each one lasts 7 to 8 minutes and takes an hour to charge.', 'Crews of four: pilot, coder, spotter and safety officer. Only a few drones in the air at once.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight.'],
+  before: ['Get permission from your campus first, and check the current CASA rules. The maker lists this drone for ages 12 and up.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut. Avoid concrete, dark carpet and shiny floors.', 'Charge every battery the day before. Each one lasts 7 to 8 minutes and takes an hour to charge.', 'Crews of four: pilot, coder, spotter and safety officer. Only a few drones in the air at once.', 'Code the drone on a laptop or Chromebook with Chrome and a USB-A port. iPads will not work. Use the cable from the drone kit.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight.'],
   words: ['hover', 'height', 'drift', 'spotter', 'emergency stop'],
   links: [['CoDrone EDU', 'https://www.robolink.com/products/codrone-edu'], ['CoDrone EDU manual', 'https://docs.robolink.com/docs/CoDroneEDU/Resources/Digital-User-Manual/'], ['CASA drone rules', 'https://www.casa.gov.au/drones']]
 };
@@ -1151,7 +1152,7 @@ const SCHOOLS = [
 const CHECKS = [
   ['SPIKE Prime for Year 6', 'LEGO stopped selling it directly on 30 June 2026. Count the sets you own and list any missing parts now. LEGO says the spares it keeps are for warranty repairs, so do not count on buying more. The app is supported until 30 June 2031. LEGO has not named a direct replacement, but it now points schools to its Computer Science & AI kits.', 1],
   ['Ari and the WiFi', 'iPads can only reach Ari over WiFi, and the first setup needs a computer. Ari can only join a 2.4 GHz network, so tell ICT that first. Ask them to try one robot on the school network before you buy or hand out the class set.', 1],
-  ['CoDrone EDU', 'The maker lists this drone for ages 12 and up, and most Year 5 and 6 students are younger than that. Agree on whether your students will fly it, and who approves flying at each campus. Check the current CASA rules too. Nothing leaves the ground until that is in writing.', 1],
+  ['CoDrone EDU', 'The maker lists this drone for ages 12 and up, and most Year 5 and 6 students are younger than that. Agree on whether your students will fly it, and who approves flying at each campus. Check the current CASA rules too. Crews also need a laptop or Chromebook to code it, because iPads will not work. Nothing leaves the ground until that is in writing.', 1],
   ['Tale-Bot Pro', 'The maker\'s guide says one step is 10 cm and one turn is a quarter turn, so check that your mats have 10 cm squares. Tale-Bot turns itself off after an hour without use, and it will not run while it is charging.'],
   ['BOLT', 'Sphero now sells BOLT+ in place of the original. Both suit this sequence, but the charging cases are different, so do not mix them.'],
   ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, agree on who has them when before the year starts.']
@@ -1567,7 +1568,7 @@ d5: [
       [5, 'Crew check', `Each student explains somebody else's job.`, `What does the spotter do?`]],
     ask: `Who is allowed to call stop?`,
     stuck: `Give each job a one-line card to read aloud.`, more: `Write a checklist that another crew could use.` },
-  { need: ['One CoDrone EDU and two charged batteries for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist, printed from this page'],
+  { need: ['One CoDrone EDU, a laptop and two charged batteries for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist, printed from this page'],
     steps: [
       [10, 'Checks first', `Crews run the checklist: area clear, hair tied back, doors and windows shut, everyone behind the line.`, `Safety officer, is it all clear?`],
       [5, 'Three blocks', `Show take off, hover for three seconds, land. Ask what would happen without the last one.`, `Take off. Hover. Land.`],
@@ -1575,7 +1576,7 @@ d5: [
       [10, 'How still was it?', `Ask why the drone moved when the code said stay. Think about air vents, other drones and the floor.`, `The code said stay. Why did it move?`]],
     ask: `What ends this flight?`,
     stuck: `Fly the finished code once before they build their own.`, more: `Hover for longer and measure how far it drifts.` },
-  { need: ['Drones with spare charged batteries', 'A marked flying area with a landing pad', 'Planning paper, and the crew checklist printed from this page'],
+  { need: ['Drones, laptops and spare charged batteries', 'A marked flying area with a landing pad', 'Planning paper, and the crew checklist printed from this page'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Draw it twice', `Sketch a square flight from above, then from the side. The side view is new, because it shows height.`, `Draw it from above. Now draw it from the side.`],
@@ -1595,7 +1596,7 @@ d6: [
       [5, 'Ready to fly?', `Crews read their landing target aloud. That is the number they will be judged on.`, `How close is close enough?`]],
     ask: `Could another crew fly this without asking you anything?`,
     stuck: `Plan two legs and a landing.`, more: `Plan around a no-fly area on the map.` },
-  { need: ['Drones with spare charged batteries, and a marked flying area', 'A height scale on the wall', 'Student sheets and the crew checklist'],
+  { need: ['Drones, laptops, spare charged batteries and a marked flying area', 'A height scale on the wall', 'Student sheets and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Set the marker', `Put a measured scale on the wall, up to 150 cm. The height sensor reads no further than that. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
@@ -1604,7 +1605,7 @@ d6: [
       [5, 'Use it', `Each crew uses what it found to change one height in its plan, then saves its code.`, `What will you change in your plan?`]],
     ask: `How much do you trust that number?`,
     stuck: `Hover at one height only and take three readings.`, more: `Fly over a box and see what happens to the reading.` },
-  { need: ['Drones, spare charged batteries and the crew\'s code', 'The floor map and marked landing pad', 'Tape measures, student sheets and the crew checklist'],
+  { need: ['Drones, laptops with the crew\'s code, and spare batteries', 'The floor map, and a landing pad with its centre marked', 'Tape measures, student sheets and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until the safety officer calls all clear.`, `Safety officer, is it all clear?`],
       [15, 'Five landings', `Crews fly the mission five times. They measure from the centre of the pad to the drone each time.`, `Five flights. Measure every landing.`],

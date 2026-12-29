@@ -375,7 +375,7 @@ d5: [
       [5, 'Crew check', `Each student explains somebody else's job.`, `What does the spotter do?`]],
     ask: `Who is allowed to call stop?`,
     stuck: `Give each job a one-line card to read aloud.`, more: `Write a checklist that another crew could use.` },
-  { need: ['One CoDrone EDU and two charged batteries for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist, printed from this page'],
+  { need: ['One CoDrone EDU, a laptop and two charged batteries for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist, printed from this page'],
     steps: [
       [10, 'Checks first', `Crews run the checklist: area clear, hair tied back, doors and windows shut, everyone behind the line.`, `Safety officer, is it all clear?`],
       [5, 'Three blocks', `Show take off, hover for three seconds, land. Ask what would happen without the last one.`, `Take off. Hover. Land.`],
@@ -383,7 +383,7 @@ d5: [
       [10, 'How still was it?', `Ask why the drone moved when the code said stay. Think about air vents, other drones and the floor.`, `The code said stay. Why did it move?`]],
     ask: `What ends this flight?`,
     stuck: `Fly the finished code once before they build their own.`, more: `Hover for longer and measure how far it drifts.` },
-  { need: ['Drones with spare charged batteries', 'A marked flying area with a landing pad', 'Planning paper, and the crew checklist printed from this page'],
+  { need: ['Drones, laptops and spare charged batteries', 'A marked flying area with a landing pad', 'Planning paper, and the crew checklist printed from this page'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Draw it twice', `Sketch a square flight from above, then from the side. The side view is new, because it shows height.`, `Draw it from above. Now draw it from the side.`],
@@ -403,7 +403,7 @@ d6: [
       [5, 'Ready to fly?', `Crews read their landing target aloud. That is the number they will be judged on.`, `How close is close enough?`]],
     ask: `Could another crew fly this without asking you anything?`,
     stuck: `Plan two legs and a landing.`, more: `Plan around a no-fly area on the map.` },
-  { need: ['Drones with spare charged batteries, and a marked flying area', 'A height scale on the wall', 'Student sheets and the crew checklist'],
+  { need: ['Drones, laptops, spare charged batteries and a marked flying area', 'A height scale on the wall', 'Student sheets and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Set the marker', `Put a measured scale on the wall, up to 150 cm. The height sensor reads no further than that. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
@@ -412,7 +412,7 @@ d6: [
       [5, 'Use it', `Each crew uses what it found to change one height in its plan, then saves its code.`, `What will you change in your plan?`]],
     ask: `How much do you trust that number?`,
     stuck: `Hover at one height only and take three readings.`, more: `Fly over a box and see what happens to the reading.` },
-  { need: ['Drones, spare charged batteries and the crew\'s code', 'The floor map and marked landing pad', 'Tape measures, student sheets and the crew checklist'],
+  { need: ['Drones, laptops with the crew\'s code, and spare batteries', 'The floor map, and a landing pad with its centre marked', 'Tape measures, student sheets and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until the safety officer calls all clear.`, `Safety officer, is it all clear?`],
       [15, 'Five landings', `Crews fly the mission five times. They measure from the centre of the pad to the drone each time.`, `Five flights. Measure every landing.`],
