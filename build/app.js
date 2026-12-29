@@ -36,6 +36,9 @@ function road(kind, w, big) {
 const ro = new ResizeObserver(es => es.forEach(e => { const w = e.contentRect.width; if (w > 4) { const s = e.target.firstElementChild; s.setAttribute('viewBox', `0 0 ${w} 88`); s.innerHTML = road(+e.target.dataset.road, w, e.target.classList.contains('herol')); } }));
 const roadBox = (i, cls) => `<div class="${cls}" data-road="${i}" aria-hidden="true"><svg></svg></div>`;
 
+// If most of the robot's floor is off screen when someone presses go, bring it back so they see the run.
+document.addEventListener('click', e => { const g = e.target.closest?.('[data-go], [data-m="go"]'), v = g && g.closest('.sim')?.querySelector('.view'); if (!v) return; const r = v.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; if (Math.min(r.bottom, innerHeight) - Math.max(r.top, top) < r.height * .6) v.scrollIntoView({ block: 'start' }); }, true);
+
 /* ---------- Home ---------- */
 const FIT = [ // how each robot sits in its panel: width, collapsed scale, collapsed nudge, open nudge
   ['96%', .62, '0', '4%'], ['92%', .6, '0', '4%'], ['76%', .74, '0', '10%'], ['70%', .78, '0', '10%'], ['78%', .72, '0', '8%'], ['88%', .64, '0', '8%'], ['104%', .58, '0', '4%'], ['96%', .62, '0', '4%']];

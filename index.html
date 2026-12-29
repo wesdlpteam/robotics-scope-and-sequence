@@ -607,6 +607,11 @@ footer :focus-visible { outline-color: #fff; }
   .run { height: 150px; } .run .rob { max-width: 84px; } .mk { width: 32px; height: 32px; margin-left: -16px; bottom: 34px; border-width: 4px; } .bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px; } .bar .btn { padding: 0 8px; min-width: 0; justify-content: center; } .tm, .nv { display: contents; } .tm output { min-width: 0; } .tm [data-b=time] { order: 1; grid-column: 1 / -1; } .nv .btn { order: 2; }
 }
 
+/* On a phone the robot stays in view above its controls. The monster spotter is too tall for this, and so are tablets and very short screens. */
+@media screen and (max-width: 560px) and (min-height: 620px) {
+  .sim:not(:has(.mons)) .ctl * { scroll-margin-top: 76vw; }
+  .sim:not(:has(.mons)) { display: block; overflow: clip; } .sim:not(:has(.mons)) .view { position: sticky; top: calc(var(--top) + 51px); z-index: 5; box-shadow: 0 10px 14px -12px #2b281f80; }
+}
 @media (max-width: 400px) {
   .panel .say strong { font-size: 22px; }
 }
@@ -2185,6 +2190,9 @@ function road(kind, w, big) {
 }
 const ro = new ResizeObserver(es => es.forEach(e => { const w = e.contentRect.width; if (w > 4) { const s = e.target.firstElementChild; s.setAttribute('viewBox', `0 0 ${w} 88`); s.innerHTML = road(+e.target.dataset.road, w, e.target.classList.contains('herol')); } }));
 const roadBox = (i, cls) => `<div class="${cls}" data-road="${i}" aria-hidden="true"><svg></svg></div>`;
+
+// If most of the robot's floor is off screen when someone presses go, bring it back so they see the run.
+document.addEventListener('click', e => { const g = e.target.closest?.('[data-go], [data-m="go"]'), v = g && g.closest('.sim')?.querySelector('.view'); if (!v) return; const r = v.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; if (Math.min(r.bottom, innerHeight) - Math.max(r.top, top) < r.height * .6) v.scrollIntoView({ block: 'start' }); }, true);
 
 /* ---------- Home ---------- */
 const FIT = [ // how each robot sits in its panel: width, collapsed scale, collapsed nudge, open nudge
