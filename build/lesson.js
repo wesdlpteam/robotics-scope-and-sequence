@@ -32,7 +32,7 @@ function lesson(i, flight, n) {
       <a class="backto" href="${L.back}">${ic('back')}${L.all}</a>
       <h1>${l[0]}</h1><p class="yr">${L.name}, ${L.what} ${n} of ${N}, ${l[3] ? `no ${flight ? 'drone' : 'robot'} needed` : 'with ' + L.robot}</p>
       <p class="idea">Students can ${lower(l[2])}</p>${l[4] ? `<p class="idea">${l[4]}</p>` : ''}
-      <div class="acts"><button type="button" class="btn" data-board="0">Show it on the board ${ic('play')}</button><button type="button" class="btn line" id="print">Print this plan ${ic('print')}</button>${tickBox(L.key, n, l[0])}</div></div>
+      <div class="acts"><button type="button" class="btn" data-board="0">Show it on the board ${ic('play')}</button><button type="button" class="btn line" id="print">Print this plan ${ic('print')}</button>${SHEETS[L.key + ':' + n] ? `<button type="button" class="btn line" id="sheetb" aria-label="Student sheet, print it">Student sheet ${ic('print')}</button>` : ''}${tickBox(L.key, n, l[0])}</div></div>
     <div class="ready"><h2>Have ready</h2><ul>${P.need.map(x => `<li>${ic('tick')}${x}</li>`).join('')}</ul></div></div>
     <nav class="stops" aria-label="${L.all}" style="--n:${N}">${roadBox(L.road, 'srl')}<img class="rob" src="${L.img}" alt="" style="--at:${n}">
       <ol>${L.list.map((x, k) => `<li><a href="${L.at(k + 1)}" ${k + 1 === n ? 'aria-current="page"' : ''} class="${taught(L.key).includes(k + 1) ? 'did' : ''}"><i aria-hidden="true"><span>${k + 1}</span>${ic('tick')}</i><span class="nmn"><span class="sr">${k + 1}. </span>${x[0]}<span class="sr dn">${taught(L.key).includes(k + 1) ? ', taught' : ''}</span></span></a></li>`).join('')}</ol></nav></section>
@@ -43,9 +43,19 @@ function lesson(i, flight, n) {
     <p class="kw"><b>Words to use out loud</b>${L.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
   ${best ? `<section class="wrap fitin"><h2>Finish inside a unit</h2><p>At ${CAMPUS[campus]}, <b>${best.title}</b> fits ${best.fit === 'good' ? 'the unit' : 'part of the unit'} "${unit(best.u).ci.replace(/\.$/, '')}". ${best.why} ${best.idea}${best.limit ? ' <b>What it leaves out.</b> ' + best.limit : ''}</p><p><a class="btn line" href="${L.when}">See the units that fit ${ic('go')}</a></p></section>` : ''}
   <nav class="lnext${dark}" aria-label="Other lessons">${side(n - 1, 'pv')}${side(n + 1, 'nx') || `<a href="${L.back}" class="nx"><span>That was the last one</span><b>Back to ${L.name}</b></a>`}</nav></div>`;
-  $('#print').onclick = () => print();
+  $('#print').onclick = () => { clearSheet(); print(); };
+  if ($('#sheetb')) $('#sheetb').onclick = () => { clearSheet(); document.body.insertAdjacentHTML('beforeend', sheet(L, n)); document.body.classList.add('sheeting'); print(); };
   $$('[data-board]').forEach(b => b.onclick = () => openBoard(L, n, +b.dataset.board, b));
   onTick(app, () => $$('.stops li a').forEach((a, k) => { const on = taught(L.key).includes(k + 1); a.classList.toggle('did', on); $('.dn', a).textContent = on ? ', taught' : ''; }));
+}
+// The student sheet is only there to be printed, and never prints with the plan. It goes on the next tap or key, not on afterprint, in case a tablet reports that too early.
+const clearSheet = () => { document.body.classList.remove('sheeting'); $$('.rsheet').forEach(x => x.remove()); };
+['pointerdown', 'keydown', 'hashchange'].forEach(e => addEventListener(e, clearSheet, true));
+function sheet(L, n) {
+  const s = SHEETS[L.key + ':' + n], line = t => `<p class="fill"><span>${t}</span><i></i></p>`;
+  const grid = s.graph ? `<figure class="graph"><svg viewBox="0 0 640 330" role="img" aria-label="Empty graph"><path d="${Array.from({ length: 13 }, (_, k) => `M${40 + k * 50} 10V290`).join('')}${Array.from({ length: 9 }, (_, k) => `M40 ${10 + k * 35}H640`).join('')}" stroke="#B9B4BD" fill="none"/><path d="M40 10V290H640" stroke="#2B281F" stroke-width="3" fill="none"/><text x="340" y="322" text-anchor="middle">${s.graph[0]}</text><text transform="translate(20 150) rotate(-90)" text-anchor="middle">${s.graph[1]}</text></svg></figure>` : '';
+  return `<section class="rsheet${s.rows.length > 6 ? ' many' : s.rows.length < 5 && !s.graph ? ' few' : ''}" style="${vars(L.y)}"><p class="rs0">${L.name}, ${L.what} ${n}</p><h1>${L.list[n - 1][0]}</h1><p class="say">${s.say}</p>${line('Names')}${s.keep ? `<div class="keep">${s.keep.map(line).join('')}</div>` : ''}
+    <table>${/^\d+$/.test(s.rows[0]) ? `<colgroup><col style="width:13%">${s.wide ? `<col span="${s.cols.length - 2}"><col style="width:36%">` : ''}</colgroup>` : ''}<thead><tr>${s.cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr><th scope="row">${r}</th>${'<td></td>'.repeat(s.cols.length - 1)}</tr>`).join('')}</tbody></table>${grid}${line(s.end)}<p class="fill"><i></i></p></section>`;
 }
 function onTick(box, then) { $$('[data-done]', box).forEach(c => c.onchange = () => { const [k, n] = c.dataset.done.split(':'); setTaught(k, +n, c.checked); then(); }); }
 

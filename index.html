@@ -607,6 +607,7 @@ footer :focus-visible { outline-color: #fff; }
   .run { height: 150px; } .run .rob { max-width: 84px; } .mk { width: 32px; height: 32px; margin-left: -16px; bottom: 34px; border-width: 4px; } .bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px; } .bar .btn { padding: 0 8px; min-width: 0; justify-content: center; } .tm, .nv { display: contents; } .tm output { min-width: 0; } .tm [data-b=time] { order: 1; grid-column: 1 / -1; } .nv .btn { order: 2; }
 }
 
+@media screen and (max-width: 560px) { .lhero .acts { gap: 10px; } .lhero .acts .btn.line { padding-left: 15px; padding-right: 15px; } }
 /* On a phone the robot stays in view above its controls. The monster spotter is too tall for this, and so are tablets and very short screens. */
 @media screen and (max-width: 560px) and (min-height: 620px) {
   .sim:not(:has(.mons)) .ctl * { scroll-margin-top: 76vw; }
@@ -620,8 +621,14 @@ footer :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+.rsheet { display: none; }
 @media print {
   @page { size: A4; margin: 13mm; }
+  body.sheeting > :not(.rsheet) { display: none !important; }
+  .rsheet { display: block; color: var(--ink); border-top: 7pt solid var(--bg); padding-top: 10pt; } .rsheet h1 { font-size: 26pt; color: var(--purple); margin: 2pt 0 4pt; } .rsheet .rs0 { font: 700 11pt/1.3 var(--disp); } .rsheet .say { font-size: 13pt; line-height: 1.4; max-width: none; margin-bottom: 16pt; }
+  .rsheet .fill { display: flex; align-items: end; gap: 8pt; min-height: 24pt; font: 700 12pt/1.3 var(--disp); max-width: none; } .rsheet .fill i { flex: 1; min-width: 60pt; border-bottom: 1.2pt solid var(--ink); } .rsheet .keep { display: flex; gap: 18pt; margin-top: 8pt; } .rsheet .keep .fill { flex: 1; }
+  .rsheet table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 18pt 0 16pt; } .rsheet th, .rsheet td { border: 1.2pt solid var(--ink); padding: 6pt 8pt; font: 700 12pt/1.25 var(--disp); text-align: left; } .rsheet thead th { background: var(--tint); color: var(--ink); vertical-align: bottom; } .rsheet tbody tr { height: 44pt; } .rsheet.many tbody tr { height: 31pt; } .rsheet.few tbody tr { height: 72pt; }
+  .rsheet .graph { margin: 0 0 12pt; } .rsheet .graph svg { width: 100%; height: auto; } .rsheet .graph text { font: 700 15px var(--disp); fill: #2B281F; }
   :root { --top: 0px; }
   body { font-size: 10.5pt; }
   .tripw, .upto, .open, .here, .stops, .fitin .btn, .backto, .lnext, .done { display: none !important; } #road li.up { grid-template-columns: 30pt 1fr; }
@@ -1283,7 +1290,7 @@ const PLANS = {
     stuck: `Build a road with one turn first, then draw what worked.`, more: `Go past two houses on the way to the last one.` }
 ],
 2: [
-  { need: ['Masking tape', 'A coin for each group', 'Paper arrows to use as signs'],
+  { need: ['Masking tape', 'A coin and a student sheet for each group', 'Paper arrows to use as signs'],
     steps: [
       [5, 'Which way?', `Walk up to a taped crossroad and stop. Ask which way to go. With no sign, one answer is as good as another.`, `No sign. Which way should I go?`],
       [10, 'Toss for it', `Groups walk to the crossroad ten times and toss a coin each time: heads left, tails right. They tally every trip.`, `Heads left. Tails right. Keep a tally.`],
@@ -1301,7 +1308,7 @@ const PLANS = {
       [5, 'Fix my line', `Show a line with three problems and ask what to fix first.`, `What is wrong with my line?`]],
     ask: `How do you know it was the line, and not Ari?`,
     stuck: `Trace over the sample line until the thickness feels right.`, more: `Find the smallest gap that stops Ari.` },
-  { need: ['Charged Aris, markers and paper', 'The Ozobot colour code chart', 'A timer for each pair'],
+  { need: ['Charged Aris, markers and paper', 'The Ozobot colour code chart', 'A timer and a student sheet for each pair'],
     steps: [
       [5, 'Creep, walk, run', `Children move along a line as you hold up slow, cruise and fast.`, `Slow. Cruise. Fast.`],
       [10, 'How to draw a code', `Draw a straight line with one code on it. Show the small squares touching, in the right order, with space on both sides. Run it.`, `Small squares. Touching. In the right order.`],
@@ -1310,7 +1317,7 @@ const PLANS = {
       [5, 'The backwards code', `Draw a code the wrong way around and ask what Ari will read.`, `Does the order matter?`]],
     ask: `What did you keep the same so that it was fair?`,
     stuck: `Rule the small boxes for them, so they only have to colour.`, more: `Use two codes on one line, so Ari slows down for a crossing and then speeds up.` },
-  { need: ['Charged Aris and markers', 'A sheet with one junction for each pair', 'A tally table: left, straight on, right'],
+  { need: ['Charged Aris and markers', 'A sheet with one junction for each pair', 'A student sheet for each pair, to tally the trips'],
     steps: [
       [5, 'Predict ten', `Show a junction with no code. Each pair writes down how many times out of ten Ari will go left.`, `Ten trips. How many will go left?`],
       [15, 'Let Ari guess', `Pairs run Ari through ten times and tally each trip. Add all the tallies together on the board.`, `No code. Ten trips. Keep a tally.`],
@@ -1357,7 +1364,7 @@ const PLANS = {
       [5, 'Explain a block', `The child who had the device explains one block to the child who had the plan.`, `Explain one block to your partner.`]],
     ask: `What can you say in blocks that you could not draw?`,
     stuck: `Run a single block before adding the next one.`, more: `Change one number and predict where Ari will finish before running it.` },
-  { need: ['Charged Aris and connected devices', 'A clear floor or large sheets of paper', 'A class table: shape, repeats, turn'],
+  { need: ['Charged Aris and connected devices', 'A clear floor or large sheets of paper', 'A student sheet for each pair, or the same table on the board'],
     steps: [
       [5, 'Walk a square', `One child walks a square while the class calls each move. Write down all eight instructions.`, `What are the moves in a square?`],
       [10, 'The long way', `Pairs code the square with every block written out, then run it.`, `Code a square. Write out every block.`],
@@ -1413,7 +1420,7 @@ const PLANS = {
       [5, 'Read the roll', `Write one roll on the board. Students point to where BOLT would go.`, `Heading 90. Speed 60. 2 seconds. Point!`]],
     ask: `What will happen if you forget to aim?`,
     stuck: `Keep the heading at 0 and change only the speed.`, more: `Add a second roll that brings BOLT home.` },
-  { need: ['Charged BOLTs and devices', 'Tape measures and masking tape', 'A results table and graph paper'],
+  { need: ['Charged BOLTs and devices', 'Tape measures and masking tape', 'A student sheet for each group, with a table and a graph to fill in'],
     steps: [
       [5, 'A terrible test', `Change the speed, the time and the surface all at once, then say you know which one mattered. Let the class object.`, `What is wrong with my test?`],
       [5, 'What stays the same?', `Agree on it as a class: same speed, same heading, same start. Only the time changes. Choose a slow speed so four seconds still fits in the room.`, `Change the time. Keep the rest the same.`],
@@ -1422,7 +1429,7 @@ const PLANS = {
       [5, 'What does it say?', `Ask for one sentence that uses the graph as its reason.`, `When the time goes up, the distance...`]],
     ask: `How would you know if you had changed two things?`,
     stuck: `Mark each stop with tape and compare them by eye before measuring.`, more: `Use the graph to predict 5 seconds without rolling it.` },
-  { need: ['Charged BOLTs and devices', 'Tape measures and masking tape', 'A table with room for three trials'],
+  { need: ['Charged BOLTs and devices', 'Tape measures and masking tape', 'A student sheet for each group'],
     steps: [
       [5, 'Same spot?', `Roll once and mark where it stops. Ask where the same code will stop next time, and mark a few guesses with tape.`, `Same code again. Same spot?`],
       [15, 'Three trials', `Groups run the same code three times and measure each one. They write down all three, including the odd one.`, `Run it three times. Write down all three.`],
@@ -1431,7 +1438,7 @@ const PLANS = {
       [5, 'Which would you trust?', `Show two sets of three results, one close together and one spread out. Ask which they trust more, and why.`, `Which results would you trust?`]],
     ask: `What would you say to someone who left out the odd one?`,
     stuck: `Use a calculator for the average and spend the time on the why.`, more: `Find the gap between your highest and lowest roll. Can you shrink it?` },
-  { need: ['The graphs from lesson 3', 'Charged BOLTs and devices', 'Tape targets and tape measures'],
+  { need: ['The graphs from lesson 3', 'Charged BOLTs and devices', 'Tape targets, tape measures and a student sheet for each group'],
     steps: [
       [5, 'Read the graph', `Point to a distance that nobody tested and ask how many seconds would get there.`, `How many seconds for 150 cm?`],
       [5, 'Across, then down', `Show the method. Go across from the distance, then down to the time. Write the number before you roll.`, `Across. Down. Write it. Roll it.`],
@@ -1440,7 +1447,7 @@ const PLANS = {
       [5, 'One last call', `Give a final distance. Every group commits to a time, then you roll one of them together.`, `Final prediction. How many seconds?`]],
     ask: `What in your graph makes you say that?`,
     stuck: `Choose a distance close to one they have already tested.`, more: `Hit the same distance at a different speed.` },
-  { need: ['Charged BOLTs and devices', 'A floor map with someone to rescue and two obstacles', 'A planning sheet: heading, speed, time, reason'],
+  { need: ['Charged BOLTs and devices', 'A floor map with someone to rescue and two obstacles', 'A student sheet for each group, to plan the three legs'],
     steps: [
       [5, 'Someone is stuck', `Show the map and the problem. Ask how BOLT could reach them in three rolls.`, `Can we reach them in three rolls?`],
       [10, 'Plan three legs', `Groups measure each leg and choose a heading, speed and time from their data. Every number gets a reason.`, `Three legs. A reason for every number.`],
@@ -1460,7 +1467,7 @@ const PLANS = {
       [5, 'Learning from examples', `Explain that some computer programs learn this way. They get examples, and nobody tells them the rule.`, `It only knows what it has seen.`]],
     ask: `Could a different rule fit the same examples?`,
     stuck: `Use a rule you can see straight away, such as legs or no legs.`, more: `Find the smallest set of examples that still gives the rule away.` },
-  { need: ['The model each group trained in Copy That, on a device with a camera', 'A results table: what we showed it, what it said, right or wrong', 'A few volunteers who were not in the examples'],
+  { need: ['The model each group trained in Copy That, on a device with a camera', 'A student sheet for each group, to record ten tests', 'A few volunteers who were not in the examples'],
     steps: [
       [5, 'Try to fool it', `Take one group's model and show it something silly. It will still give an answer.`, `Can we fool it?`],
       [15, 'Test it properly', `Groups test with new people, odd angles and different light, ten tries in all. Every result goes in the table.`, `New people. New angles. Write down every result.`],
@@ -1489,7 +1496,7 @@ const PLANS = {
       [5, 'Could it fail?', `Swap briefs. For each line, ask how you would know if the machine had failed.`, `How would you know if it failed?`]],
     ask: `How would you measure that?`,
     stuck: `Start with "It must stop within" and let them finish the sentence.`, more: `Put the three lines in order, and say which one you would give up first.` },
-  { need: ['Charged SPIKE Prime kits and devices', 'A line one metre long', 'Tape measures and a table for five runs'],
+  { need: ['Charged SPIKE Prime kits and devices', 'A line one metre long', 'Tape measures and a student sheet for each group'],
     steps: [
       [5, 'Is it the code?', `Show or describe a robot that keeps driving off to one side. List every possible reason before anyone touches a laptop.`, `It will not drive straight. Why?`],
       [20, 'Build the base', `Groups build a simple driving base with two wheels. If this is their first SPIKE build, give the build a lesson of its own.`, `Simple. Strong. Straight.`],
@@ -1497,7 +1504,7 @@ const PLANS = {
       [10, 'Push it by hand', `Roll it by hand. If it drifts then, the build is the problem. Fix the build, run it again and share what helped.`, `Push it by hand. Does it still drift?`]],
     ask: `Would any code fix that?`,
     stuck: `Give them a finished base with one loose wheel to find.`, more: `Add a load and see whether the drift changes.` },
-  { need: ['Driving bases with a distance sensor on the front', 'Rulers', 'A wall or a solid box'],
+  { need: ['Driving bases with a distance sensor on the front', 'Rulers and a student sheet for each group', 'A wall or a solid box'],
     steps: [
       [5, 'Guess the number', `Hold the robot at a measured distance from the wall and ask what the sensor will say. Then read it live.`, `What will the sensor say?`],
       [10, 'Five readings', `Groups read the sensor at five distances. They write what it says beside what the ruler says.`, `Read it at five distances. Write it down.`],
@@ -1515,7 +1522,7 @@ const PLANS = {
       [5, 'Best name', `Vote for the clearest name in the room.`, `Which name says exactly what it does?`]],
     ask: `If this number changed, where else would you have to change it?`,
     stuck: `Make one variable together, then let them do the second.`, more: `Give your own block an input, so one block can do the job at two sizes.` },
-  { need: ['Working robots, code and the brief', 'A table for two sets of ten runs', 'Graph paper or a spreadsheet'],
+  { need: ['Working robots, code and the brief', 'A student sheet for each group, with room for two sets of ten runs', 'Graph paper or a spreadsheet'],
     steps: [
       [5, 'One good run', `Run a robot once, get a good result and say you are finished. Let the class object.`, `It worked once. Are we done?`],
       [10, 'Ten runs', `Groups run their machine ten times against the brief and record every result.`, `Ten runs. Write down every one.`],
@@ -1571,7 +1578,7 @@ d6: [
       [5, 'Ready to fly?', `Crews read their landing target aloud. That is the number they will be judged on.`, `How close is close enough?`]],
     ask: `Could another crew fly this without asking you anything?`,
     stuck: `Plan two legs and a landing.`, more: `Plan around a no-fly area on the map.` },
-  { need: ['Drones with spare charged batteries, and a marked flying area', 'A height scale on the wall', 'A recording table and the crew checklist'],
+  { need: ['Drones with spare charged batteries, and a marked flying area', 'A height scale on the wall', 'Student sheets and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Set the marker', `Put a measured scale on the wall, up to 150 cm. The height sensor reads no further than that. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
@@ -1580,7 +1587,7 @@ d6: [
       [5, 'Use it', `Each crew changes one number in its flight plan because of what it found.`, `What will you change in your plan?`]],
     ask: `How much do you trust that number?`,
     stuck: `Hover at one height only and take three readings.`, more: `Fly over a box and see what happens to the reading.` },
-  { need: ['Drones with spare charged batteries, and the floor map', 'A landing pad with its centre marked', 'Tape measures, a results table and the crew checklist'],
+  { need: ['Drones with spare charged batteries, and the floor map', 'A landing pad with its centre marked', 'Tape measures, a student sheet for each crew and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until the safety officer calls all clear.`, `Safety officer, is it all clear?`],
       [15, 'Five landings', `Crews fly the mission five times. They measure from the centre of the pad to the drone each time.`, `Five flights. Measure every landing.`],
@@ -1602,6 +1609,26 @@ const TRIP = [
   { h: 'Year 5 says it in examples.', p: `Nobody writes a rule for the signal. Students show the model poses that mean turn and poses that do not, and it learns the difference.` },
   { h: 'Year 6 says it with proof.', p: `The robot finds the corner by itself with a sensor. Students choose the limit from real readings, then run it ten times to show that it works.` }
 ];
+
+// One printed page for lessons where students write results down. Key: lesson set and lesson number.
+// say: the task. keep: things that stay the same, with a line to fill in. cols and rows: the table. graph: [along the bottom, up the side]. end: a sentence to finish. wide: more room in the last column.
+const nums = n => Array.from({ length: n }, (_, k) => String(k + 1));
+const SHEETS = {
+  'y2:1': { say: 'Make ten trips with the coin, then ten trips with the sign. Make one tally mark for every trip.', cols: ['', 'Left', 'Right'], rows: ['Toss the coin, 10 trips', 'Follow the sign, 10 trips'], end: 'The sign changed the trips because' },
+  'y2:3': { say: 'Draw three lines of the same length. Put a different speed code on each one and time Ari.', cols: ['Code', 'My guess: slowest, middle or fastest?', 'Time in seconds'], rows: ['Slow', 'Cruise', 'Fast'], end: 'The code changed' },
+  'y2:4': { say: 'Send Ari through the corner ten times with no code, then ten times with your code. Make one tally mark for every trip.', keep: ['With no code, how many out of 10 will go left? Our guess:'], cols: ['', 'Left', 'Straight on', 'Right'], rows: ['No code, 10 trips', 'With our code, 10 trips'], end: 'At this corner, Ari will' },
+  'y3:3': { say: 'Make each shape with one repeat. Write down the two numbers that worked.', cols: ['Shape', 'How many repeats?', 'How big is each turn?', 'Repeats times turn'], rows: ['Square', 'Triangle', 'Hexagon', 'Our own shape:'], end: 'The pattern we found is' },
+  'y4:3': { say: 'Roll for 1, 2, 3 and 4 seconds. Change the time and nothing else.', keep: ['Speed', 'Heading', 'Surface'], cols: ['Time', 'Distance in cm'], rows: ['1 second', '2 seconds', '3 seconds', '4 seconds'], graph: ['Time in seconds', 'Distance in cm'], end: 'When the time goes up, the distance' },
+  'y4:4': { say: 'Run exactly the same code three times. Write down all three, even the odd one.', keep: ['Speed', 'Heading', 'Time'], cols: ['Roll', 'Distance in cm', 'After we kept one thing steadier'], rows: ['1', '2', '3', 'Average'], end: 'The results were different because' },
+  'y4:5': { say: 'Use your graph to choose a time. Write it down before you roll.', cols: ['New distance', 'Time we chose', 'Roll 1 missed by', 'Roll 2 missed by'], rows: ['', '', '', ''], end: 'We chose that time because the graph' },
+  'y4:6': { say: 'Plan three legs to reach the rescue. Every number needs a reason.', cols: ['Leg', 'Heading', 'Speed', 'Time', 'How do you know?'], wide: 1, rows: nums(3), end: 'The number we trust most is' },
+  'y5own:2': { say: 'Test the model ten times. Add the examples it was missing, then do the same ten tests again.', cols: ['Test', 'What we showed it', 'First model: right or wrong?', 'New model: right or wrong?'], rows: nums(10), end: 'The mistakes had this in common:' },
+  'y6:2': { say: 'Drive one metre, five times. Measure how far the robot drifts to the side.', cols: ['Run', 'Drift in cm', 'Drift after we fixed the build'], rows: nums(5), end: 'When we pushed it by hand, it' },
+  'y6:3': { say: 'Hold the robot at five distances from the wall. Compare the ruler with the sensor.', cols: ['Reading', 'The ruler says', 'The sensor says', 'They differ by'], rows: nums(5), end: 'We chose this limit because' },
+  'y6:5': { say: 'Run it ten times. Change one thing, then run it ten more.', keep: ['The one thing we changed'], cols: ['Run', 'Version 1', 'Version 2'], rows: nums(10), end: 'Version 2 is better, or only lucky, because' },
+  'd6:2': { say: 'Hover at a set height. Compare the drone with the scale on the wall, up to 150 cm.', cols: ['Hover', 'The plan says', 'The wall says', 'The drone says', 'Wall and drone differ by'], rows: nums(4), end: 'Because of this, we changed our flight plan by' },
+  'd6:3': { say: 'Fly the mission five times. Measure from the centre of the pad to the drone, once the safety officer calls all clear.', keep: ['The one thing we changed'], cols: ['Flight', 'Distance from centre in cm', 'After our change'], rows: [...nums(5), 'Average'], end: 'The two averages tell us' }
+};
 
 // Eight small robots to play with, one for each year. Each mount(el, year) draws into el and returns a stop function.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1962,7 +1989,7 @@ function lesson(i, flight, n) {
       <a class="backto" href="${L.back}">${ic('back')}${L.all}</a>
       <h1>${l[0]}</h1><p class="yr">${L.name}, ${L.what} ${n} of ${N}, ${l[3] ? `no ${flight ? 'drone' : 'robot'} needed` : 'with ' + L.robot}</p>
       <p class="idea">Students can ${lower(l[2])}</p>${l[4] ? `<p class="idea">${l[4]}</p>` : ''}
-      <div class="acts"><button type="button" class="btn" data-board="0">Show it on the board ${ic('play')}</button><button type="button" class="btn line" id="print">Print this plan ${ic('print')}</button>${tickBox(L.key, n, l[0])}</div></div>
+      <div class="acts"><button type="button" class="btn" data-board="0">Show it on the board ${ic('play')}</button><button type="button" class="btn line" id="print">Print this plan ${ic('print')}</button>${SHEETS[L.key + ':' + n] ? `<button type="button" class="btn line" id="sheetb" aria-label="Student sheet, print it">Student sheet ${ic('print')}</button>` : ''}${tickBox(L.key, n, l[0])}</div></div>
     <div class="ready"><h2>Have ready</h2><ul>${P.need.map(x => `<li>${ic('tick')}${x}</li>`).join('')}</ul></div></div>
     <nav class="stops" aria-label="${L.all}" style="--n:${N}">${roadBox(L.road, 'srl')}<img class="rob" src="${L.img}" alt="" style="--at:${n}">
       <ol>${L.list.map((x, k) => `<li><a href="${L.at(k + 1)}" ${k + 1 === n ? 'aria-current="page"' : ''} class="${taught(L.key).includes(k + 1) ? 'did' : ''}"><i aria-hidden="true"><span>${k + 1}</span>${ic('tick')}</i><span class="nmn"><span class="sr">${k + 1}. </span>${x[0]}<span class="sr dn">${taught(L.key).includes(k + 1) ? ', taught' : ''}</span></span></a></li>`).join('')}</ol></nav></section>
@@ -1973,9 +2000,19 @@ function lesson(i, flight, n) {
     <p class="kw"><b>Words to use out loud</b>${L.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
   ${best ? `<section class="wrap fitin"><h2>Finish inside a unit</h2><p>At ${CAMPUS[campus]}, <b>${best.title}</b> fits ${best.fit === 'good' ? 'the unit' : 'part of the unit'} "${unit(best.u).ci.replace(/\.$/, '')}". ${best.why} ${best.idea}${best.limit ? ' <b>What it leaves out.</b> ' + best.limit : ''}</p><p><a class="btn line" href="${L.when}">See the units that fit ${ic('go')}</a></p></section>` : ''}
   <nav class="lnext${dark}" aria-label="Other lessons">${side(n - 1, 'pv')}${side(n + 1, 'nx') || `<a href="${L.back}" class="nx"><span>That was the last one</span><b>Back to ${L.name}</b></a>`}</nav></div>`;
-  $('#print').onclick = () => print();
+  $('#print').onclick = () => { clearSheet(); print(); };
+  if ($('#sheetb')) $('#sheetb').onclick = () => { clearSheet(); document.body.insertAdjacentHTML('beforeend', sheet(L, n)); document.body.classList.add('sheeting'); print(); };
   $$('[data-board]').forEach(b => b.onclick = () => openBoard(L, n, +b.dataset.board, b));
   onTick(app, () => $$('.stops li a').forEach((a, k) => { const on = taught(L.key).includes(k + 1); a.classList.toggle('did', on); $('.dn', a).textContent = on ? ', taught' : ''; }));
+}
+// The student sheet is only there to be printed, and never prints with the plan. It goes on the next tap or key, not on afterprint, in case a tablet reports that too early.
+const clearSheet = () => { document.body.classList.remove('sheeting'); $$('.rsheet').forEach(x => x.remove()); };
+['pointerdown', 'keydown', 'hashchange'].forEach(e => addEventListener(e, clearSheet, true));
+function sheet(L, n) {
+  const s = SHEETS[L.key + ':' + n], line = t => `<p class="fill"><span>${t}</span><i></i></p>`;
+  const grid = s.graph ? `<figure class="graph"><svg viewBox="0 0 640 330" role="img" aria-label="Empty graph"><path d="${Array.from({ length: 13 }, (_, k) => `M${40 + k * 50} 10V290`).join('')}${Array.from({ length: 9 }, (_, k) => `M40 ${10 + k * 35}H640`).join('')}" stroke="#B9B4BD" fill="none"/><path d="M40 10V290H640" stroke="#2B281F" stroke-width="3" fill="none"/><text x="340" y="322" text-anchor="middle">${s.graph[0]}</text><text transform="translate(20 150) rotate(-90)" text-anchor="middle">${s.graph[1]}</text></svg></figure>` : '';
+  return `<section class="rsheet${s.rows.length > 6 ? ' many' : s.rows.length < 5 && !s.graph ? ' few' : ''}" style="${vars(L.y)}"><p class="rs0">${L.name}, ${L.what} ${n}</p><h1>${L.list[n - 1][0]}</h1><p class="say">${s.say}</p>${line('Names')}${s.keep ? `<div class="keep">${s.keep.map(line).join('')}</div>` : ''}
+    <table>${/^\d+$/.test(s.rows[0]) ? `<colgroup><col style="width:13%">${s.wide ? `<col span="${s.cols.length - 2}"><col style="width:36%">` : ''}</colgroup>` : ''}<thead><tr>${s.cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr><th scope="row">${r}</th>${'<td></td>'.repeat(s.cols.length - 1)}</tr>`).join('')}</tbody></table>${grid}${line(s.end)}<p class="fill"><i></i></p></section>`;
 }
 function onTick(box, then) { $$('[data-done]', box).forEach(c => c.onchange = () => { const [k, n] = c.dataset.done.split(':'); setTaught(k, +n, c.checked); then(); }); }
 

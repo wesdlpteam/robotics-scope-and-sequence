@@ -598,6 +598,7 @@ footer :focus-visible { outline-color: #fff; }
   .run { height: 150px; } .run .rob { max-width: 84px; } .mk { width: 32px; height: 32px; margin-left: -16px; bottom: 34px; border-width: 4px; } .bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px; } .bar .btn { padding: 0 8px; min-width: 0; justify-content: center; } .tm, .nv { display: contents; } .tm output { min-width: 0; } .tm [data-b=time] { order: 1; grid-column: 1 / -1; } .nv .btn { order: 2; }
 }
 
+@media screen and (max-width: 560px) { .lhero .acts { gap: 10px; } .lhero .acts .btn.line { padding-left: 15px; padding-right: 15px; } }
 /* On a phone the robot stays in view above its controls. The monster spotter is too tall for this, and so are tablets and very short screens. */
 @media screen and (max-width: 560px) and (min-height: 620px) {
   .sim:not(:has(.mons)) .ctl * { scroll-margin-top: 76vw; }
@@ -611,8 +612,14 @@ footer :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+.rsheet { display: none; }
 @media print {
   @page { size: A4; margin: 13mm; }
+  body.sheeting > :not(.rsheet) { display: none !important; }
+  .rsheet { display: block; color: var(--ink); border-top: 7pt solid var(--bg); padding-top: 10pt; } .rsheet h1 { font-size: 26pt; color: var(--purple); margin: 2pt 0 4pt; } .rsheet .rs0 { font: 700 11pt/1.3 var(--disp); } .rsheet .say { font-size: 13pt; line-height: 1.4; max-width: none; margin-bottom: 16pt; }
+  .rsheet .fill { display: flex; align-items: end; gap: 8pt; min-height: 24pt; font: 700 12pt/1.3 var(--disp); max-width: none; } .rsheet .fill i { flex: 1; min-width: 60pt; border-bottom: 1.2pt solid var(--ink); } .rsheet .keep { display: flex; gap: 18pt; margin-top: 8pt; } .rsheet .keep .fill { flex: 1; }
+  .rsheet table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 18pt 0 16pt; } .rsheet th, .rsheet td { border: 1.2pt solid var(--ink); padding: 6pt 8pt; font: 700 12pt/1.25 var(--disp); text-align: left; } .rsheet thead th { background: var(--tint); color: var(--ink); vertical-align: bottom; } .rsheet tbody tr { height: 44pt; } .rsheet.many tbody tr { height: 31pt; } .rsheet.few tbody tr { height: 72pt; }
+  .rsheet .graph { margin: 0 0 12pt; } .rsheet .graph svg { width: 100%; height: auto; } .rsheet .graph text { font: 700 15px var(--disp); fill: #2B281F; }
   :root { --top: 0px; }
   body { font-size: 10.5pt; }
   .tripw, .upto, .open, .here, .stops, .fitin .btn, .backto, .lnext, .done { display: none !important; } #road li.up { grid-template-columns: 30pt 1fr; }
