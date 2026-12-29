@@ -43,12 +43,12 @@ function trip(el) {
     await a.run(450, () => {});
     if (i === 0) { lit(0); await up(SY, SY - C, 560); lit(1); await up(SY - C, JY, 560); lit(2); await turn(); lit(3); await across(JX, JX + C, 560); lit(4); await across(JX + C, GX, 560); }
     else {
-      if (i !== 2 && i !== 5) lit(0); await up(SY, JY, i === 3 ? 2200 : 1300);
+      if (i !== 2 && i !== 5) lit(0); await up(SY, JY, i === 3 || i === 4 ? 2200 : 1300); // Year 4's code says 2.2 seconds a roll
       if (i === 2) { lit(0); await a.run(350, () => {}); } if (i === 1 || i === 6) lit(1); if (i === 3) lit(2);
       if (i === 5) { lit(0); ov.innerHTML = `<g transform="translate(${JX + 146} 72)"><path d="M-78 -2l-14 8 14 8z" fill="#4F2759"/><rect x="-78" y="-27" width="172" height="54" rx="9" fill="#4F2759"/><text x="8" y="7" text-anchor="middle" fill="#fff" font-size="20" ${F}>Turn, 94% sure</text></g>`; const keep = ov.innerHTML; await a.run(900, () => {}); await a.run(380, q => at(bot, JX, JY, -90 + 90 * io(q))); ov.innerHTML = keep; }
       else await turn();
       if (i === 3) lit(0); if (i === 4) lit(1); if (i === 6) lit(2);
-      await a.run(i === 3 ? 2200 : 1300, q => { scan(q); const x = JX + LEG * ease(q); at(bot, x, JY + wob(q), 0); seen(x, JY); beam(x, JY, 0); });
+      await a.run(i === 3 || i === 4 ? 2200 : 1300, q => { scan(q); const x = JX + LEG * ease(q); at(bot, x, JY + wob(q), 0); seen(x, JY); beam(x, JY, 0); });
       if (i === 3) { lit(2); await a.run(380, q => at(bot, GX, GY, 90 * io(q))); }
       if (i === 1) { lit(2); await a.run(900, q => at(bot, GX, GY, 720 * eo(q))); }
     }

@@ -175,7 +175,7 @@ function year(i) {
   <nav class="next" aria-label="Other years">${[pr, nx].map((o, k) => o ? `<a class="${!pr || !nx ? 'solo' : ''}" href="#y${o.id}" style="${vars(o)}"><img src="${IMG['r' + o.id]}" alt=""><b>${o.head}</b><span>${k ? 'Next, ' + o.label : 'Before this, ' + o.label}</span></a>` : '').join('')}</nav></div>`;
   const paint = () => { $('#fits').innerHTML = `<p class="pcamp">Units at ${CAMPUS[campus]}</p>${yearFits(i)}`;
     const d = $('#dfits'); if (d) { const g = FITS.filter(x => x.c === campus && x.drone); d.innerHTML = `<p class="pcamp">Units at ${CAMPUS[campus]}</p>` + g.map(x => x.y === i ? fitCard(x, DRONE, 1) : `<p class="elsew">At ${CAMPUS[campus]}, the unit that suits the drone is in <a href="#y${x.y}/drone">Year ${x.y}</a>.</p>`).join(''); } };
-  paint(); wireCampus($('#cseg'), paint); if ($('#dseg')) wireCampus($('#dseg'), paint);
+  const both = () => { paint(); keepPlace(); }; paint(); wireCampus($('#cseg'), both); if ($('#dseg')) wireCampus($('#dseg'), both);
   const L = lessonSet(i), keepPlace = () => { const up = paintRoad(L, $('#road')), n = taught(L.key).length; if (i === 5) wireLego(); $('#upto').innerHTML = up > L.list.length ? '<p>All ' + words.toLowerCase() + ' taught. ' + (FITS.some(f => f.c === campus && f.y === i && !f.drone) ? 'Time to finish inside a unit.' : 'Well done.') + '</p><a class="btn" href="#y' + i + '/when">See the units that fit ' + ic('go') + '</a>' : `<p>${n ? i === 5 ? `Next is ${L.list[up - 1][0]}. ${L.list[up - 1][4]}` : `Your class is up to lesson ${up}.` : 'Tick each lesson as you teach it, and the robot will keep your place on this computer.'}</p>${i === 5 ? '' : `<a class="btn" href="${L.at(up)}">${n ? 'Open' : 'Start with'} lesson ${up} ${ic('go')}</a>`}`; };
   keepPlace(); onTick($('#road'), keepPlace);
   if (DRONE[i]) { const D = lessonSet(i, true), box = $('#drone .road'), air = () => paintRoad(D, box); air(); onTick(box, air); }
@@ -256,12 +256,17 @@ function draw(h) {
   $$('[data-road]').forEach(x => ro.observe(x));
   $$('.top a').forEach(x => { const on = x.hash === '#' + a && a; on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
 }
-function go() {
+// Each step in the browser's history remembers how far down the page you were, so Back returns you to the same spot.
+let keepT = 0;
+const keepSpot = from => { clearTimeout(keepT); try { history.replaceState({ y: Math.round(scrollY), from: from || (history.state && history.state.from) }, ''); } catch { /* some browsers limit how often this can be saved */ } };
+addEventListener('scroll', () => { clearTimeout(keepT); keepT = setTimeout(() => keepSpot(), 200); }, { passive: true });
+function go(e) {
+  clearTimeout(keepT); const was = e && e.type === 'hashchange' && history.state, spot = was ? was.y : null; // only Back and Forward land on a step that already has a spot
   const old = /^#y5\/lesson-(\d)/.exec(location.hash); if (old) { location.replace({ 1: '#y5/extra-1', 5: '#y5/extra-2', 6: '#y5/extra-3' }[old[1]] || '#y5/lessons'); return; }
   if (/^#y7/.test(location.hash)) { location.replace('#y5/drone'); return; }
   const h = location.hash.slice(1), [a, b] = h.split('/'), same = last !== null && pageOf(last) === pageOf(h), first = last === null;
   let landed = false;
-  const jump = () => { const t = b && a[0] === 'y' && document.getElementById(b); if (t) { t.scrollIntoView(); if (!first) { if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus({ preventScroll: true }); landed = true; } if (!same) Promise.all($$('img', app).map(m => m.decode ? m.decode().catch(() => {}) : 0)).then(() => requestAnimationFrame(() => t.isConnected && t.scrollIntoView({ behavior: 'instant' }))); } else if (!same || !b) scrollTo({ top: 0, behavior: 'instant' }); };
+  const jump = () => { if (spot !== null) { const put = () => scrollTo({ top: spot, behavior: 'instant' }); put(); requestAnimationFrame(put); const a = was.from && $$('a[href]').find(x => { const r = x.getBoundingClientRect(); return x.getAttribute('href') === was.from && r.bottom > 0 && r.top < innerHeight; }); if (a) { a.focus({ preventScroll: true }); landed = true; } return; } const t = b && a[0] === 'y' && document.getElementById(b); if (t) { t.scrollIntoView(); if (!first) { if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus({ preventScroll: true }); landed = true; } if (!same) Promise.all($$('img', app).map(m => m.decode ? m.decode().catch(() => {}) : 0)).then(() => requestAnimationFrame(() => t.isConnected && t.scrollIntoView({ behavior: 'instant' }))); } else if (!same || !b) scrollTo({ top: 0, behavior: 'instant' }); };
   if (same) { last = h; jump(); return; }
   const along = LESSON.test(b || '') && !first && LESSON.test(last.split('/')[1] || '') && last.split('/')[0] === a && last.split('/')[1][0] === b[0];
   last = h;
@@ -280,5 +285,5 @@ function go() {
 $('.yrs').innerHTML = YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}" aria-label="${y.label}, ${y.robot}">${y.short}</a>`).join('');
 $$('[data-img]').forEach(i => i.src = IMG[i.dataset.img]);
 addEventListener('hashchange', go);
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && !e.defaultPrevented && a.hash === location.hash && !e.ctrlKey && !e.metaKey) { e.preventDefault(); go(); } });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey) return; if (a.hash === location.hash) { e.preventDefault(); go(); } else keepSpot(a.getAttribute('href')); });
 go();

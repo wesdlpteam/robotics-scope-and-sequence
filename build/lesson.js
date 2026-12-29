@@ -72,7 +72,7 @@ function openBoard(L, n, from, opener) {
     <div class="run" aria-hidden="true">${roadBox(L.road, 'brl')}${ends.slice(1).map((m, k) => `<i class="mk" data-k="${k + 1}" style="left:${pct(m)}%">${ic('tick')}</i>`).join('')}<img class="rob" src="${L.img}" alt=""></div>
     <footer class="bar"><div class="tm"><output role="timer" aria-label="Time left"></output><button type="button" class="btn" data-b="time"></button><button type="button" class="btn line" data-b="more">1 more minute</button></div><div class="nv"><button type="button" class="btn line" data-b="prev">${ic('back')} Back</button><button type="button" class="btn" data-b="next"></button></div></footer></div>`;
   document.body.append(d);
-  const q = s => $(s, d), rob = q('.rob'), big = q('.big p'); let k = from, left = 0, whole = 1, plan = 1, tick = 0, until = 0, ac = null;
+  const q = s => $(s, d), rob = q('.rob'), big = q('.big p'); let k = from, left = 0, whole = 1, plan = 1, tick = 0, until = 0, ac = null; const kept = {}; // time left on each part, so a look ahead does not wipe the timer
   const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const place = () => { const a = k ? ends[k - 1] : 0, b = k ? ends[k] : 0, f = k ? 1 - left / whole : 0; rob.style.setProperty('--l', pct(a + (b - a) * f) + 'vw'); $$('.mk', d).forEach(m => m.classList.toggle('did', +m.dataset.k < k || (+m.dataset.k === k && left <= 0))); };
   const stop = () => { clearInterval(tick); tick = 0; };
@@ -85,7 +85,8 @@ function openBoard(L, n, from, opener) {
   const beat = () => { left = Math.max(0, (until - Date.now()) / 1000); if (!left) { stop(); chime(); } face(); place(); };
   const start = () => { try { ac = ac || new AudioContext(); ac.resume().catch(() => {}); } catch { /* no sound on this device */ } if (left <= 0) left = whole = plan; until = Date.now() + left * 1000; stop(); rob.classList.add('live'); tick = setInterval(beat, 200); face(); };
   const show = to => {
-    stop(); rob.classList.remove('live'); k = Math.max(0, Math.min(S.length, to)); plan = whole = left = k ? S[k - 1][0] * 60 : 0;
+    if (tick) left = Math.max(0, (until - Date.now()) / 1000); if (k) kept[k] = [left, whole];
+    stop(); rob.classList.remove('live'); k = Math.max(0, Math.min(S.length, to)); plan = whole = left = k ? S[k - 1][0] * 60 : 0; if (kept[k]) [left, whole] = kept[k];
     big.textContent = k ? S[k - 1][3] : l[0]; const len = big.textContent.length; big.className = len < 26 ? 'xl' : len < 40 ? 'l' : ''; if (!k) big.insertAdjacentHTML('beforeend', `<small>Today you will ${lower(l[2])}</small>`);
     q('.of').textContent = k ? `Part ${k} of ${S.length}` : `${L.name}, ${L.what} ${n}`;
     q('[data-b=prev]').disabled = !k; q('[data-b=next]').innerHTML = k === S.length ? `Finish ${ic('tick')}` : k ? `Next ${ic('go')}` : `Start the lesson ${ic('go')}`;
@@ -101,5 +102,5 @@ function openBoard(L, n, from, opener) {
   const gone = () => { if (d.open) d.close(); };
   d.onclose = () => { stop(); if (ac) ac.close().catch(() => {}); document.removeEventListener('fullscreenchange', onFull); removeEventListener('hashchange', gone); if (document.fullscreenElement) document.exitFullscreen(); d.remove(); if (opener && opener.isConnected) opener.focus({ preventScroll: true }); };
   addEventListener('hashchange', gone);
-  show(from); d.showModal(); ro.observe(q('.brl')); q('[data-b=next]').focus();
+  k = 0; show(from); d.showModal(); ro.observe(q('.brl')); q('[data-b=next]').focus();
 }
