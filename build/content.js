@@ -282,7 +282,7 @@ const LEGO = [
 // CoDrone EDU sits inside the Year 5 and Year 6 pages (droneSection in app.js).
 const DRONE = {
   robot: 'CoDrone EDU', bg: '#CBDAFF', ink: '#4F2759', deep: '#7CA3FF', tint: '#E8EEFF',
-  pins: [ { x: 18, y: 20, t: 'Guards around the propellers', side: 't', o: -11 }, { x: 45, y: 35, t: 'Light you can code', side: 't', l: 26 }, { x: 73, y: 50, t: 'Four motors keep it level', side: 'b', l: 19, o: 3 } ],
+  pins: [ { x: 18, y: 20, t: 'Guards around the propellers', side: 't', o: -11 }, { x: 45, y: 35, t: 'Light you can code', side: 't', l: 26 }, { x: 76.5, y: 67, t: 'Four motors keep it level', side: 'b', l: 13, o: 0 } ],
   5: {
     head: 'Take it off the ground.',
     why: 'Year 5 students already code direction, distance and turns. A drone adds height, and you cannot just pick it up and reset it when something goes wrong, so this is where the safe habits start. Fit it in once the LEGO units are under way.',

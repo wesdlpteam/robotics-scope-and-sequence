@@ -218,6 +218,7 @@ table.runs { width: 100%; border-collapse: collapse; font-size: 15.5px; font-var
 .skill .do { font: 800 clamp(20px, 1.75vw, 25px)/1.28 var(--disp); color: var(--ink); letter-spacing: -.008em; }
 .skill .see { color: var(--soft); font-size: 17px; }
 .skill .see b { display: block; color: var(--purple); font: 800 15px/1.4 var(--disp); }
+@media screen and (min-width: 861px) { .skill ~ .skill .see { padding-top: 3px; } .skill ~ .skill .see b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } /* one heading for the column, still read out on every row */
 .grow { margin-top: 26px; }
 
 /* Lessons */
@@ -972,7 +973,7 @@ const LEGO = [
 // CoDrone EDU sits inside the Year 5 and Year 6 pages (droneSection in app.js).
 const DRONE = {
   robot: 'CoDrone EDU', bg: '#CBDAFF', ink: '#4F2759', deep: '#7CA3FF', tint: '#E8EEFF',
-  pins: [ { x: 18, y: 20, t: 'Guards around the propellers', side: 't', o: -11 }, { x: 45, y: 35, t: 'Light you can code', side: 't', l: 26 }, { x: 73, y: 50, t: 'Four motors keep it level', side: 'b', l: 19, o: 3 } ],
+  pins: [ { x: 18, y: 20, t: 'Guards around the propellers', side: 't', o: -11 }, { x: 45, y: 35, t: 'Light you can code', side: 't', l: 26 }, { x: 76.5, y: 67, t: 'Four motors keep it level', side: 'b', l: 13, o: 0 } ],
   5: {
     head: 'Take it off the ground.',
     why: 'Year 5 students already code direction, distance and turns. A drone adds height, and you cannot just pick it up and reset it when something goes wrong, so this is where the safe habits start. Fit it in once the LEGO units are under way.',

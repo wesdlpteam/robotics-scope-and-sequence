@@ -209,6 +209,7 @@ table.runs { width: 100%; border-collapse: collapse; font-size: 15.5px; font-var
 .skill .do { font: 800 clamp(20px, 1.75vw, 25px)/1.28 var(--disp); color: var(--ink); letter-spacing: -.008em; }
 .skill .see { color: var(--soft); font-size: 17px; }
 .skill .see b { display: block; color: var(--purple); font: 800 15px/1.4 var(--disp); }
+@media screen and (min-width: 861px) { .skill ~ .skill .see { padding-top: 3px; } .skill ~ .skill .see b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } /* one heading for the column, still read out on every row */
 .grow { margin-top: 26px; }
 
 /* Lessons */
