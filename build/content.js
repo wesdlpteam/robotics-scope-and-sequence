@@ -330,13 +330,13 @@ const FITS = [
     idea: 'Use BOLT for a full fair test. Change the surface, the time or the speed, but only one. Present the graph, not the opinion.' },
   { c: 0, y: 4, u: 24, fit: 'good', title: 'The connected city',
     why: 'Sharing one floor shows how a change in one part of a system holds up the rest. Students can time it, change it and time it again.',
-    idea: 'Each group codes one part of a transport network. All the BOLTs have to share the floor, so timing matters.' },
+    idea: 'Each group codes one route in a transport network, and the routes share a crossing. Time every trip, then make one BOLT leave late. Which other trips have to change so that nobody crashes?' },
   { c: 0, y: 5, u: 31, fit: 'good', title: 'Design for the wild',
     why: 'Students take a design through building, testing and changing it, and the test tells them if it works.',
     idea: 'Build a LEGO device that responds to a natural hazard, such as a gate that closes when the sensor sees a warning colour.' },
   { c: 0, y: 6, u: 37, fit: 'good', title: 'Follow the energy',
     why: 'Students can see stored energy turn into movement, then measure what a heavier load does to it.',
-    idea: 'Build a SPIKE machine that turns stored energy into movement. Measure how far it travels on the same stored energy when you change the gears or the load.' },
+    idea: 'Build a SPIKE machine that turns stored energy into movement. Run the motor for the same time in every test. Change only the gears or only the load, and measure how far it travels.' },
   { c: 0, y: 6, u: 36, fit: 'part', title: 'A working prototype for Exhibition',
     why: 'It fits when a student\'s issue needs something built and tested for a real person. Most will not, and that is fine.',
     idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who just wants to use a robot does not, yet.' },
@@ -375,12 +375,12 @@ const FITS = [
     idea: 'Draw a road through an animal habitat. Use slow codes near the crossings. Is a slow code enough, or should the road move?' },
   { c: 2, y: 3, u: 106, fit: 'part', title: 'The city that thinks',
     why: 'A blocked street shows how a city\'s layout decides who can reach a hospital or a park.', limit: 'It leaves out how cities grow over time.',
-    idea: 'Each group builds a block of a floor city. Ari patrols the streets and stops for things in the way. Plan where the hospital, parks and homes should go, and why.' },
+    idea: 'Each group builds a block of a floor city, with homes, a park and one hospital to share. Code Ari to drive from the homes to the hospital, then block a street. Who can still get there? What would you move, and why?' },
   { c: 2, y: 3, u: 102, fit: 'part', title: 'Say it without words',
     why: 'Children can send a message with only light, sound and movement, then find out what people understood.', limit: 'It leaves out spoken and written language.',
     idea: 'Code Ari to send a message with light, sound and movement. Try it on someone who has not seen the code. What did they understand?' },
   { c: 2, y: 4, u: 110, fit: 'good', title: 'Will it hold?',
-    why: 'BOLT is a moving load that students can repeat at the same speed, so they can tell whether a stronger bridge really is stronger.',
+    why: 'BOLT is a moving load that students can repeat at the same speed, so they can tell whether their changes made the bridge move less.',
     idea: 'Build a bridge for BOLT. Drive over it at three speeds and record what moves. Strengthen the weak point, then run the same three tests again.' },
   { c: 2, y: 5, u: 116, fit: 'good', title: 'Invent the next one',
     why: 'Students redesign an invention for a need people have now, then test whether it meets that need.',
@@ -399,7 +399,7 @@ const FITS = [
     idea: 'The claim: longer flights land further from the target. Choose two safe distances and fly each one three times. Measure every landing. Do the results back the claim?' },
   { c: 2, y: 5, drone: 1, u: 116, fit: 'part', title: 'Drone: no ladder needed',
     why: 'Crews design for a real need, checking high places without climbing, and test whether their flight does the job.', limit: 'It leaves out the history of inventions and the global goals.',
-    idea: 'Mark three points at different heights that someone might need a ladder to check. Crews code a flight that hovers at each one, compare the height readings with the plan and change one thing.' }
+    idea: 'Mark three points at different heights that someone might need a ladder to check. Crews code a flight that hovers at each one. A spotter behind the line checks each hover against its mark, then the crew changes one thing.' }
 ];
 // Units we looked at where the robot would only be decoration, and why.
 const LEAVE = [
