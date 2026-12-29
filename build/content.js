@@ -45,7 +45,7 @@ const YEARS = [
   id: 1, short: '1', label: 'Year 1', robot: 'Sphero indi', bg: '#FFD157', ink: '#4F2759', deep: '#DFAB57', light: true,
   head: 'Colours are commands.',
   idea: 'A robot can read a signal, and each signal means one thing.',
-  intro: 'indi is a little car that reads the colour underneath it. Children lay coloured tiles on the floor and the tiles are the code. Blue turns right. Pink turns left. Purple throws a party.',
+  intro: 'indi is a little car that reads the colour underneath it. Children lay coloured tiles on the floor and the tiles are the code. Blue turns right. Pink turns left. Purple sets off a celebration.',
   fresh: 'Signals', end: 'Design a road that delivers something, then swap it with another group to read.',
   pins: [ { x: 18, y: 72, t: 'Front lights', side: 'b', l: 17 }, { x: 49, y: 33, t: 'Top light shows the colour it read', side: 't', l: 31 }, { x: 49, y: 95, t: 'Colour sensor is underneath', side: 'b', l: 10 } ],
   skills: {
@@ -56,7 +56,7 @@ const YEARS = [
     people: ['Build a road for someone else and check they can read it.', 'Another group predicts the route first, then runs it.']
   },
   lessons: [
-    ['Traffic light bodies', 'No robot yet. Move around the hall and follow colour cards: green go, yellow slow, red stop, pink left, blue right. Then change what one colour means and talk about the chaos.', 'Explain why a signal must mean one thing.', 1],
+    ['Traffic light bodies', 'No robot yet. Move around the hall and follow colour cards: green go, yellow slow, red stop, pink left, blue right. Then change what one colour means and discuss what goes wrong.', 'Explain why a signal must mean one thing.', 1],
     ['Meet indi', 'Start on green. Add one new colour at a time and record what indi does in a class colour key. Allow about five metres of clear floor.', 'Match at least four colours to their commands.'],
     ['Turn the corner', 'Use pink and blue to make an L shape, then a square. Crouch behind indi so its left is your left.', 'Choose the correct turn from the robot\'s point of view.'],
     ['Read before you roll', 'Cover indi with a cup. The group reads the road aloud and points to where it will finish. Then lift the cup and go.', 'Predict a route before running it.'],
@@ -109,7 +109,7 @@ const YEARS = [
   id: 3, short: '3', label: 'Year 3', robot: 'Ozobot Ari', bg: '#D33252', ink: '#FFFFFF', deep: '#983859', light: false,
   head: 'Repeat it. Then let it decide.',
   idea: 'Code can repeat itself, and it can react without being told each time.',
-  intro: 'Same robot, new language. Children leave the markers behind and drive Ari with blocks on a screen. Repeat saves them writing the same thing again and again. If lets Ari respond to what is in front of it.',
+  intro: 'Same robot, new language. Children leave the markers behind and drive Ari with blocks on a screen. A repeat block saves them writing the same steps again and again. An if block lets Ari respond to what is in front of it.',
   fresh: 'Loops and conditions', end: 'Code a helper robot that patrols, and stops when something is in the way.',
   pins: [ { x: 25, y: 20, t: 'Touchscreen', side: 'l', l: 30 }, { x: 62, y: 80, t: 'Notices things nearby', side: 'b', l: 17 }, { x: 94, y: 42, t: 'Power button', side: 'r', l: 9, w: 70 } ],
   skills: {
@@ -141,7 +141,7 @@ const YEARS = [
   id: 4, short: '4', label: 'Year 4', robot: 'Sphero BOLT', bg: '#2F60C7', ink: '#FFFFFF', deep: '#4242A1', light: false,
   head: 'Measure it, then change it.',
   idea: 'Small changes in direction, speed and time can be measured, recorded and improved.',
-  intro: 'BOLT is a ball that goes exactly as far as its numbers say, or nearly. The gap between the code and the carpet is where the maths and the science live.',
+  intro: 'BOLT is a robotic ball controlled by three numbers: heading, speed and time. It does not always stop exactly where students expect, and measuring that difference brings in the maths and the science.',
   fresh: 'Values and fair tests', end: 'Roll a three-part rescue route, with data to back up every number in the code.',
   pins: [ { x: 45, y: 34, t: 'Lights that show words, pictures or data', side: 't', l: 39, o: -18 }, { x: 82, y: 72, t: 'Motors drive the ball from inside', side: 'b', l: 18 }, { x: 78, y: 10, t: 'Sealed, waterproof shell', side: 'r' } ],
   skills: {
@@ -173,7 +173,7 @@ const YEARS = [
   id: 5, short: '5', label: 'Year 5', robot: 'LEGO Computer Science & AI', plus: 'CoDrone EDU', bg: '#86C791', ink: '#3A1844', deep: '#6E9D60', light: true,
   head: 'Teach it with examples.',
   idea: 'Some machines follow rules we write. Others find patterns in examples we choose.',
-  intro: 'Students build and code a model, then train a small AI model by showing it examples. When it gets things wrong, they go looking for what they forgot to show it.',
+  intro: 'Students build and code a model, then train a small AI model by showing it examples. When it makes mistakes, they work out which examples were missing.',
   fresh: 'Variables and training data', end: 'Design a helper, and explain which parts should follow rules and which should learn.',
   pins: [ { x: 37, y: 34, t: 'Double motor', side: 't', l: 13 }, { x: 24, y: 72, t: 'Colour sensor', side: 'b', l: 6, o: 3 }, { x: 80, y: 55, t: 'Connection card', side: 'b', l: 14, o: -14 } ],
   skills: {
@@ -189,7 +189,7 @@ const YEARS = [
     ['Rule or example?', 'Design a helper for someone at school. Decide what should be a rule, what should be learned and where a person must check.', 'Justify when AI is, and is not, the right tool.', 0, 'Teach it last, before a unit project.']
   ],
   look: ['Builds and runs a model with support. Says AI \"just knows\".', 'Trains a model with varied examples, tests it with new ones and explains a mistake using the data.', 'Spots who or what is missing from the examples, and argues when a plain rule would be better.'],
-  mix: [['The student thinks the AI understands what it sees.', 'Show it nonsense. It still gives an answer. \"What is it really matching?\"'], ['The student adds more of the same examples.', 'Ask: \"What kind of example have we never shown it?\"']],
+  mix: [['The student thinks the AI understands what it sees.', 'Show it something unrelated. It still gives an answer. \"What is it really matching?\"'], ['The student adds more of the same examples.', 'Ask: \"What kind of example have we never shown it?\"']],
   words: ['variable', 'event', 'train', 'example', 'pattern', 'fair'],
   groups: 'Groups of four, one kit. Builder, coder, tester, data keeper.',
   before: ['Make a free LEGO account. All but one of these lessons ask you to log in. Students do not need an account.', 'Each group needs one device: an iPad with the Coding Canvas app, or a laptop with Chrome or Edge. It needs Bluetooth, and a camera for the AI lessons. Try it before the first lesson.', 'Each lesson has a PIN on its slides. Students type it in to open that lesson.', 'Charge the motor and the colour sensor. A full charge takes up to 40 minutes and lasts at least two lessons in a row. A red flash means it needs charging.', 'Set out the first bag of parts in trays. There are 321 pieces in a kit.'],
@@ -207,7 +207,7 @@ const YEARS = [
   pins: [ { x: 36, y: 10, t: 'Hub: the brain of the machine', side: 't' }, { x: 80, y: 68, t: 'Motors and wheels', side: 'b', l: 18, o: -14 }, { x: 13, y: 72, t: 'Sensor end', side: 'b', l: 10 } ],
   skills: {
     steps: ['Turn a person\'s need into a short list of things the machine must do.', '\"It must stop between 5 and 10 cm from the wall, four times out of five.\"'],
-    code: ['Combine loops, conditions, variables and your own blocks in one program.', 'Speed and stopping distance each live in a variable, so one change fixes them everywhere.'],
+    code: ['Combine loops, conditions, variables and your own blocks in one program.', 'Speed and stopping distance each live in a variable, so one change updates them everywhere.'],
     sense: ['Choose a sensor limit using real readings, not a guess.', 'They read the sensor at five distances before they write the if.'],
     fix: ['Work out whether the build, the sensor or the code is at fault.', 'They roll the robot by hand first. If it drifts then, the code is not the problem.'],
     people: ['Tell the class what their machine does well and what it still gets wrong.', 'The final talk includes one honest limit and the next thing they would change.']
@@ -221,11 +221,11 @@ const YEARS = [
     ['Show the evidence', 'Present to the person you designed for: what it does, how often it works, where it fails and what comes next.', 'Evaluate a solution honestly.']
   ],
   look: ['Builds from instructions and changes values by trial and error.', 'Sets a goal that can be tested, uses sensor readings to choose values and improves the machine using results.', 'Weighs up two designs with data, and explains the trade-offs to someone who is not a coder.'],
-  mix: [['The student rewrites the code when a wheel is loose.', 'Push it by hand first. \"Would any code fix that?\"'], ['The student says it works after one good run.', 'Ask: \"Would you bet your lunch on the next one?\" Run ten.']],
+  mix: [['The student rewrites the code when a wheel is loose.', 'Push it by hand first. \"Would any code fix that?\"'], ['The student says it works after one good run.', 'Ask: \"Would you trust it to work again next time?\" Run ten.']],
   words: ['brief', 'system', 'variable', 'limit', 'evidence', 'trade-off'],
   groups: 'Groups of three: engineer, coder, tester.',
-  before: ['Charge every hub the day before. It takes two to five hours, depending on the charger. A flashing orange button means the battery is under 20 per cent.', 'The SPIKE app runs on iPads, laptops and Chromebooks, and there is a web version. Update the app and the hubs a week ahead.', 'Number the kits and check the motors and sensors are all there.', 'Give each group the same device every lesson, because SPIKE does not save projects online. In the iPad app they are under My programs. The web version downloads them as files.', 'Leave half-built models on a labelled shelf. Rebuilding eats lessons.', 'Charge the hubs before you store them over a long break, and at least every six months. LEGO says not to put a drained battery into storage.'],
-  care: 'Good news and bad news on this kit. LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and the lessons stay online until then, so the sets you own have years left in them. LEGO is keeping spare parts until 30 June 2028, but it says those are for warranty repairs, so do not count on buying them.',
+  before: ['Charge every hub the day before. It takes two to five hours, depending on the charger. A flashing orange button means the battery is under 20 per cent.', 'The SPIKE app runs on iPads, laptops and Chromebooks, and there is a web version. Update the app and the hubs a week ahead.', 'Number the kits and check the motors and sensors are all there.', 'Give each group the same device every lesson, because SPIKE does not save projects online. In the iPad app they are under My programs. The web version downloads them as files.', 'Leave half-built models on a labelled shelf. Rebuilding uses up lesson time.', 'Charge the hubs before you store them over a long break, and at least every six months. LEGO says not to put a drained battery into storage.'],
+  care: 'LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and the lessons stay online until then, so you can keep using the sets you own for several years. LEGO is keeping spare parts until 30 June 2028, but it says those are for warranty repairs, so do not count on buying them.',
   alt: 'Two students laugh as they test a robotic arm built from LEGO SPIKE Prime', photoCredit: 'LEGO Education',
   links: [['LEGO\'s SPIKE update', 'https://education.lego.com/en-au/spike-update-2026/'], ['SPIKE lessons', 'https://education.lego.com/en-au/lessons/']],
   ac: ['AC9TDI6P01', 'AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C01', 'VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6S01']
@@ -288,7 +288,7 @@ const DRONE = {
     why: 'Year 5 students already code direction, distance and turns. A drone adds height, and you cannot just pick it up and reset it when something goes wrong, so this is where the safe habits start. Fit it in once the LEGO units are under way.',
     skills: [['Plan the steps', 'Plan a flight in three directions, with a safe way to end it.'], ['Code the robot', 'Code take off, hover, move and land, then join them into a path.'], ['Work with people', 'Run a flight crew of four: pilot, coder, spotter and safety officer.']],
     lessons: [
-      ['Ground school', 'No drone yet. Learn the crew jobs, mark the flying area and practise the emergency stop until it is boring.', 'Carry out each crew job safely.', 1],
+      ['Ground school', 'No drone yet. Learn the crew jobs, mark the flying area and practise the emergency stop until it is automatic.', 'Carry out each crew job safely.', 1],
       ['Up, wait, down', 'Code take off, a three-second hover and land. Watch how still it holds.', 'Run a short flight that ends under control.'],
       ['Fly a shape', 'Fly a square, then change the height halfway round. Compare it with the square they coded in Year 3.', 'Combine direction, distance and height.']
     ]
@@ -338,8 +338,8 @@ const FITS = [
     why: 'Students can see stored energy turn into movement, then measure what a heavier load does to it.',
     idea: 'Build a SPIKE machine that turns stored energy into movement. Run the motor for the same time in every test. Change only the gears or only the load, and measure how far it travels.' },
   { c: 0, y: 6, u: 36, fit: 'part', title: 'A working prototype for Exhibition',
-    why: 'It fits when a student\'s issue needs something built and tested for a real person. Most will not, and that is fine.',
-    idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who just wants to use a robot does not, yet.' },
+    why: 'It fits when a student\'s issue needs something built and tested for a real person. Many issues will not need this.',
+    idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who only wants to use a robot should find a real user first.' },
   { c: 1, y: 0, u: 43, fit: 'good', title: 'Bumpy, smooth, slippery',
     why: 'The code stays the same and only the surface changes, so children can see what the material does to the movement.',
     idea: 'Run the same Tale-Bot code over carpet, card, foil and a towel. Count the squares it really moves. Which material changes the trip?' },
@@ -406,7 +406,7 @@ const LEAVE = [
   { c: 0, y: 0, u: 0, why: 'Children can put pictures in order and retell the story on paper. The robot adds movement, but nothing about how stories are shared.' },
   { c: 0, y: 0, u: 3, why: 'The unit is about what living things do in nature. Garden time and close looking will teach more than a route on a mat.' },
   { c: 0, y: 1, u: 6, why: 'Children need to meet the people behind local services. A route to the hospital works just as well on paper.' },
-  { c: 0, y: 2, u: 15, why: 'The stories and the places matter here. A paper map and someone to tell the story do the whole job.' },
+  { c: 0, y: 2, u: 15, why: 'The stories and the places matter here. A paper map and a storyteller are all you need.' },
   { c: 0, y: 3, u: 18, why: 'Rules, rights and responsibilities are about people and judgement. Children can discuss them without any code.' },
   { c: 0, y: 3, u: 21, why: 'The unit asks why people explore and what changed because of it. Finding an object under a sheet does not help answer that.' },
   { c: 0, y: 5, u: 29, why: 'Students need to look closely at real messages and who they are aimed at. Sorting examples works on paper.' },
@@ -426,12 +426,12 @@ const LEAVE = [
 const CAMPUS = ['Elsternwick', 'Glen Waverley', 'St Kilda Road'];
 
 const MOVES = [
-  ['Start without the robot', 'Every year in this guide opens with a lesson that uses bodies, cards or tape. Children get to make the mistake cheaply, and nobody is waiting for a turn.', 'A review that pooled 13 studies found a large average gain in computational thinking from unplugged activities, including in primary classes. Results varied a lot, and these were programs of a week or more, not single lessons. Nobody has settled whether unplugged should come first. Opening with it is our choice.', ['Chen and others, 2023', 'https://doi.org/10.1186/s40594-023-00434-7']],
+  ['Start without the robot', 'Every year in this guide opens with a lesson that uses bodies, cards or tape. Children can make mistakes without using up robot time, and nobody is waiting for a turn.', 'A review that pooled 13 studies found a large average gain in computational thinking from unplugged activities, including in primary classes. Results varied a lot, and these were programs of a week or more, not single lessons. Nobody has settled whether unplugged should come first. Opening with it is our choice.', ['Chen and others, 2023', 'https://doi.org/10.1186/s40594-023-00434-7']],
   ['Predict, then press', 'Before any run, ask: \"Where will it stop?\" Pointing is enough in Prep. By Year 4 they should be writing a number down.', 'Lessons that begin with a prediction (the PRIMM method) helped in a study of 493 students aged 11 to 14. It tested the whole method, not predicting alone, and we could not find a test with primary children. It costs nothing to try.', ['Sentance, Waite and Kallia, 2019', 'https://doi.org/10.1080/08993408.2019.1608781']],
-  ['Give everyone a job', 'One child drives, one reads the plan, one watches and records. Swap after every run, not every lesson. The loudest child cannot own the robot if the jobs keep moving.', 'This is classroom practice, not a curriculum requirement. It is also a quick fix for a group that is not working.'],
-  ['Change one thing', 'When it goes wrong, children want to change everything. Let them change one thing and run it again. Then the result tells them something.', 'The same habit carries into science, where they will call it a fair test.'],
-  ['Teach the thinking out loud', 'A robot will keep a class busy without teaching them much. Stop twice a lesson and ask someone to explain what the code is doing.', '<p><b>Reviews disagree on whether robots build computational thinking.</b> A 2025 overview lists three that found a medium average gain, though results varied a lot between studies. A 2024 review of 21 studies found robots helped learning and attitudes. Only four of those studies measured computational thinking, and together they showed no clear gain.</p><p><b>Children up to about six.</b> Another 2024 review pooled 10 studies and found a large average gain. Results varied a lot, and its authors warn that weaker results may never have been published.</p><p><b>Two lessons with Ozobots.</b> A 2025 trial with 40 primary schools in Iraq gave Grade 4 students in some of them two 45-minute lessons. On their own, those lessons made no clear difference to computational thinking overall. Girls who began with lower maths scores did gain.</p><p><b>Our judgement.</b> Few reviews focus on primary children. So do not count on the robot to teach the thinking, and do not expect one or two lessons to be enough.</p>', ['Zhang and others, 2025 (the overview)', 'https://doi.org/10.3390/jintelligence13120157'], ['Ouyang and Xu, 2024', 'https://doi.org/10.1186/s40594-024-00469-4'], ['Alonso-García and others, 2024 (young children)', 'https://doi.org/10.1016/j.heliyon.2024.e33249'], ['Shimizutani and others, 2025 (Ozobots)', 'https://doi.org/10.1371/journal.pone.0323166'], ['Zhang and others, 2021 (in the overview)', 'https://doi.org/10.1177/0735633121994070']],
-  ['Make it for someone', 'A maze is fine for ten minutes. A delivery, a rescue or a helper for a Prep buddy lasts all term, and it brings in children who do not see themselves as robot people.', 'This advice is classroom practice. The closest study we found is small. Six year old girls who spent 20 minutes programming a robot were keener on programming, and felt better at robots, straight afterwards than girls who had not. It did not test making something for someone, or whether the interest lasted.', ['Master and others, 2017', 'https://doi.org/10.1016/j.jecp.2017.03.013']]
+  ['Give everyone a job', 'One child drives, one reads the plan, one watches and records. Swap after every run, not every lesson. When the jobs rotate, no one child can take over the robot.', 'This is classroom practice, not a curriculum requirement. Clear roles can also help a group that is struggling to work together.'],
+  ['Change one thing', 'When it goes wrong, children want to change everything. Let them change one thing and run it again. Then they can see exactly what that change did.', 'The same habit carries into science, where they will call it a fair test.'],
+  ['Teach the thinking out loud', 'A robot can keep a class busy without teaching them much. Stop twice a lesson and ask someone to explain what the code is doing.', '<p><b>Reviews disagree on whether robots build computational thinking.</b> A 2025 overview lists three that found a medium average gain, though results varied a lot between studies. A 2024 review of 21 studies found robots helped learning and attitudes. Only four of those studies measured computational thinking, and together they showed no clear gain.</p><p><b>Children up to about six.</b> Another 2024 review pooled 10 studies and found a large average gain. Results varied a lot, and its authors warn that weaker results may never have been published.</p><p><b>Two lessons with Ozobots.</b> A 2025 trial with 40 primary schools in Iraq gave Grade 4 students in some of them two 45-minute lessons. On their own, those lessons made no clear difference to computational thinking overall. Girls who began with lower maths scores did gain.</p><p><b>Our judgement.</b> Few reviews focus on primary children. So do not count on the robot to teach the thinking, and do not expect one or two lessons to be enough.</p>', ['Zhang and others, 2025 (the overview)', 'https://doi.org/10.3390/jintelligence13120157'], ['Ouyang and Xu, 2024', 'https://doi.org/10.1186/s40594-024-00469-4'], ['Alonso-García and others, 2024 (young children)', 'https://doi.org/10.1016/j.heliyon.2024.e33249'], ['Shimizutani and others, 2025 (Ozobots)', 'https://doi.org/10.1371/journal.pone.0323166'], ['Zhang and others, 2021 (in the overview)', 'https://doi.org/10.1177/0735633121994070']],
+  ['Make it for someone', 'A maze only holds interest for so long. A delivery, a rescue or a helper for a Prep buddy gives students a reason to keep improving their work. It can also draw in children who do not see robotics as something for them.', 'This advice is classroom practice. The closest study we found is small. Six year old girls who spent 20 minutes programming a robot were keener on programming, and felt better at robots, straight afterwards than girls who had not. It did not test making something for someone, or whether the interest lasted.', ['Master and others, 2017', 'https://doi.org/10.1016/j.jecp.2017.03.013']]
 ];
 
 // Beside our Year 5 extras. Whole paper read 2026-12-29, notes in the loop's RESEARCH.md.
@@ -441,7 +441,7 @@ const STUDY5 = ['A study with this kit',
 
 const SCHOOLS = [
   ['International School of Amsterdam', 'Netherlands, Grade 2', 'Built a whole city for Ozobots as part of a PYP unit on community systems. The mayor came to open it.', 'Borrow this for Year 2: one shared floor city, with each group in charge of a block.', 'https://www.isa.nl/mayor-of-amstelveen-visits-grade-2-for-grand-opening-of-2msville/'],
-  ['Pakenham Springs Primary School', 'Victoria', 'Noticed students were using robots without really knowing what the code blocks meant. Their advice: teach the first coding ideas before the robots come out.', 'It is why every year here starts with no robot.', 'https://dltv.vic.edu.au/case-study-pakenham-springs'],
+  ['Pakenham Springs Primary School', 'Victoria', 'Noticed students were using robots without really knowing what the code blocks meant. Their advice: teach the first coding ideas before the robots come out.', 'This is why every year in this guide starts without a robot.', 'https://dltv.vic.edu.au/case-study-pakenham-springs'],
   ['Mackellar Primary School', 'Victoria', 'Classroom teachers run the lessons, with a digital coach and a STEM specialist beside them.', 'Ask for a coach in the first lesson with the robot. It settles everyone, teachers included.', 'https://dltv.vic.edu.au/case-study-mackellar-primary-school'],
   ['Poly Prep', 'Brooklyn, Grade 4', 'Older students teach younger ones to use robots, Tale-Bot included.', 'Year 4 students make excellent Tale-Bot helpers for Prep.', 'https://www.polyprep.org/news/life-is-a-boolean-logic-statement-inside-a-conditional/'],
   ['Quarry Bay School', 'Hong Kong, Year 3', 'Students coded their own step counters with micro:bits and showed them in a Body Health Museum, to finish their Who We Are unit.', 'Let the unit set the problem. The technology is there to answer it.', 'https://www.qbs.esf.edu.hk/en/', 'Their school website (December 2026 news)'],

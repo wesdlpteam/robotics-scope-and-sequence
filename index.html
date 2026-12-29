@@ -747,7 +747,7 @@ const YEARS = [
   id: 1, short: '1', label: 'Year 1', robot: 'Sphero indi', bg: '#FFD157', ink: '#4F2759', deep: '#DFAB57', light: true,
   head: 'Colours are commands.',
   idea: 'A robot can read a signal, and each signal means one thing.',
-  intro: 'indi is a little car that reads the colour underneath it. Children lay coloured tiles on the floor and the tiles are the code. Blue turns right. Pink turns left. Purple throws a party.',
+  intro: 'indi is a little car that reads the colour underneath it. Children lay coloured tiles on the floor and the tiles are the code. Blue turns right. Pink turns left. Purple sets off a celebration.',
   fresh: 'Signals', end: 'Design a road that delivers something, then swap it with another group to read.',
   pins: [ { x: 18, y: 72, t: 'Front lights', side: 'b', l: 17 }, { x: 49, y: 33, t: 'Top light shows the colour it read', side: 't', l: 31 }, { x: 49, y: 95, t: 'Colour sensor is underneath', side: 'b', l: 10 } ],
   skills: {
@@ -758,7 +758,7 @@ const YEARS = [
     people: ['Build a road for someone else and check they can read it.', 'Another group predicts the route first, then runs it.']
   },
   lessons: [
-    ['Traffic light bodies', 'No robot yet. Move around the hall and follow colour cards: green go, yellow slow, red stop, pink left, blue right. Then change what one colour means and talk about the chaos.', 'Explain why a signal must mean one thing.', 1],
+    ['Traffic light bodies', 'No robot yet. Move around the hall and follow colour cards: green go, yellow slow, red stop, pink left, blue right. Then change what one colour means and discuss what goes wrong.', 'Explain why a signal must mean one thing.', 1],
     ['Meet indi', 'Start on green. Add one new colour at a time and record what indi does in a class colour key. Allow about five metres of clear floor.', 'Match at least four colours to their commands.'],
     ['Turn the corner', 'Use pink and blue to make an L shape, then a square. Crouch behind indi so its left is your left.', 'Choose the correct turn from the robot\'s point of view.'],
     ['Read before you roll', 'Cover indi with a cup. The group reads the road aloud and points to where it will finish. Then lift the cup and go.', 'Predict a route before running it.'],
@@ -811,7 +811,7 @@ const YEARS = [
   id: 3, short: '3', label: 'Year 3', robot: 'Ozobot Ari', bg: '#D33252', ink: '#FFFFFF', deep: '#983859', light: false,
   head: 'Repeat it. Then let it decide.',
   idea: 'Code can repeat itself, and it can react without being told each time.',
-  intro: 'Same robot, new language. Children leave the markers behind and drive Ari with blocks on a screen. Repeat saves them writing the same thing again and again. If lets Ari respond to what is in front of it.',
+  intro: 'Same robot, new language. Children leave the markers behind and drive Ari with blocks on a screen. A repeat block saves them writing the same steps again and again. An if block lets Ari respond to what is in front of it.',
   fresh: 'Loops and conditions', end: 'Code a helper robot that patrols, and stops when something is in the way.',
   pins: [ { x: 25, y: 20, t: 'Touchscreen', side: 'l', l: 30 }, { x: 62, y: 80, t: 'Notices things nearby', side: 'b', l: 17 }, { x: 94, y: 42, t: 'Power button', side: 'r', l: 9, w: 70 } ],
   skills: {
@@ -843,7 +843,7 @@ const YEARS = [
   id: 4, short: '4', label: 'Year 4', robot: 'Sphero BOLT', bg: '#2F60C7', ink: '#FFFFFF', deep: '#4242A1', light: false,
   head: 'Measure it, then change it.',
   idea: 'Small changes in direction, speed and time can be measured, recorded and improved.',
-  intro: 'BOLT is a ball that goes exactly as far as its numbers say, or nearly. The gap between the code and the carpet is where the maths and the science live.',
+  intro: 'BOLT is a robotic ball controlled by three numbers: heading, speed and time. It does not always stop exactly where students expect, and measuring that difference brings in the maths and the science.',
   fresh: 'Values and fair tests', end: 'Roll a three-part rescue route, with data to back up every number in the code.',
   pins: [ { x: 45, y: 34, t: 'Lights that show words, pictures or data', side: 't', l: 39, o: -18 }, { x: 82, y: 72, t: 'Motors drive the ball from inside', side: 'b', l: 18 }, { x: 78, y: 10, t: 'Sealed, waterproof shell', side: 'r' } ],
   skills: {
@@ -875,7 +875,7 @@ const YEARS = [
   id: 5, short: '5', label: 'Year 5', robot: 'LEGO Computer Science & AI', plus: 'CoDrone EDU', bg: '#86C791', ink: '#3A1844', deep: '#6E9D60', light: true,
   head: 'Teach it with examples.',
   idea: 'Some machines follow rules we write. Others find patterns in examples we choose.',
-  intro: 'Students build and code a model, then train a small AI model by showing it examples. When it gets things wrong, they go looking for what they forgot to show it.',
+  intro: 'Students build and code a model, then train a small AI model by showing it examples. When it makes mistakes, they work out which examples were missing.',
   fresh: 'Variables and training data', end: 'Design a helper, and explain which parts should follow rules and which should learn.',
   pins: [ { x: 37, y: 34, t: 'Double motor', side: 't', l: 13 }, { x: 24, y: 72, t: 'Colour sensor', side: 'b', l: 6, o: 3 }, { x: 80, y: 55, t: 'Connection card', side: 'b', l: 14, o: -14 } ],
   skills: {
@@ -891,7 +891,7 @@ const YEARS = [
     ['Rule or example?', 'Design a helper for someone at school. Decide what should be a rule, what should be learned and where a person must check.', 'Justify when AI is, and is not, the right tool.', 0, 'Teach it last, before a unit project.']
   ],
   look: ['Builds and runs a model with support. Says AI \"just knows\".', 'Trains a model with varied examples, tests it with new ones and explains a mistake using the data.', 'Spots who or what is missing from the examples, and argues when a plain rule would be better.'],
-  mix: [['The student thinks the AI understands what it sees.', 'Show it nonsense. It still gives an answer. \"What is it really matching?\"'], ['The student adds more of the same examples.', 'Ask: \"What kind of example have we never shown it?\"']],
+  mix: [['The student thinks the AI understands what it sees.', 'Show it something unrelated. It still gives an answer. \"What is it really matching?\"'], ['The student adds more of the same examples.', 'Ask: \"What kind of example have we never shown it?\"']],
   words: ['variable', 'event', 'train', 'example', 'pattern', 'fair'],
   groups: 'Groups of four, one kit. Builder, coder, tester, data keeper.',
   before: ['Make a free LEGO account. All but one of these lessons ask you to log in. Students do not need an account.', 'Each group needs one device: an iPad with the Coding Canvas app, or a laptop with Chrome or Edge. It needs Bluetooth, and a camera for the AI lessons. Try it before the first lesson.', 'Each lesson has a PIN on its slides. Students type it in to open that lesson.', 'Charge the motor and the colour sensor. A full charge takes up to 40 minutes and lasts at least two lessons in a row. A red flash means it needs charging.', 'Set out the first bag of parts in trays. There are 321 pieces in a kit.'],
@@ -909,7 +909,7 @@ const YEARS = [
   pins: [ { x: 36, y: 10, t: 'Hub: the brain of the machine', side: 't' }, { x: 80, y: 68, t: 'Motors and wheels', side: 'b', l: 18, o: -14 }, { x: 13, y: 72, t: 'Sensor end', side: 'b', l: 10 } ],
   skills: {
     steps: ['Turn a person\'s need into a short list of things the machine must do.', '\"It must stop between 5 and 10 cm from the wall, four times out of five.\"'],
-    code: ['Combine loops, conditions, variables and your own blocks in one program.', 'Speed and stopping distance each live in a variable, so one change fixes them everywhere.'],
+    code: ['Combine loops, conditions, variables and your own blocks in one program.', 'Speed and stopping distance each live in a variable, so one change updates them everywhere.'],
     sense: ['Choose a sensor limit using real readings, not a guess.', 'They read the sensor at five distances before they write the if.'],
     fix: ['Work out whether the build, the sensor or the code is at fault.', 'They roll the robot by hand first. If it drifts then, the code is not the problem.'],
     people: ['Tell the class what their machine does well and what it still gets wrong.', 'The final talk includes one honest limit and the next thing they would change.']
@@ -923,11 +923,11 @@ const YEARS = [
     ['Show the evidence', 'Present to the person you designed for: what it does, how often it works, where it fails and what comes next.', 'Evaluate a solution honestly.']
   ],
   look: ['Builds from instructions and changes values by trial and error.', 'Sets a goal that can be tested, uses sensor readings to choose values and improves the machine using results.', 'Weighs up two designs with data, and explains the trade-offs to someone who is not a coder.'],
-  mix: [['The student rewrites the code when a wheel is loose.', 'Push it by hand first. \"Would any code fix that?\"'], ['The student says it works after one good run.', 'Ask: \"Would you bet your lunch on the next one?\" Run ten.']],
+  mix: [['The student rewrites the code when a wheel is loose.', 'Push it by hand first. \"Would any code fix that?\"'], ['The student says it works after one good run.', 'Ask: \"Would you trust it to work again next time?\" Run ten.']],
   words: ['brief', 'system', 'variable', 'limit', 'evidence', 'trade-off'],
   groups: 'Groups of three: engineer, coder, tester.',
-  before: ['Charge every hub the day before. It takes two to five hours, depending on the charger. A flashing orange button means the battery is under 20 per cent.', 'The SPIKE app runs on iPads, laptops and Chromebooks, and there is a web version. Update the app and the hubs a week ahead.', 'Number the kits and check the motors and sensors are all there.', 'Give each group the same device every lesson, because SPIKE does not save projects online. In the iPad app they are under My programs. The web version downloads them as files.', 'Leave half-built models on a labelled shelf. Rebuilding eats lessons.', 'Charge the hubs before you store them over a long break, and at least every six months. LEGO says not to put a drained battery into storage.'],
-  care: 'Good news and bad news on this kit. LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and the lessons stay online until then, so the sets you own have years left in them. LEGO is keeping spare parts until 30 June 2028, but it says those are for warranty repairs, so do not count on buying them.',
+  before: ['Charge every hub the day before. It takes two to five hours, depending on the charger. A flashing orange button means the battery is under 20 per cent.', 'The SPIKE app runs on iPads, laptops and Chromebooks, and there is a web version. Update the app and the hubs a week ahead.', 'Number the kits and check the motors and sensors are all there.', 'Give each group the same device every lesson, because SPIKE does not save projects online. In the iPad app they are under My programs. The web version downloads them as files.', 'Leave half-built models on a labelled shelf. Rebuilding uses up lesson time.', 'Charge the hubs before you store them over a long break, and at least every six months. LEGO says not to put a drained battery into storage.'],
+  care: 'LEGO stopped selling SPIKE Prime directly on 30 June 2026. The app is supported until 30 June 2031 and the lessons stay online until then, so you can keep using the sets you own for several years. LEGO is keeping spare parts until 30 June 2028, but it says those are for warranty repairs, so do not count on buying them.',
   alt: 'Two students laugh as they test a robotic arm built from LEGO SPIKE Prime', photoCredit: 'LEGO Education',
   links: [['LEGO\'s SPIKE update', 'https://education.lego.com/en-au/spike-update-2026/'], ['SPIKE lessons', 'https://education.lego.com/en-au/lessons/']],
   ac: ['AC9TDI6P01', 'AC9TDI6P02', 'AC9TDI6P05', 'AC9TDI6P06'], vc: ['VC2TDI6C01', 'VC2TDI6C02', 'VC2TDI6C04', 'VC2TDI6C05', 'VC2TDI6S01']
@@ -990,7 +990,7 @@ const DRONE = {
     why: 'Year 5 students already code direction, distance and turns. A drone adds height, and you cannot just pick it up and reset it when something goes wrong, so this is where the safe habits start. Fit it in once the LEGO units are under way.',
     skills: [['Plan the steps', 'Plan a flight in three directions, with a safe way to end it.'], ['Code the robot', 'Code take off, hover, move and land, then join them into a path.'], ['Work with people', 'Run a flight crew of four: pilot, coder, spotter and safety officer.']],
     lessons: [
-      ['Ground school', 'No drone yet. Learn the crew jobs, mark the flying area and practise the emergency stop until it is boring.', 'Carry out each crew job safely.', 1],
+      ['Ground school', 'No drone yet. Learn the crew jobs, mark the flying area and practise the emergency stop until it is automatic.', 'Carry out each crew job safely.', 1],
       ['Up, wait, down', 'Code take off, a three-second hover and land. Watch how still it holds.', 'Run a short flight that ends under control.'],
       ['Fly a shape', 'Fly a square, then change the height halfway round. Compare it with the square they coded in Year 3.', 'Combine direction, distance and height.']
     ]
@@ -1040,8 +1040,8 @@ const FITS = [
     why: 'Students can see stored energy turn into movement, then measure what a heavier load does to it.',
     idea: 'Build a SPIKE machine that turns stored energy into movement. Run the motor for the same time in every test. Change only the gears or only the load, and measure how far it travels.' },
   { c: 0, y: 6, u: 36, fit: 'part', title: 'A working prototype for Exhibition',
-    why: 'It fits when a student\'s issue needs something built and tested for a real person. Most will not, and that is fine.',
-    idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who just wants to use a robot does not, yet.' },
+    why: 'It fits when a student\'s issue needs something built and tested for a real person. Many issues will not need this.',
+    idea: 'Offer SPIKE as one way to act on an Exhibition issue. A student with a real user and a test plan has a strong case. A student who only wants to use a robot should find a real user first.' },
   { c: 1, y: 0, u: 43, fit: 'good', title: 'Bumpy, smooth, slippery',
     why: 'The code stays the same and only the surface changes, so children can see what the material does to the movement.',
     idea: 'Run the same Tale-Bot code over carpet, card, foil and a towel. Count the squares it really moves. Which material changes the trip?' },
@@ -1108,7 +1108,7 @@ const LEAVE = [
   { c: 0, y: 0, u: 0, why: 'Children can put pictures in order and retell the story on paper. The robot adds movement, but nothing about how stories are shared.' },
   { c: 0, y: 0, u: 3, why: 'The unit is about what living things do in nature. Garden time and close looking will teach more than a route on a mat.' },
   { c: 0, y: 1, u: 6, why: 'Children need to meet the people behind local services. A route to the hospital works just as well on paper.' },
-  { c: 0, y: 2, u: 15, why: 'The stories and the places matter here. A paper map and someone to tell the story do the whole job.' },
+  { c: 0, y: 2, u: 15, why: 'The stories and the places matter here. A paper map and a storyteller are all you need.' },
   { c: 0, y: 3, u: 18, why: 'Rules, rights and responsibilities are about people and judgement. Children can discuss them without any code.' },
   { c: 0, y: 3, u: 21, why: 'The unit asks why people explore and what changed because of it. Finding an object under a sheet does not help answer that.' },
   { c: 0, y: 5, u: 29, why: 'Students need to look closely at real messages and who they are aimed at. Sorting examples works on paper.' },
@@ -1128,12 +1128,12 @@ const LEAVE = [
 const CAMPUS = ['Elsternwick', 'Glen Waverley', 'St Kilda Road'];
 
 const MOVES = [
-  ['Start without the robot', 'Every year in this guide opens with a lesson that uses bodies, cards or tape. Children get to make the mistake cheaply, and nobody is waiting for a turn.', 'A review that pooled 13 studies found a large average gain in computational thinking from unplugged activities, including in primary classes. Results varied a lot, and these were programs of a week or more, not single lessons. Nobody has settled whether unplugged should come first. Opening with it is our choice.', ['Chen and others, 2023', 'https://doi.org/10.1186/s40594-023-00434-7']],
+  ['Start without the robot', 'Every year in this guide opens with a lesson that uses bodies, cards or tape. Children can make mistakes without using up robot time, and nobody is waiting for a turn.', 'A review that pooled 13 studies found a large average gain in computational thinking from unplugged activities, including in primary classes. Results varied a lot, and these were programs of a week or more, not single lessons. Nobody has settled whether unplugged should come first. Opening with it is our choice.', ['Chen and others, 2023', 'https://doi.org/10.1186/s40594-023-00434-7']],
   ['Predict, then press', 'Before any run, ask: \"Where will it stop?\" Pointing is enough in Prep. By Year 4 they should be writing a number down.', 'Lessons that begin with a prediction (the PRIMM method) helped in a study of 493 students aged 11 to 14. It tested the whole method, not predicting alone, and we could not find a test with primary children. It costs nothing to try.', ['Sentance, Waite and Kallia, 2019', 'https://doi.org/10.1080/08993408.2019.1608781']],
-  ['Give everyone a job', 'One child drives, one reads the plan, one watches and records. Swap after every run, not every lesson. The loudest child cannot own the robot if the jobs keep moving.', 'This is classroom practice, not a curriculum requirement. It is also a quick fix for a group that is not working.'],
-  ['Change one thing', 'When it goes wrong, children want to change everything. Let them change one thing and run it again. Then the result tells them something.', 'The same habit carries into science, where they will call it a fair test.'],
-  ['Teach the thinking out loud', 'A robot will keep a class busy without teaching them much. Stop twice a lesson and ask someone to explain what the code is doing.', '<p><b>Reviews disagree on whether robots build computational thinking.</b> A 2025 overview lists three that found a medium average gain, though results varied a lot between studies. A 2024 review of 21 studies found robots helped learning and attitudes. Only four of those studies measured computational thinking, and together they showed no clear gain.</p><p><b>Children up to about six.</b> Another 2024 review pooled 10 studies and found a large average gain. Results varied a lot, and its authors warn that weaker results may never have been published.</p><p><b>Two lessons with Ozobots.</b> A 2025 trial with 40 primary schools in Iraq gave Grade 4 students in some of them two 45-minute lessons. On their own, those lessons made no clear difference to computational thinking overall. Girls who began with lower maths scores did gain.</p><p><b>Our judgement.</b> Few reviews focus on primary children. So do not count on the robot to teach the thinking, and do not expect one or two lessons to be enough.</p>', ['Zhang and others, 2025 (the overview)', 'https://doi.org/10.3390/jintelligence13120157'], ['Ouyang and Xu, 2024', 'https://doi.org/10.1186/s40594-024-00469-4'], ['Alonso-García and others, 2024 (young children)', 'https://doi.org/10.1016/j.heliyon.2024.e33249'], ['Shimizutani and others, 2025 (Ozobots)', 'https://doi.org/10.1371/journal.pone.0323166'], ['Zhang and others, 2021 (in the overview)', 'https://doi.org/10.1177/0735633121994070']],
-  ['Make it for someone', 'A maze is fine for ten minutes. A delivery, a rescue or a helper for a Prep buddy lasts all term, and it brings in children who do not see themselves as robot people.', 'This advice is classroom practice. The closest study we found is small. Six year old girls who spent 20 minutes programming a robot were keener on programming, and felt better at robots, straight afterwards than girls who had not. It did not test making something for someone, or whether the interest lasted.', ['Master and others, 2017', 'https://doi.org/10.1016/j.jecp.2017.03.013']]
+  ['Give everyone a job', 'One child drives, one reads the plan, one watches and records. Swap after every run, not every lesson. When the jobs rotate, no one child can take over the robot.', 'This is classroom practice, not a curriculum requirement. Clear roles can also help a group that is struggling to work together.'],
+  ['Change one thing', 'When it goes wrong, children want to change everything. Let them change one thing and run it again. Then they can see exactly what that change did.', 'The same habit carries into science, where they will call it a fair test.'],
+  ['Teach the thinking out loud', 'A robot can keep a class busy without teaching them much. Stop twice a lesson and ask someone to explain what the code is doing.', '<p><b>Reviews disagree on whether robots build computational thinking.</b> A 2025 overview lists three that found a medium average gain, though results varied a lot between studies. A 2024 review of 21 studies found robots helped learning and attitudes. Only four of those studies measured computational thinking, and together they showed no clear gain.</p><p><b>Children up to about six.</b> Another 2024 review pooled 10 studies and found a large average gain. Results varied a lot, and its authors warn that weaker results may never have been published.</p><p><b>Two lessons with Ozobots.</b> A 2025 trial with 40 primary schools in Iraq gave Grade 4 students in some of them two 45-minute lessons. On their own, those lessons made no clear difference to computational thinking overall. Girls who began with lower maths scores did gain.</p><p><b>Our judgement.</b> Few reviews focus on primary children. So do not count on the robot to teach the thinking, and do not expect one or two lessons to be enough.</p>', ['Zhang and others, 2025 (the overview)', 'https://doi.org/10.3390/jintelligence13120157'], ['Ouyang and Xu, 2024', 'https://doi.org/10.1186/s40594-024-00469-4'], ['Alonso-García and others, 2024 (young children)', 'https://doi.org/10.1016/j.heliyon.2024.e33249'], ['Shimizutani and others, 2025 (Ozobots)', 'https://doi.org/10.1371/journal.pone.0323166'], ['Zhang and others, 2021 (in the overview)', 'https://doi.org/10.1177/0735633121994070']],
+  ['Make it for someone', 'A maze only holds interest for so long. A delivery, a rescue or a helper for a Prep buddy gives students a reason to keep improving their work. It can also draw in children who do not see robotics as something for them.', 'This advice is classroom practice. The closest study we found is small. Six year old girls who spent 20 minutes programming a robot were keener on programming, and felt better at robots, straight afterwards than girls who had not. It did not test making something for someone, or whether the interest lasted.', ['Master and others, 2017', 'https://doi.org/10.1016/j.jecp.2017.03.013']]
 ];
 
 // Beside our Year 5 extras. Whole paper read 2026-12-29, notes in the loop's RESEARCH.md.
@@ -1143,7 +1143,7 @@ const STUDY5 = ['A study with this kit',
 
 const SCHOOLS = [
   ['International School of Amsterdam', 'Netherlands, Grade 2', 'Built a whole city for Ozobots as part of a PYP unit on community systems. The mayor came to open it.', 'Borrow this for Year 2: one shared floor city, with each group in charge of a block.', 'https://www.isa.nl/mayor-of-amstelveen-visits-grade-2-for-grand-opening-of-2msville/'],
-  ['Pakenham Springs Primary School', 'Victoria', 'Noticed students were using robots without really knowing what the code blocks meant. Their advice: teach the first coding ideas before the robots come out.', 'It is why every year here starts with no robot.', 'https://dltv.vic.edu.au/case-study-pakenham-springs'],
+  ['Pakenham Springs Primary School', 'Victoria', 'Noticed students were using robots without really knowing what the code blocks meant. Their advice: teach the first coding ideas before the robots come out.', 'This is why every year in this guide starts without a robot.', 'https://dltv.vic.edu.au/case-study-pakenham-springs'],
   ['Mackellar Primary School', 'Victoria', 'Classroom teachers run the lessons, with a digital coach and a STEM specialist beside them.', 'Ask for a coach in the first lesson with the robot. It settles everyone, teachers included.', 'https://dltv.vic.edu.au/case-study-mackellar-primary-school'],
   ['Poly Prep', 'Brooklyn, Grade 4', 'Older students teach younger ones to use robots, Tale-Bot included.', 'Year 4 students make excellent Tale-Bot helpers for Prep.', 'https://www.polyprep.org/news/life-is-a-boolean-logic-statement-inside-a-conditional/'],
   ['Quarry Bay School', 'Hong Kong, Year 3', 'Students coded their own step counters with micro:bits and showed them in a Body Health Museum, to finish their Who We Are unit.', 'Let the unit set the problem. The technology is there to answer it.', 'https://www.qbs.esf.edu.hk/en/', 'Their school website (December 2026 news)'],
@@ -1200,7 +1200,7 @@ const PLANS = {
   { need: ['Masking tape', 'Arrow cards: forward, turn left, turn right', 'A soft toy or star for each group'],
     steps: [
       [5, 'Robot on the loose', `You are the robot. Let the class steer you to the door with any words they like, and get stuck on purpose when the words are vague.`, `I am a robot. How do I get to the door?`],
-      [10, 'Three words only', `Show the three arrow cards and stand up together. Say each word and do it. Forward is one square. A turn stays on the spot. Repeat until nobody steps on a turn.`, `Forward. Turn left. Turn right.`],
+      [10, 'Three words only', `Show the three arrow cards and stand up together. Say each word and do it. Forward is one square. A turn stays on the spot. Repeat until nobody takes a step when they turn.`, `Forward. Turn left. Turn right.`],
       [15, 'Drive your friend', `In threes, on taped squares. One child is the robot, one gives the words and one watches for mistakes. Swap after every trip.`, `Drive your friend to the star.`],
       [10, 'The missing word', `Read out a path with one instruction left out. Let the robot end up in the wrong place, then ask where the missing word goes.`, `Oh no! What did we forget?`],
       [5, 'Where does it stop?', `Sit down together. One child says three words and another points to the square where the robot would end up.`, `Say three words. Where does the robot stop?`]],
@@ -1258,7 +1258,7 @@ const PLANS = {
       [5, 'Green means go', `Play with green, yellow and red only. Children walk, slow down and freeze.`, `Green, go. Yellow, slow. Red, stop.`],
       [10, 'Add the turns', `Add pink for left and blue for right. Everyone starts by facing the same way. Call each colour as you hold it up, then stop calling it.`, `Pink turns left. Blue turns right.`],
       [10, 'Read the colours', `In pairs, one child holds up cards and the other moves. Swap after five cards.`, `Watch the card. Do what it says.`],
-      [10, 'Change the rule', `Tell half the class, in secret, that green now means hop. Run it and enjoy the mess. Then ask what went wrong.`, `What if green means two things?`],
+      [10, 'Change the rule', `Tell half the class, in secret, that green now means hop. Run it and let the confusion build. Then ask what went wrong.`, `What if green means two things?`],
       [10, 'Write the key', `Make a class colour key together. Agree that each colour means one thing, and have everyone sign it.`, `One colour. One job.`]],
     ask: `What happens if we do not agree on what a colour means?`,
     stuck: `Leave out the turns and play with three colours.`, more: `Let the child lead a group with a run of four cards.` },
@@ -1358,7 +1358,7 @@ const PLANS = {
     steps: [
       [5, 'Meet the person', `Introduce the person and where they need to go. Ask what would make the trip easy or hard for them.`, `Who is this map for? What do they need?`],
       [10, 'Sketch the route', `Pairs sketch in pencil with at least two junctions. They write a reason beside each choice.`, `Two corners. A reason for each one.`],
-      [15, 'Draw it and test it', `Draw the lines first, with a gap for each code. Add the codes last, then test. Keep spare paper ready, because the first map rarely survives.`, `Lines first. Codes last. Then test it.`],
+      [15, 'Draw it and test it', `Draw the lines first, with a gap for each code. Add the codes last, then test. Keep spare paper ready, because most pairs will need more than one try.`, `Lines first. Codes last. Then test it.`],
       [10, 'Explain every code', `Pairs show their map to another pair, who point to a code and ask why it is there.`, `Why did you put that code there?`],
       [5, 'Would they like it?', `Ask what the person would thank them for, and what they might ask to change.`, `What would they say about your map?`]],
     ask: `Why that way, and not the other way?`,
@@ -1426,7 +1426,7 @@ const PLANS = {
       [5, 'Face the number', `Mark 0, 90, 180 and 270 on the floor. Call a number and have everyone turn to face it.`, `Face 90. Now face 270.`],
       [10, 'Walk and count', `One student walks at a steady pace for 3 seconds on a heading of 90. Measure how far they went.`, `Heading 90. Three seconds. How far?`],
       [15, 'Write it, walk it', `Groups write two instructions, each with a heading and a time. Another group walks them and marks where they finish.`, `Write a heading and a time. Swap and walk it.`],
-      [10, 'Why so different?', `Two students walk the same instruction and finish in different places. Ask what was missing. Someone will say speed.`, `Same code, different finish. Why?`],
+      [10, 'Why so different?', `Two students walk the same instruction and finish in different places. Ask what the instruction left out. Listen for speed.`, `Same code, different finish. Why?`],
       [5, 'In between', `Point to 45, then 135. Ask what heading would take you to the door.`, `What heading is the door?`]],
     ask: `Which numbers decide how far you go?`,
     stuck: `Use only the four main headings.`, more: `Work out the heading that brings the walker back to the start.` },
@@ -1453,10 +1453,10 @@ const PLANS = {
       [5, 'Same spot?', `Roll once and mark where it stops. Ask where the same code will stop next time, and mark a few guesses with tape.`, `Same code again. Same spot?`],
       [15, 'Three trials', `Groups run the same code three times and measure each one. They write down all three, including the odd one.`, `Run it three times. Write down all three.`],
       [10, 'Find the average', `Add the three results and divide by three. Ask what the average tells you that one roll does not.`, `Add them up. Divide by three.`],
-      [10, 'Why the wobble?', `List what might make a difference: the aim, the carpet, the battery, the tape measure. Choose one to keep steadier and try again.`, `Why were they different?`],
+      [10, 'Why do they differ?', `List what might make a difference: the aim, the carpet, the battery, the tape measure. Choose one to keep steadier and try again.`, `Why were they different?`],
       [5, 'Which would you trust?', `Show two sets of three results, one close together and one spread out. Ask which they trust more, and why.`, `Which results would you trust?`]],
     ask: `What would you say to someone who left out the odd one?`,
-    stuck: `Use a calculator for the average and spend the time on the why.`, more: `Find the gap between your highest and lowest roll. Can you shrink it?` },
+    stuck: `Use a calculator for the average, and spend the time discussing why the results differ.`, more: `Find the gap between your highest and lowest roll. Can you shrink it?` },
   { need: ['The graphs from lesson 3', 'Charged BOLTs and devices', 'Tape targets, tape measures and a student sheet for each group'],
     steps: [
       [5, 'Read the graph', `Point to a distance that nobody tested and ask how many seconds would get there.`, `How many seconds for 150 cm?`],
@@ -1499,7 +1499,7 @@ const PLANS = {
     steps: [
       [5, 'Three machines', `A light switch, a spam filter and a lift. Which ones follow a rule, and which one learned from examples?`, `Light switch. Spam filter. Lift. Rule or examples?`],
       [10, 'Choose someone to help', `Groups choose a person at school and list the jobs their helper would do.`, `Who are you helping? What are the jobs?`],
-      [15, 'Rule, example or person', `Sort every job. Is it a rule we write, something learned from examples, or something a person should check? Argue over the hard ones.`, `A rule, examples, or a person?`],
+      [15, 'Rule, example or person', `Sort every job. Is it a rule we write, something learned from examples, or something a person should check? Ask groups to give reasons for the hard ones.`, `A rule, examples, or a person?`],
       [10, 'Defend it', `Groups present one easy choice and one hard one. The class asks what could go wrong.`, `Convince us.`],
       [5, 'Not for a machine', `Ask each group for one job they would never give to a model.`, `What should a person always decide?`]],
     ask: `What is the worst thing that happens if it gets this wrong?`,
@@ -1565,7 +1565,7 @@ d5: [
       [5, 'What could go wrong?', `Ask for every way an indoor flight could go wrong. Write them all down.`, `What could go wrong?`],
       [10, 'Four jobs', `Explain the pilot, coder, spotter and safety officer. Match each problem on the list to the person who would stop it.`, `Pilot. Coder. Spotter. Safety officer.`],
       [10, 'Mark it out', `Crews mark the flying area, the landing pad and the line that everyone stands behind.`, `Where is it safe to stand?`],
-      [15, 'Practise the stop', `Practise two actions on the controller. To land, hold L1 for three seconds, and the drone comes down under control. For an emergency stop, hold L1 and pull the left joystick down. That cuts the motors at once, so it is only for danger. Then walk through pretend flights where anyone can call stop. Swap jobs and repeat until it is boring.`, `If anyone calls stop, we stop.`],
+      [15, 'Practise the stop', `Practise two actions on the controller. To land, hold L1 for three seconds, and the drone comes down under control. For an emergency stop, hold L1 and pull the left joystick down. That cuts the motors at once, so it is only for danger. Then walk through pretend flights where anyone can call stop. Swap jobs and repeat until every student can do it without prompting.`, `If anyone calls stop, we stop.`],
       [5, 'Crew check', `Each student explains somebody else's job.`, `What does the spotter do?`]],
     ask: `Who is allowed to call stop?`,
     stuck: `Give each job a one-line card to read aloud.`, more: `Write a checklist that another crew could use.` },
@@ -1782,7 +1782,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 3: repeat and if ---------------- */
-{ title: 'Draw a square, then block the road', lead: 'Set the repeat and the turn, and watch the shape appear. Then put a box in the way.', word: 'That is a loop, with a condition inside.', means: 'Repeat does the boring part. If keeps an eye out. Put the check inside the loop and Ari checks every single time around.',
+{ title: 'Draw a square, then block the road', lead: 'Set the repeat and the turn, and watch the shape appear. Then put a box in the way.', word: 'That is a loop, with a condition inside.', means: 'The repeat block saves you writing the same steps again. The if block watches for the box. Put the check inside the loop and Ari checks every time around.',
   mount(el) {
     const A = animator(); let n = 1, busy = false, won = false;
     el.style.setProperty('--floor', '#FBE3E8');
@@ -1815,7 +1815,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 4: heading, speed, time ---------------- */
-{ title: 'Roll BOLT onto the target', lead: 'Three numbers control every roll. Change one at a time and keep an eye on your results.', word: 'That is a fair test.', means: 'You changed a value, measured what happened and used the result to choose the next one. Roll the same code twice and notice that the real world wobbles.',
+{ title: 'Roll BOLT onto the target', lead: 'Three numbers control every roll. Change one at a time and keep an eye on your results.', word: 'That is a fair test.', means: 'You changed a value, measured what happened and used the result to choose the next one. Roll the same code twice and notice that the results vary a little.',
   mount(el) {
     const A = animator(), X0 = 70, Y0 = 385, px = 2, T = { h: 55, d: 215 }, runs = []; let busy = false; const rad = h => (h - 90) * Math.PI / 180;
     const tx = X0 + T.d * px * Math.cos(rad(T.h)), ty = Y0 + T.d * px * Math.sin(rad(T.h));
@@ -1867,7 +1867,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 6: threshold and trials ---------------- */
-{ title: 'Stop before the wall', lead: 'The brief says: stop between 5 and 10 cm from the wall, at least four times out of five. Choose your values, then prove it.', word: 'That is evidence.', means: 'One good run is luck. Five runs is a result. Going slower costs time and buys accuracy, and that trade is real engineering.',
+{ title: 'Stop before the wall', lead: 'The brief says: stop between 5 and 10 cm from the wall, at least four times out of five. Choose your values, then prove it.', word: 'That is evidence.', means: 'One good run is luck. Five runs is a result. Going slower takes longer but makes the stop more accurate. Weighing up a trade-off like that is real engineering.',
   mount(el) {
     const A = animator(), cm = 9, WX = 56, FY = 318, W = 196, H = W * 710 / 1000; let busy = false, dots = [];
     el.style.setProperty('--floor', '#EFEDED');
@@ -2285,7 +2285,7 @@ function home() {
     <div class="glance">${YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}"><span class="n"><span class="sr">${i ? 'Year ' : 'Prep '}</span>${y.short}</span><img src="${IMG['r' + i]}" alt=""><span class="bi"><b>${y.head}</b><small>${y.robot}${y.plus ? ', plus ' + y.plus : ''}</small></span><span class="fresh">${y.fresh}</span><span class="cap">${y.end}</span></a>`).join('')}</div>
     <div class="three"><div><h3>Teaching it this week?</h3><p>Open your year and try the robot on screen. Each of our lessons has a full 45-minute plan with slides for your board, and most have a sheet or cards to print. Year 5 follows LEGO's lessons.</p></div>
     <div><h3>Planning a unit?</h3><p><a href="#units">Units that fit</a> shows which units a robot helps at your campus, and why. It also says when to leave the robot out.</p></div>
-    <div><h3>New to all this?</h3><p>Start with <a href="#teaching">Teaching well</a>. You do not need to be a coder to teach any year in this guide.</p></div></div>
+    <div><h3>New to robotics?</h3><p>Start with <a href="#teaching">Teaching well</a>. You do not need to be a coder to teach any year in this guide.</p></div></div>
   </section>`;
   const ps = $$('.panel'), on = p => ps.forEach(x => x.classList.toggle('on', x === p));
   fitPanels(); stopSim = [trip($('#trip'))];
@@ -2330,7 +2330,7 @@ function fitPins() {
 const fitCard = (f, y, solo) => { const u = unit(f.u); return `<article class="fit${solo ? ' solo' : ''}" style="${vars(y)}"><h3>${u.ci}</h3><p class="theme">${u.theme}</p>
   <dl><div><dt>${f.fit === 'good' ? 'Why it fits' : 'Why part of it fits'}</dt><dd>${f.why}</dd></div>${f.limit ? `<div><dt>What it leaves out</dt><dd>${f.limit}</dd></div>` : ''}<div class="do"><dt>${f.title}</dt><dd>${f.idea}</dd></div></dl></article>`; };
 const leaveList = L => `<ul class="leave">${L.map(x => `<li><b>${unit(x.u).ci}</b><span>${x.why}</span></li>`).join('')}</ul>`;
-const noFit = i => `<p class="nofit">No match listed for ${YEARS[i].label} at ${CAMPUS[campus]} yet. That is fine. Teach the lessons on their own, and do not bend a unit to suit the robot.</p>`;
+const noFit = i => `<p class="nofit">No match is listed for ${YEARS[i].label} at ${CAMPUS[campus]} yet. Teach the lessons on their own rather than bending a unit to suit the robot.</p>`;
 // Every match and near miss for one year at the chosen campus.
 const yearFits = i => { const f = FITS.filter(x => x.c === campus && x.y === i && !x.drone), no = LEAVE.filter(x => x.c === campus && x.y === i); return `${f.length ? `<div class="fits">${f.map(x => fitCard(x, YEARS[i], f.length === 1)).join('')}</div>` : noFit(i)}${no.length ? `<h3 class="leaveh">Leave the robot out of ${no.length > 1 ? 'these' : 'this one'}</h3>${leaveList(no)}` : ''}`; };
 const campusSeg = () => `<div class="seg" role="group" aria-label="Campus">${CAMPUS.map((c, i) => `<button type="button" data-campus="${i}" aria-pressed="${i === campus}">${c}</button>`).join('')}</div>`;
@@ -2389,14 +2389,14 @@ function year(i) {
     ${STRANDS.map(s => `<div class="skill"><h3>${s.name}</h3><p class="do">${y.skills[s.k][0]}</p><p class="see"><b>You might see</b>${y.skills[s.k][1]}</p></div>`).join('')}
     <p class="grow"><a class="btn line" href="#skills">See how each skill grows ${ic('go')}</a></p></div></section>
   ${i === 5 ? legoSection() : ''}
-  <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Three extras of ours' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Slot them in beside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each. The first needs no robot at all. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div></div>
+  <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Our three extra lessons' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Teach them alongside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each. The first needs no robot at all. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div></div>
     <ol class="road" id="road">${roadItems(lessonSet(i))}
     <li class="fin" role="presentation"><div><span class="here"><img src="${IMG['r' + i]}" alt=""></span><p>${y.end}</p></div></li></ol>${i === 5 ? `<div class="study"><h3>${STUDY5[0]}</h3><p>${STUDY5[1]}</p><p><a href="${STUDY5[2][1]}" target="_blank" rel="noopener">${STUDY5[2][0]}</a></p></div>` : ''}</div></section>
   <section id="when"><div class="wrap"><div class="head"><h2>Units that fit, and why</h2><div id="cseg">${campusSeg()}</div></div><div id="fits"></div><p class="note">These are 2026 units, and they may change for 2027. Check your planner first.</p></div></section>
   <section class="lookf" id="look"><div class="wrap"><div class="head"><h2>What to look for</h2><p>Watch and listen while groups work. You will learn more from what they say than from where the robot ends up.</p></div>
-    <div class="look3"><div><h3>Starting out</h3><p>${y.look[0]}</p></div><div><h3>Got it</h3><p>${y.look[1]}</p></div><div><h3>Ready for more</h3><p>${y.look[2]}</p></div></div>
+    <div class="look3"><div><h3>Starting out</h3><p>${y.look[0]}</p></div><div><h3>On track</h3><p>${y.look[1]}</p></div><div><h3>Ready for more</h3><p>${y.look[2]}</p></div></div>
     <h3 class="mixh">Two common mix-ups</h3><dl class="mix">${y.mix.map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl></div></section>
-  <section class="kit${i === 6 ? ' retired' : ''}" id="kit"><figure><img src="${IMG['p' + i]}" alt="${y.alt}"><figcaption>Photo: ${y.photoCredit}</figcaption></figure><div class="kt"><h2>Robot know-how</h2><p>${y.groups}</p><h3>Before class</h3><ul>${y.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul><h3>${i === 6 ? 'How long will it last?' : 'Keep in mind'}</h3><p class="care">${y.care}</p>${i === 5 ? `<h3>The clever bits in the box</h3>${pinKey(y)}<div class="fig inbox"><img src="${IMG.kit5}" alt="LEGO double motor, colour sensor and connection card">${pins(y)}</div>` : ''}<h3>Words to use out loud</h3><p class="kw">${y.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
+  <section class="kit${i === 6 ? ' retired' : ''}" id="kit"><figure><img src="${IMG['p' + i]}" alt="${y.alt}"><figcaption>Photo: ${y.photoCredit}</figcaption></figure><div class="kt"><h2>Robot know-how</h2><p>${y.groups}</p><h3>Before class</h3><ul>${y.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul><h3>${i === 6 ? 'How long will it last?' : 'Keep in mind'}</h3><p class="care">${y.care}</p>${i === 5 ? `<h3>Key parts in the kit</h3>${pinKey(y)}<div class="fig inbox"><img src="${IMG.kit5}" alt="LEGO double motor, colour sensor and connection card">${pins(y)}</div>` : ''}<h3>Words to use out loud</h3><p class="kw">${y.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
   <section id="curriculum"><div class="wrap"><details class="cur"><summary>Curriculum this year covers ${ic('down')}</summary>${y.acNote ? `<p style="padding-bottom:16px">${y.acNote}</p>` : ''}<div class="cur2">${[['Australian Curriculum v9', y.ac], ['Victorian Curriculum 2.0', y.vc]].map(([t, c]) => `<div><h3>${t}</h3><dl>${c.map(k => `<div class="cd"><dt>${k}</dt><dd>${AC[k]}</dd></div>`).join('')}</dl></div>`).join('')}</div></details><p class="links">${y.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</p></div></section>
   ${DRONE[i] ? droneSection(i) : ''}
   <nav class="next" aria-label="Other years">${[pr, nx].map((o, k) => o ? `<a class="${!pr || !nx ? 'solo' : ''}" href="#y${o.id}" style="${vars(o)}"><img src="${IMG['r' + o.id]}" alt=""><b>${o.head}</b><span>${k ? 'Next, ' + o.label : 'Before this, ' + o.label}</span></a>` : '').join('')}</nav></div>`;
@@ -2464,9 +2464,9 @@ function units() {
 /* ---------- Teaching well ---------- */
 function teaching() {
   app.innerHTML = `<section class="th on-dark"><div><h1>The robot is not the lesson.</h1><p>Children will be excited whatever you do. These six habits are what turn that excitement into learning, whichever robot is on the table.</p></div><img src="${IMG.p1}" alt="${YEARS[1].alt}"></section>
-  <section class="wrap"><div class="head"><h2>Six habits for every year</h2><p>The smaller text is what the research says, and where it is thin.</p></div>${MOVES.map(m => `<div class="habit${m[2].startsWith('<p>') ? ' long' : ''}"><h3>${m[0]}</h3><p>${m[1]}</p><div class="ev">${m[2]}${m.slice(3).map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></div>`).join('')}</section>
-  <section class="schools"><div class="wrap"><div class="head"><h2>What other schools do</h2><p>Six schools worth copying, and what to take from each one.</p></div><div class="sch">${SCHOOLS.map(s => `<article><h3>${s[0]}</h3><p class="wh">${s[1]}</p><p>${s[2]}</p><p class="bo">${s[3]}</p><a href="${s[4]}" target="_blank" rel="noopener">${s[5] || 'Read their story'}</a></article>`).join('')}</div></div></section>
-  <section class="wrap"><div class="head"><h2>Sort these out before Term 1</h2><p>Boring jobs that will save a lesson. The first three need a decision from someone.</p></div><div class="chk">${CHECKS.map(c => `<div><h3>${c[0]}</h3><p>${c[1]}</p>${c[2] ? '<span class="urg">Needs a decision</span>' : ''}</div>`).join('')}</div></section>`;
+  <section class="wrap"><div class="head"><h2>Six habits for every year</h2><p>The smaller text explains what the research says, and where the evidence is limited.</p></div>${MOVES.map(m => `<div class="habit${m[2].startsWith('<p>') ? ' long' : ''}"><h3>${m[0]}</h3><p>${m[1]}</p><div class="ev">${m[2]}${m.slice(3).map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></div>`).join('')}</section>
+  <section class="schools"><div class="wrap"><div class="head"><h2>What other schools do</h2><p>Six schools worth learning from, with one idea to take from each.</p></div><div class="sch">${SCHOOLS.map(s => `<article><h3>${s[0]}</h3><p class="wh">${s[1]}</p><p>${s[2]}</p><p class="bo">${s[3]}</p><a href="${s[4]}" target="_blank" rel="noopener">${s[5] || 'Read their story'}</a></article>`).join('')}</div></div></section>
+  <section class="wrap"><div class="head"><h2>Sort these out before Term 1</h2><p>Doing these early will save lesson time. The first three need a decision before the year begins.</p></div><div class="chk">${CHECKS.map(c => `<div><h3>${c[0]}</h3><p>${c[1]}</p>${c[2] ? '<span class="urg">Needs a decision</span>' : ''}</div>`).join('')}</div></section>`;
 }
 
 /* ---------- Routing ---------- */

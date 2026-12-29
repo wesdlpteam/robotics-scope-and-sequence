@@ -121,7 +121,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 3: repeat and if ---------------- */
-{ title: 'Draw a square, then block the road', lead: 'Set the repeat and the turn, and watch the shape appear. Then put a box in the way.', word: 'That is a loop, with a condition inside.', means: 'Repeat does the boring part. If keeps an eye out. Put the check inside the loop and Ari checks every single time around.',
+{ title: 'Draw a square, then block the road', lead: 'Set the repeat and the turn, and watch the shape appear. Then put a box in the way.', word: 'That is a loop, with a condition inside.', means: 'The repeat block saves you writing the same steps again. The if block watches for the box. Put the check inside the loop and Ari checks every time around.',
   mount(el) {
     const A = animator(); let n = 1, busy = false, won = false;
     el.style.setProperty('--floor', '#FBE3E8');
@@ -154,7 +154,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 4: heading, speed, time ---------------- */
-{ title: 'Roll BOLT onto the target', lead: 'Three numbers control every roll. Change one at a time and keep an eye on your results.', word: 'That is a fair test.', means: 'You changed a value, measured what happened and used the result to choose the next one. Roll the same code twice and notice that the real world wobbles.',
+{ title: 'Roll BOLT onto the target', lead: 'Three numbers control every roll. Change one at a time and keep an eye on your results.', word: 'That is a fair test.', means: 'You changed a value, measured what happened and used the result to choose the next one. Roll the same code twice and notice that the results vary a little.',
   mount(el) {
     const A = animator(), X0 = 70, Y0 = 385, px = 2, T = { h: 55, d: 215 }, runs = []; let busy = false; const rad = h => (h - 90) * Math.PI / 180;
     const tx = X0 + T.d * px * Math.cos(rad(T.h)), ty = Y0 + T.d * px * Math.sin(rad(T.h));
@@ -206,7 +206,7 @@ const SIMS = [
   } },
 
 /* ---------------- Year 6: threshold and trials ---------------- */
-{ title: 'Stop before the wall', lead: 'The brief says: stop between 5 and 10 cm from the wall, at least four times out of five. Choose your values, then prove it.', word: 'That is evidence.', means: 'One good run is luck. Five runs is a result. Going slower costs time and buys accuracy, and that trade is real engineering.',
+{ title: 'Stop before the wall', lead: 'The brief says: stop between 5 and 10 cm from the wall, at least four times out of five. Choose your values, then prove it.', word: 'That is evidence.', means: 'One good run is luck. Five runs is a result. Going slower takes longer but makes the stop more accurate. Weighing up a trade-off like that is real engineering.',
   mount(el) {
     const A = animator(), cm = 9, WX = 56, FY = 318, W = 196, H = W * 710 / 1000; let busy = false, dots = [];
     el.style.setProperty('--floor', '#EFEDED');
