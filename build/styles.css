@@ -355,6 +355,8 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 .habit h3 { font-size: clamp(26px, 2.5vw, 38px); line-height: 1.04; letter-spacing: -.024em; }
 .habit p { font-size: 18.5px; }
 .habit .ev { font-size: 16px; color: var(--soft); }
+@media screen and (min-width: 1101px) { .habit.long .ev { grid-column: 2 / 4; columns: 2; column-gap: 52px; margin-top: 8px; } .habit.long .ev > * { break-inside: avoid; } .habit.long > p { grid-column: 2 / 4; max-width: 34em; } }
+.habit .ev p { font-size: inherit; margin: 0 0 10px; } .habit .ev b { color: var(--ink); }
 .habit .ev a { display: block; margin-top: 6px; font-weight: 600; }
 .schools { background: #CBDAFF; }
 .sch { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 72px; }
