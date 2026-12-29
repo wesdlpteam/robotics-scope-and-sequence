@@ -60,7 +60,7 @@ const YEARS = [
     ['Meet indi', 'Start on green. Add one new colour at a time and record what indi does in a class colour key. Allow about five metres of clear floor.', 'Match at least four colours to their commands.'],
     ['Turn the corner', 'Use pink and blue to make an L shape, then a square. Crouch behind indi so its left is your left.', 'Choose the correct turn from the robot\'s point of view.'],
     ['Read before you roll', 'Cover indi with a cup. The group reads the road aloud and points to where it will finish. Then lift the cup and go.', 'Predict a route before running it.'],
-    ['The mystery tile', 'One partner changes a single tile in secret. The other runs the road, spots the problem and puts it right.', 'Track down one mistake in a set of commands.'],
+    ['The mystery tile', 'One child changes a single tile in secret. The others run the road, spot the problem and put it right.', 'Track down one mistake in a set of commands.'],
     ['Special delivery', 'Design a road that takes something to someone: mail to the office, food to a pet. It must start on green, end on purple and turn at least twice.', 'Plan, build and test a road with a purpose.']
   ],
   look: ['Knows green starts indi and red stops it. Lays tiles by trial and error.', 'Plans a road with two turns, predicts where it ends and fixes one wrong tile.', 'Predicts which way indi will face as well as where it stops, or builds a different road to the same place.'],

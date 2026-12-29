@@ -33,7 +33,7 @@ const PLANS = {
   { need: ['Charged Tale-Bots, mats and arrow cards', 'A sticky dot beside each robot\'s left side', 'The taped squares from lesson 1', 'A small toy for each group'],
     steps: [
       [5, 'Stand and turn', `Everyone stands in a square. Call "turn right" and look down. Nobody's feet should have left the square.`, `Turn! Are you still in your square?`],
-      [10, 'A turn is not a step', `Put Tale-Bot in front of the class. Predict what one turn will do, then run it. Add a forward and compare.`, `A turn spins. Forward moves.`],
+      [10, 'A turn is not a step', `Put Tale-Bot in front of the class. Predict what one turn will do, then run it. Add a forward and compare.`, `What will one turn do? What will forward do?`],
       [15, 'Around the corner', `Groups put a toy around a corner and plan a path with one turn in it. They check the eyes before they choose left or right.`, `Go around the corner to the toy.`],
       [10, 'Two turns', `Move the toy so the path needs two turns. Expect mistakes here. Ask groups to act the path out first.`, `Can you do it with two turns?`],
       [5, 'Step or turn?', `Run one path slowly. Children put a thumb up for a step and hands on heads for a turn.`, `Step? Thumb up. Turn? Hands on head.`]],
@@ -64,7 +64,7 @@ const PLANS = {
       [5, 'Green means go', `Play with green, yellow and red only. Children walk, slow down and freeze.`, `Green, go. Yellow, slow. Red, stop.`],
       [10, 'Add the turns', `Add pink for left and blue for right. Everyone starts by facing the same way. Call each colour as you hold it up, then stop calling it.`, `Pink turns left. Blue turns right.`],
       [10, 'Read the colours', `In pairs, one child holds up cards and the other moves. Swap after five cards. If walking is hard for a child, they can show each move with their hands.`, `Watch the card. Do what it says.`],
-      [10, 'Change the rule', `Tell half the class, in secret, that green now means hop. Run it and let the confusion build. Then ask what went wrong.`, `What if green means two things?`],
+      [10, 'Change the rule', `Tell half the class, in secret, that green now means hop. Run it and let the confusion build. Then ask what went wrong.`, `Watch the card. Do what it says.`],
       [10, 'Write the key', `Make a class colour key together. Agree that each colour means one thing, and have everyone sign it.`, `One colour. One job.`]],
     ask: `What happens if we do not agree on what a colour means?`,
     stuck: `Leave out the turns and play with three colours.`, more: `Let the child lead a group with a run of four cards.` },
@@ -95,11 +95,11 @@ const PLANS = {
       [5, 'Closer and closer', `Ask whose last guess was closer than their first, and what they did differently.`, `Did your guesses get better?`]],
     ask: `Which tile changed your mind?`,
     stuck: `Move a finger along the road and stop at each tile.`, more: `Predict which way indi will be facing when it stops, as well as where.` },
-  { need: ['Charged indis and tiles', 'A few spare tiles for each pair to swap in'],
+  { need: ['Charged indis and tiles', 'A few spare tiles for each group to swap in'],
     steps: [
       [5, 'Spot my swap', `Lay a road. Everyone closes their eyes while you change one tile. Who can see it, and who can prove it?`, `Something changed. What was it?`],
       [5, 'Go back to green', `Show how to check a road. Start from green, roll, and stop at the first surprise. That is the tile to look at.`, `Start at green. Stop at the first surprise.`],
-      [20, 'The mystery tile', `One partner builds a road that works and runs it. The other looks away while a tile is swapped, then rolls the road, finds the problem and fixes it. Swap roles.`, `One tile is wrong. Find it. Fix it.`],
+      [20, 'The mystery tile', `One child builds a road that works and runs it. The others look away while a tile is swapped, then roll the road, find the problem and fix it. Swap roles.`, `One tile is wrong. Find it. Fix it.`],
       [10, 'How did you find it?', `Share ways of finding the mistake. Listen for children who started at green, and for children who guessed.`, `How did you find it?`],
       [5, 'One tile only', `Show a road with a problem and ask for the single tile that would fix it.`, `Which one tile would you change?`]],
     ask: `Which tile was indi on when it surprised you?`,
@@ -209,7 +209,7 @@ const PLANS = {
     stuck: `Write the rule on paper with if, then and otherwise before touching the device.`, more: `Choose a different distance and explain why it works better.` },
   { need: ['The code each pair saved last lesson', 'Charged Aris and connected devices', 'A box for each pair, plus a toy car and a block'],
     steps: [
-      [5, 'One quick look', `Look at a clear desk, then push a toy car along it by a fixed plan: forward five times. A child slides a block in front after the second push. Keep to the plan and let it bump.`, `It looked once. What went wrong?`],
+      [5, 'One quick look', `Look at a clear desk, then push a toy car along it by a fixed plan: forward five times. A child slides a block in front after the second push. Keep to the plan and let it bump.`, `What went wrong?`],
       [10, 'Check once', `Run last lesson's code, but add the box after Ari has started. It has already done its only check, so it keeps going.`, `Why did Ari not stop?`],
       [15, 'Check every time', `Pairs drag the if block into the repeat block, with a short drive each time around. They test it with the box in three different places.`, `Put the check inside the repeat.`],
       [10, 'Inside or outside?', `Move the if outside the loop and run both versions. Pairs explain the difference to another pair.`, `Inside or outside? What changes?`],
@@ -231,7 +231,7 @@ const PLANS = {
     steps: [
       [5, 'Face the number', `Mark 0, 90, 180 and 270 on the floor. Call a number and have everyone turn to face it.`, `Face 90. Now face 270.`],
       [10, 'Walk and count', `One student walks at a steady pace for 3 seconds on a heading of 90. Measure how far they went.`, `Heading 90. Three seconds. How far?`],
-      [15, 'Write it, walk it', `Groups write two instructions, each with a heading and a time. Another group walks them and marks where they finish. If walking is hard for a student, they can time the walk, call the heading or mark the finish.`, `Write a heading and a time. Swap and walk it.`],
+      [15, 'Write it, walk it', `Groups write two instructions, each with a heading and a time. Another group walks them and marks where they finish. If walking is hard for a student, they can time the walk, call the heading or mark the finish.`, `Write two moves, each with a heading and a time. Swap and walk.`],
       [10, 'Why so different?', `Two students walk the same instruction and finish in different places. Ask what the instruction left out. Listen for speed.`, `Same code, different finish. Why?`],
       [5, 'In between', `Point to 45, then 135. Ask what heading would take you to the door.`, `What heading is the door?`]],
     ask: `Which numbers decide how far you go?`,
@@ -415,9 +415,9 @@ d6: [
   { need: ['Drones, laptops with the crew\'s code, and spare batteries', 'A marked flying area, the floor map and a pad with its centre marked', 'Tape measures, flight plans, student sheets and the checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until every drone is down, the motors have stopped and the safety officer calls all clear.`, `Safety officer, is it all clear?`],
-      [15, 'Five landings', `Crews fly the mission five times and measure from the centre of the pad to the drone. If crews have to take turns, do three flights each time instead of five and spread the lesson over two days.`, `Five flights. Measure every landing.`],
-      [5, 'Talk before you touch', `Land, stop and work out the average of the five results. Choose one value to change.`, `Which one number will you change?`],
-      [15, 'Five more', `Fly it again with the one change and record the new landings.`, `Five more. Is it better?`],
+      [15, 'Five landings', `Crews fly the mission five times and measure from the centre of the pad to the drone. If crews have to take turns, do three flights each time instead of five and spread the lesson over two days.`, `Fly the mission. Measure every landing.`],
+      [5, 'Talk before you touch', `Land, stop and work out the average of the results. Choose one value to change.`, `Which one number will you change?`],
+      [15, 'Five more', `Fly it again with the one change and record the new landings.`, `Fly it again. Is it better?`],
       [5, 'Say it with numbers', `Each crew works out its new average and counts the landings that met its target. It compares before and after in one sentence.`, `Before and after. What do the numbers say?`]],
     ask: `Is it better, or only different?`,
     stuck: `Fly a shorter mission with one leg.`, more: `Help a newer crew improve their plan.` }
