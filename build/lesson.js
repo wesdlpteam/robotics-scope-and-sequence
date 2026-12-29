@@ -85,22 +85,22 @@ function openBoard(L, n, from, opener) {
   const beat = () => { left = Math.max(0, (until - Date.now()) / 1000); if (!left) { stop(); chime(); } face(); place(); };
   const start = () => { try { ac = ac || new AudioContext(); ac.resume().catch(() => {}); } catch { /* no sound on this device */ } if (left <= 0) left = whole = plan; until = Date.now() + left * 1000; stop(); rob.classList.add('live'); tick = setInterval(beat, 200); face(); };
   const show = to => {
-    if (tick) left = Math.max(0, (until - Date.now()) / 1000); if (k) kept[k] = [left, whole];
+    const on = document.activeElement; if (tick) left = Math.max(0, (until - Date.now()) / 1000); if (k) kept[k] = [left, whole];
     stop(); rob.classList.remove('live'); k = Math.max(0, Math.min(S.length, to)); plan = whole = left = k ? S[k - 1][0] * 60 : 0; if (kept[k]) [left, whole] = kept[k];
     big.textContent = k ? S[k - 1][3] : l[0]; const len = big.textContent.length; big.className = len < 26 ? 'xl' : len < 40 ? 'l' : ''; if (!k) big.insertAdjacentHTML('beforeend', `<small>Today you will ${lower(l[2])}</small>`);
     q('.of').textContent = k ? `Part ${k} of ${S.length}` : `${L.name}, ${L.what} ${n}`;
     q('[data-b=prev]').disabled = !k; q('[data-b=next]').innerHTML = k === S.length ? `Finish ${ic('tick')}` : k ? `Next ${ic('go')}` : `Start the lesson ${ic('go')}`;
-    face(); place();
+    face(); place(); if (on && d.contains(on) && (on.disabled || !on.offsetParent)) q('[data-b=next]').focus(); // the title slide hides some buttons, and with focus gone the arrow keys and clickers stop working
   };
   const act = { close: () => d.close(), prev: () => show(k - 1), next: () => k === S.length ? d.close() : show(k + 1), time: () => { if (tick) { beat(); stop(); face(); } else start(); }, more: () => { if (tick) left = Math.max(0, (until - Date.now()) / 1000); left += 60; whole += 60; until = Date.now() + left * 1000; face(); place(); }, full: () => document.fullscreenElement ? document.exitFullscreen() : q('.board').requestFullscreen().catch(() => {}) };
   d.onclick = e => { const b = e.target.closest('[data-b]'); if (b) act[b.dataset.b](); };
-  d.onkeydown = e => { // arrow keys, and the page keys a presentation clicker sends
+  const keys = e => { // arrow keys, and the page keys a presentation clicker sends. On the document, so they work wherever the focus is
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); if (k < S.length) show(k + 1); } else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(k - 1); } };
   const full = q('[data-b=full]'), onFull = () => { if (full) full.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; };
-  document.addEventListener('fullscreenchange', onFull);
+  document.addEventListener('fullscreenchange', onFull); document.addEventListener('keydown', keys);
   const gone = () => { if (d.open) d.close(); };
-  d.onclose = () => { stop(); if (ac) ac.close().catch(() => {}); document.removeEventListener('fullscreenchange', onFull); removeEventListener('hashchange', gone); if (document.fullscreenElement) document.exitFullscreen(); d.remove(); if (opener && opener.isConnected) opener.focus({ preventScroll: true }); };
+  d.onclose = () => { stop(); if (ac) ac.close().catch(() => {}); document.removeEventListener('fullscreenchange', onFull); document.removeEventListener('keydown', keys); removeEventListener('hashchange', gone); if (document.fullscreenElement) document.exitFullscreen(); d.remove(); if (opener && opener.isConnected) opener.focus({ preventScroll: true }); };
   addEventListener('hashchange', gone);
   k = 0; show(from); d.showModal(); ro.observe(q('.brl')); q('[data-b=next]').focus();
 }

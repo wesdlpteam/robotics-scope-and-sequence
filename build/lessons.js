@@ -197,7 +197,7 @@ const PLANS = {
       [10, 'What has to change?', `Fill in the table for each shape and look for a pattern. For every one of these shapes, the turns add up to 360.`, `A square is 4 turns of 90. What is a triangle?`],
       [5, 'Guess the shape', `Show a repeat with two numbers and ask what Ari will draw.`, `Repeat 6. Turn 60. What shape is it?`]],
     ask: `How do you know how many times to repeat?`,
-    stuck: `Set the turn for them, and let them find the number of repeats.`, more: `Try a five-pointed star. Start with a turn of 144.` },
+    stuck: `Set the turn for them, and let them find the number of repeats.`, more: `Try a five-pointed star. Start with a turn of 144. Its turns add up to 720, because Ari spins around twice.` },
   { need: ['Charged Aris and connected devices', 'A big, light-coloured box for each pair', 'A clear floor'],
     steps: [
       [5, 'If I clap', `Play a game: if I clap, sit down, otherwise stay standing. Then children make up a rule of their own.`, `If I clap, sit. Otherwise, stand.`],
