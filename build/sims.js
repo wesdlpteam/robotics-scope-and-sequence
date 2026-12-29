@@ -58,36 +58,36 @@ const SIMS = [
     return () => A.stop();
   } },
 
-/* ---------------- Year 1: indi tiles ---------------- */
-{ title: 'Build a road for indi', lead: 'Choose a colour, then tap a square to lay it down. indi reads each tile as it rolls over it.', word: 'That is a signal.', means: 'Each colour always means the same thing, so anyone can read your road. Swap one tile and the whole trip changes. On a real floor, keep the tiles close together, because indi stops by itself if the next one is too far away.',
+/* ---------------- Year 1: Indi tiles ---------------- */
+{ title: 'Build a road for Indi', lead: 'Choose a colour, then tap a square to lay it down. Indi reads each tile as it rolls over it.', word: 'That is a signal.', means: 'Each colour always means the same thing, so anyone can read your road. Swap one tile and the whole trip changes. On a real floor, keep the tiles close together, because Indi stops by itself if the next one is too far away.',
   mount(el) {
     const W = 6, H = 4, C = 100, A = animator(), map = {}, K = { p: ['Pink', 'turn left', '#FF8CC4'], b: ['Blue', 'turn right', '#5BB7EE'], y: ['Yellow', 'slow down', '#FFE45C'], v: ['Purple', 'celebrate and stop', '#BFA0EA'], r: ['Red', 'stop', '#FF8069'], x: ['Pick up', 'a tile', '#EFEDED'] };
     const ctr = (c, r) => [20 + c * C + C / 2, 20 + r * C + C / 2], water = ['0,1', '1,1', '1,2', '2,2', '0,2', '4,2', '5,3'], goal = ['5,1', '4,0', '5,0']; let cur = 'p', busy = false;
     el.style.setProperty('--floor', '#E6E2DD');
     let cells = ''; for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { const k = c + ',' + r, wet = water.includes(k); cells += `<rect data-k="${k}" ${wet || k === '0,3' ? '' : 'tabindex="0" role="button" style="cursor:pointer"'} x="${20 + c * C + 3}" y="${20 + r * C + 3}" width="${C - 6}" height="${C - 6}" rx="9" fill="${wet ? 'transparent' : '#F6F4F4'}"/>`; }
-    el.innerHTML = shell('Get indi to the house, then celebrate.', 'indi rolls straight ahead until a colour tells it something new.', `<svg viewBox="0 0 640 440" role="group" aria-label="A floor of squares, six across and four down. indi starts bottom left, facing right.">${cells}<g class="t"></g><g style="pointer-events:none">${water.map(k => ART.puddle(...ctr(...k.split(',').map(Number)), 1.15)).join('')}${ART.house(...ctr(5, 0))}<g class="b">${TOP.indi}</g></g></svg>`,
-      `<div class="tiles" role="group" aria-label="Tiles">${Object.entries(K).map(([k, v]) => `<button type="button" data-t="${k}" aria-pressed="${k === cur}" style="--c:${v[2]}">${v[0]}<br>${v[1]}</button>`).join('')}</div><div class="row"><button type="button" class="btn" data-go>Roll indi ${ic('go')}</button><button type="button" class="btn line" data-cl>Clear tiles</button></div>`);
+    el.innerHTML = shell('Get Indi to the house, then celebrate.', 'Indi rolls straight ahead until a colour tells it something new.', `<svg viewBox="0 0 640 440" role="group" aria-label="A floor of squares, six across and four down. Indi starts bottom left, facing right.">${cells}<g class="t"></g><g style="pointer-events:none">${water.map(k => ART.puddle(...ctr(...k.split(',').map(Number)), 1.15)).join('')}${ART.house(...ctr(5, 0))}<g class="b">${TOP.indi}</g></g></svg>`,
+      `<div class="tiles" role="group" aria-label="Tiles">${Object.entries(K).map(([k, v]) => `<button type="button" data-t="${k}" aria-pressed="${k === cur}" style="--c:${v[2]}">${v[0]}<br>${v[1]}</button>`).join('')}</div><div class="row"><button type="button" class="btn" data-go>Roll Indi ${ic('go')}</button><button type="button" class="btn line" data-cl>Clear tiles</button></div>`);
     const bot = el.querySelector('.b'), tl = el.querySelector('.t');
     const name = () => { el.querySelectorAll('[role=button][data-k]').forEach(s => { const k = s.dataset.k, [c, r] = k.split(',').map(Number), t = map[k]; s.setAttribute('aria-label', `Square ${c + 1} across, ${r + 1} down, ${t ? K[t][0].toLowerCase() + ' tile, ' + K[t][1] : 'empty'}${goal.includes(k) ? (k === '5,0' ? ', at the house' : ', beside the house') : ''}`); }); return ''; };
     const paint = () => tl.innerHTML = [['0,3', '#8CD05A'], ...Object.entries(map).map(([k, v]) => [k, K[v][2]])].map(([k, c]) => { const [x, y] = ctr(...k.split(',').map(Number)); return `<g style="pointer-events:none"><rect x="${x - 43}" y="${y - 43}" width="86" height="86" rx="9" fill="#fff" stroke="#DAD7D1"/><rect x="${x - 34}" y="${y - 34}" width="68" height="68" rx="3" fill="${c}"/></g>`; }).join('') + name();
-    const home = () => at(bot, ...ctr(0, 3)); paint(); home(); say(el, '', 'Green means go', 'indi starts on green and heads right. Where should it turn?');
+    const home = () => at(bot, ...ctr(0, 3)); paint(); home(); say(el, '', 'Green means go', 'Indi starts on green and heads right. Where should it turn?');
     const tap = t => { const k = t.dataset.k; if (!k || busy || k === '0,3') return; if (water.includes(k)) { say(el, 'no', 'That is the pond', 'Tiles need dry floor.'); return; } if (cur === 'x') delete map[k]; else map[k] = cur; home(); paint(); };
     el.querySelector('svg').onclick = e => tap(e.target); el.querySelector('svg').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(e.target); } };
     el.querySelector('.tiles').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.t; el.querySelectorAll('.tiles button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
-    el.querySelector('[data-cl]').onclick = () => { if (busy) return; for (const k in map) delete map[k]; paint(); home(); say(el, '', 'Fresh floor', 'indi always starts on green.'); };
+    el.querySelector('[data-cl]').onclick = () => { if (busy) return; for (const k in map) delete map[k]; paint(); home(); say(el, '', 'Fresh floor', 'Indi always starts on green.'); };
     el.querySelector('[data-go]').onclick = async () => {
       if (busy) return; busy = true; home(); let c = 0, r = 3, d = 0, ms = 420, turns = 0, read = 0; say(el, '', 'Rolling', 'Read the colours out loud as it goes.');
       for (let n = 0; n < 40; n++) {
         const h = ((d % 4) + 4) % 4, nc = c + [1, 0, -1, 0][h], nr = r + [0, 1, 0, -1][h], [x0, y0] = ctr(c, r), [x1, y1] = ctr(nc, nr);
         await A.run(ms, q => at(bot, x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, d * 90)); c = nc; r = nr; const k = c + ',' + r;
-        if (c < 0 || r < 0 || c >= W || r >= H) { busy = false; return say(el, 'no', 'indi left the room', 'Nothing told it to turn or stop. Which square needs a tile?'); }
-        if (water.includes(k)) { busy = false; return say(el, 'no', 'Into the pond', read ? 'Find the last tile indi crossed. Change that one, or add a tile after it.' : 'Green only says go, so indi kept rolling straight. Lay a tile before the pond that tells it to turn.'); }
+        if (c < 0 || r < 0 || c >= W || r >= H) { busy = false; return say(el, 'no', 'Indi left the room', 'Nothing told it to turn or stop. Which square needs a tile?'); }
+        if (water.includes(k)) { busy = false; return say(el, 'no', 'Into the pond', read ? 'Find the last tile Indi crossed. Change that one, or add a tile after it.' : 'Green only says go, so Indi kept rolling straight. Lay a tile before the pond that tells it to turn.'); }
         const t = map[k]; if (t) read++;
         if (t === 'p' || t === 'b') { const s = d; d += t === 'b' ? 1 : -1; turns++; await A.run(320, q => at(bot, x1, y1, (s + (d - s) * io(q)) * 90)); }
         if (t === 'y') ms = 800;
-        if (t === 'r' || t === 'v') { if (t === 'v') await A.run(900, q => at(bot, x1, y1, d * 90 + 720 * eo(q))); busy = false; return goal.includes(k) ? (t === 'v' ? say(el, 'ok', 'Special delivery!', `${turns} turns and a party. Cover indi and see if a friend can read your road.`) : say(el, 'ok', 'Home safe', 'It stopped in the right place. Try purple if you want a party.')) : say(el, 'no', 'Stopped too soon', 'The tile worked, but it is in the wrong spot. The house is top right.'); }
+        if (t === 'r' || t === 'v') { if (t === 'v') await A.run(900, q => at(bot, x1, y1, d * 90 + 720 * eo(q))); busy = false; return goal.includes(k) ? (t === 'v' ? say(el, 'ok', 'Special delivery!', `${turns} turns and a party. Cover Indi and see if a friend can read your road.`) : say(el, 'ok', 'Home safe', 'It stopped in the right place. Try purple if you want a party.')) : say(el, 'no', 'Stopped too soon', 'The tile worked, but it is in the wrong spot. The house is top right.'); }
       }
-      busy = false; say(el, 'no', 'Going in circles', 'indi will do this forever. It needs a tile that tells it to stop.');
+      busy = false; say(el, 'no', 'Going in circles', 'Indi will do this forever. It needs a tile that tells it to stop.');
     };
     return () => A.stop();
   } },

@@ -68,33 +68,33 @@ const PLANS = {
       [10, 'Write the key', `Make a class colour key together. Agree that each colour means one thing, and have everyone sign it.`, `One colour. One job.`]],
     ask: `What happens if we do not agree on what a colour means?`,
     stuck: `Leave out the turns and play with three colours.`, more: `Let the child lead a group with a run of four cards.` },
-  { need: ['One charged indi for every two or three children', 'Green, pink, blue, yellow, red and purple tiles', 'The class colour key and a student sheet for each group', 'About five metres of clear floor'],
+  { need: ['One charged Indi for every two or three children', 'Green, pink, blue, yellow, red and purple tiles', 'The class colour key and a student sheet for each group', 'About five metres of clear floor'],
     steps: [
-      [5, 'A car that can see', `Turn indi over and find the colour sensor. Ask what a car with no driver would need to know.`, `How does indi know where to go?`],
-      [5, 'Green first', `Start indi on one green tile. It rolls straight ahead, then stops by itself if it does not reach another tile. Show how to stop it gently with a red tile.`, `Start on green. Watch it go.`],
-      [20, 'One new colour', `Groups put down a green tile, then one new colour a little further along. They draw what indi does before they try the next colour.`, `Try one new colour. What does indi do?`],
+      [5, 'A car that can see', `Turn Indi over and find the colour sensor. Ask what a car with no driver would need to know.`, `How does Indi know where to go?`],
+      [5, 'Green first', `Start Indi on one green tile. It rolls straight ahead, then stops by itself if it does not reach another tile. Show how to stop it gently with a red tile.`, `Start on green. Watch it go.`],
+      [20, 'One new colour', `Groups put down a green tile, then one new colour a little further along. They draw what Indi does before they try the next colour.`, `Try one new colour. What does Indi do?`],
       [10, 'Check the key', `Fill in the class key together. If a colour gets two different answers, test it again in the middle of the room.`, `Do we all agree?`],
-      [5, 'Which colour?', `Describe something indi did today and ask which colour it had just crossed.`, `indi had a party. Which colour was it?`]],
-    ask: `What did indi do when it crossed that colour?`,
+      [5, 'Which colour?', `Describe something Indi did today and ask which colour it had just crossed.`, `Indi had a party. Which colour was it?`]],
+    ask: `What did Indi do when it crossed that colour?`,
     stuck: `Use only green and red until starting and stopping are sure.`, more: `Put the same colour down twice and describe what happens.` },
-  { need: ['Charged indis and tiles. A square needs four turn tiles of one colour, so groups may have to share', 'The class colour key', 'Masking tape to mark where indi starts'],
+  { need: ['Charged indis and tiles. A square needs four turn tiles of one colour, so groups may have to share', 'The class colour key', 'Masking tape to mark where Indi starts'],
     steps: [
-      [5, 'You are the driver', `Children crouch behind a parked indi and point the way it would turn on pink, then on blue.`, `You are the driver. Which way is left?`],
-      [10, 'One corner', `Build an L together with green, a gap, then blue. Predict where indi will go and roll it. Move the blue tile further away and run it again.`, `Where will indi go after blue?`],
+      [5, 'You are the driver', `Children crouch behind a parked Indi and point the way it would turn on pink, then on blue.`, `You are the driver. Which way is left?`],
+      [10, 'One corner', `Build an L together with green, a gap, then blue. Predict where Indi will go and roll it. Move the blue tile further away and run it again.`, `Where will Indi go after blue?`],
       [15, 'Make an L, then a square', `Groups build an L first, then try for a square. All four corners have to turn the same way.`, `Can you drive a square?`],
       [10, 'Spot the difference', `Visit one square that works and one that does not. Ask the class what is different before anyone fixes it.`, `One works. One does not. Why?`],
-      [5, 'Pink or blue?', `Draw three corners. Children hold up the colour indi would need at each one.`, `Pink or blue?`]],
+      [5, 'Pink or blue?', `Draw three corners. Children hold up the colour Indi would need at each one.`, `Pink or blue?`]],
     ask: `If you were sitting in the car, which hand is that?`,
-    stuck: `Put a small sticker on indi's left side.`, more: `Drive the square in the other direction. How many tiles have to change?` },
-  { need: ['Charged indis and tiles', 'A box or large cup to cover each indi', 'Sticky notes'],
+    stuck: `Put a small sticker on Indi's left side.`, more: `Drive the square in the other direction. How many tiles have to change?` },
+  { need: ['Charged indis and tiles', 'A box or large cup to cover each Indi', 'Sticky notes'],
     steps: [
       [5, 'Read it like a book', `Lay a short road and read it aloud together, one tile at a time: "Green go, blue right, purple celebrate."`, `Read the road out loud.`],
-      [10, 'Cover and guess', `Cover indi. Each child puts a sticky note where they think it will finish. Lift the cover and roll.`, `Where will it finish? Stick your note there.`],
+      [10, 'Cover and guess', `Cover Indi. Each child puts a sticky note where they think it will finish. Lift the cover and roll.`, `Where will it finish? Stick your note there.`],
       [15, 'Read it, guess it, roll it', `Groups build a road with at least two turns. They read it aloud and mark the finish before they roll.`, `Read it. Guess it. Roll it.`],
       [10, 'Swap roads', `Groups move to a new road and read it with no help from the builders.`, `Can you read their road?`],
       [5, 'Closer and closer', `Ask whose last guess was closer than their first, and what they did differently.`, `Did your guesses get better?`]],
     ask: `Which tile changed your mind?`,
-    stuck: `Move a finger along the road and stop at each tile.`, more: `Predict which way indi will be facing when it stops, as well as where.` },
+    stuck: `Move a finger along the road and stop at each tile.`, more: `Predict which way Indi will be facing when it stops, as well as where.` },
   { need: ['Charged indis and tiles', 'A few spare tiles for each group to swap in'],
     steps: [
       [5, 'Spot my swap', `Lay a road. Everyone closes their eyes while you change one tile. Who can see it, and who can prove it?`, `Something changed. What was it?`],
@@ -102,7 +102,7 @@ const PLANS = {
       [20, 'The mystery tile', `One child builds a road that works and runs it. The others look away while a tile is swapped, then roll the road, find the problem and fix it. Swap roles.`, `One tile is wrong. Find it. Fix it.`],
       [10, 'How did you find it?', `Share ways of finding the mistake. Listen for children who started at green, and for children who guessed.`, `How did you find it?`],
       [5, 'One tile only', `Show a road with a problem and ask for the single tile that would fix it.`, `Which one tile would you change?`]],
-    ask: `Which tile was indi on when it surprised you?`,
+    ask: `Which tile was Indi on when it surprised you?`,
     stuck: `Use a road with only three tiles.`, more: `Make two tiles trade places, so nothing is missing but the order is wrong.` },
   { need: ['Charged indis and tiles', 'Pencils and a student sheet for each group, with a grid to draw on', 'Letters or pictures to deliver', 'Boxes or blocks for the buildings'],
     steps: [
@@ -111,7 +111,7 @@ const PLANS = {
       [15, 'Build it and roll it', `Groups build from the drawing and test it. If it goes wrong, they change one tile and mark the change on the plan.`, `Build your road. Change one tile at a time.`],
       [10, 'Read each other\'s roads', `Groups swap. The new group reads the road aloud, predicts the finish, then rolls it.`, `Read their road. Where does it go?`],
       [5, 'Delivered', `Ask each group what they changed and why.`, `What did you change?`]],
-    ask: `Could someone who has never met indi read your road?`,
+    ask: `Could someone who has never met Indi read your road?`,
     stuck: `Build a road with one turn first, then draw what worked.`, more: `Go past two houses on the way to the last one.` }
 ],
 2: [
@@ -427,7 +427,7 @@ d6: [
 // One trip, told the way each year would tell it. The map never changes, so the growth is easy to see.
 const TRIP = [
   { h: 'Prep says it in moves.', p: `Five moves, pressed in the right order. The child has to picture the whole trip before Tale-Bot goes anywhere.` },
-  { h: 'Year 1 says it in colours.', p: `Three tiles do the job. indi reads each one as it rolls over it, so the instructions now live on the floor.` },
+  { h: 'Year 1 says it in colours.', p: `Three tiles do the job. Indi reads each one as it rolls over it, so the instructions now live on the floor.` },
   { h: 'Year 2 says it in rules.', p: `Ari can follow the line without help. It needs one rule, drawn before the corner, to know which way to go.` },
   { h: 'Year 3 says it in loops.', p: `Both halves of the trip are the same, so students write it once and repeat it. An if keeps watch along the way.` },
   { h: 'Year 4 says it in numbers.', p: `BOLT will go as far as its numbers say, or nearly. Students get those numbers from their own test rolls.` },
@@ -442,7 +442,7 @@ const swatch = (c, t) => `<i class="sw" style="background:${c}"></i>${t}`;
 const CREW = { label: 'Crew checklist', say: 'Read every line aloud before each flight. Nobody flies until the safety officer has ticked them all.', cols: ['Check', 'Flight 1', 'Flight 2', 'Flight 3'], rows: ['An adult is with us, and our campus has said yes in writing', 'The area is clear, with doors and windows shut', 'Long hair is tied back', 'Everyone is behind the line', 'The battery is charged', 'The pilot can show how to land and how to do an emergency stop'], first: 52, end: 'Our safety officer is' };
 const CREW10 = { ...CREW, say: 'Read every line aloud before each flight, and tick the column for that flight. Nobody flies until the safety officer has ticked every line.', cols: ['Check before flight', ...nums(10)] };
 const SHEETS = {
-  'y1:2': { say: 'Try one new colour at a time. Draw or write what indi does.', cols: ['Colour', 'What indi does'], rows: [swatch('#8CC63F', 'Green'), swatch('#FF6FB5', 'Pink'), swatch('#3BA7E0', 'Blue'), swatch('#FFE14D', 'Yellow'), swatch('#F0503C', 'Red'), swatch('#A678D8', 'Purple')], first: 28, end: 'The colour that surprised us was' },
+  'y1:2': { say: 'Try one new colour at a time. Draw or write what Indi does.', cols: ['Colour', 'What Indi does'], rows: [swatch('#8CC63F', 'Green'), swatch('#FF6FB5', 'Pink'), swatch('#3BA7E0', 'Blue'), swatch('#FFE14D', 'Yellow'), swatch('#F0503C', 'Red'), swatch('#A678D8', 'Purple')], first: 28, end: 'The colour that surprised us was' },
   'y1:6': { say: 'Draw your road before you collect any tiles. Start on green, turn at least twice and end on purple.', keep: ['Who needs something?'], squares: 1, end: 'The tile we changed was' },
   'y2:5': { say: 'Check the map in this order. Stop at the first problem and fix only that.', cols: ['Check', 'Yes or no?', 'Our note to the map makers'], rows: ['The line: is it thick enough?', 'The code: are the colours clear, touching and in the right order?', 'The plan: does it get Ari to the right place?'], end: 'The problem was' },
   'y3:6': { say: 'Plan your helper before you code it.', cols: ['', 'Our plan'], rows: ['What is the job?', 'What repeats?', 'What should it look out for?', 'What should it do then?'], first: 34, end: 'A person would still need to' },

@@ -12,7 +12,7 @@ One self-contained HTML file. Plain HTML, CSS and JavaScript, no framework. `bui
 
 ## Users
 
-Primary: Wesley College Junior School classroom teachers, Prep to Year 6, across three campuses (Elsternwick, Glen Waverley, St Kilda Road). Most are not coders and many have never held the robot they are about to teach with. They open the guide on a school laptop in a planning meeting, sometimes projected, sometimes on a phone. Secondary: the Digital Learning team, who coach them.
+Primary: Wesley College Junior School classroom teachers, Prep to Year 6, across three campuses (Elsternwick, Glen Waverley, St Kilda Road). Most are not coders and many have never held the robot they are about to teach with. They open the guide on a school laptop in a planning meeting, sometimes projected, sometimes on a phone. Secondary: the Digital Learning and Practices team, who coach them.
 
 ## Product Purpose
 
@@ -32,7 +32,7 @@ The line from a Prep child pressing one arrow to a Year 6 child tuning a sensor,
 
 ## Capabilities and Constraints
 
-- Robots by year (decided 2026-12-17): Prep Tale-Bot Pro, Year 1 Sphero indi, Year 2 and Year 3 Ozobot Ari, Year 4 Sphero BOLT, Year 5 LEGO Education Computer Science & AI (8+), Year 6 LEGO SPIKE Prime. CoDrone EDU is an extra for Years 5 and 6.
+- Robots by year (decided 2026-12-17): Prep Tale-Bot Pro, Year 1 Sphero Indi, Year 2 and Year 3 Ozobot Ari, Year 4 Sphero BOLT, Year 5 LEGO Education Computer Science & AI (8+), Year 6 LEGO SPIKE Prime. CoDrone EDU is an extra for Years 5 and 6.
 - The older Digital Skills scope and sequence is not used in the school. It is context, not a source of truth.
 - Year 5 follows LEGO's own 30 lessons, linked from the guide. Our three Year 5 lessons are extras (user decision, 2026-12-23).
 - Units: show which fit and why, and which to leave the robot out of. Never force a fit. Only units already in `build/units.json` may appear, because the full unit list stays off the public site.
@@ -45,7 +45,7 @@ Wesley College Brand Guidelines 2025. Purple is the only interactive colour, gol
 
 ## Evidence on Hand
 
-Maker guides for indi, Ari and LEGO; Victorian Curriculum 2.0 text; the school's units of inquiry (127 units); peer reviewed studies and six school case studies, each with a link.
+Maker guides for Indi, Ari and LEGO; Victorian Curriculum 2.0 text; the school's units of inquiry (127 units); peer reviewed studies and six school case studies, each with a link.
 
 ## Product Principles
 
