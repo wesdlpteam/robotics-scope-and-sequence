@@ -630,6 +630,7 @@ footer :focus-visible { outline-color: #fff; }
   .rsheet { display: block; color: var(--ink); border-top: 7pt solid var(--bg); padding-top: 10pt; } .rsheet h1 { font-size: 26pt; color: var(--purple); margin: 2pt 0 4pt; } .rsheet .rs0 { font: 700 11pt/1.3 var(--disp); } .rsheet .say { font-size: 13pt; line-height: 1.4; max-width: none; margin-bottom: 16pt; }
   .rsheet .fill { display: flex; align-items: end; gap: 8pt; min-height: 24pt; font: 700 12pt/1.3 var(--disp); max-width: none; } .rsheet .fill i { flex: 1; min-width: 60pt; border-bottom: 1.2pt solid var(--ink); } .rsheet .keep { display: flex; gap: 18pt; margin-top: 8pt; } .rsheet .keep .fill { flex: 1; }
   .rsheet table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 18pt 0 16pt; } .rsheet th, .rsheet td { border: 1.2pt solid var(--ink); padding: 6pt 8pt; font: 700 12pt/1.25 var(--disp); text-align: left; } .rsheet thead th { background: var(--tint); color: var(--ink); vertical-align: bottom; } .rsheet tbody tr { height: 44pt; } .rsheet.many tbody tr { height: 31pt; } .rsheet.few tbody tr { height: 72pt; }
+  .rsheet .graph.sq { margin: 16pt 0 12pt; } .rsheet .graph.sq svg { width: 134mm; display: block; margin: 0 auto; } .rsheet .sw { display: inline-block; width: 15pt; height: 15pt; border-radius: 3pt; border: 1pt solid #2B281F; vertical-align: -3pt; margin-right: 7pt; }
   .rsheet.cards { border: 0; padding: 0; } .rsheet.cards ul { list-style: none; margin: 8pt 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: dotted #767078; border-width: 1.2pt 0 0 1.2pt; } .rsheet.cards li { height: 61mm; border: dotted #767078; border-width: 0 1.2pt 1.2pt 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 5mm 4mm 4mm; break-inside: avoid; }
   .rsheet.cards svg { width: 34mm; height: 34mm; color: #2B281F; } .rsheet.cards b { align-self: stretch; text-align: center; color: #fff; border-radius: 2mm; padding: 1.6mm; font: 900 17pt/1.1 var(--disp); }
   .rsheet .graph { margin: 0 0 12pt; } .rsheet .graph svg { width: 100%; height: auto; } .rsheet .graph text { font: 700 15px var(--disp); fill: #2B281F; }
@@ -1247,7 +1248,7 @@ const PLANS = {
       [10, 'Write the key', `Make a class colour key together. Agree that each colour means one thing, and have everyone sign it.`, `One colour. One job.`]],
     ask: `What happens if we do not agree on what a colour means?`,
     stuck: `Leave out the turns and play with three colours.`, more: `Let the child lead a group with a run of four cards.` },
-  { need: ['One charged indi for every two or three children', 'Green, pink, blue, yellow, red and purple tiles', 'The class colour key', 'About five metres of clear floor'],
+  { need: ['One charged indi for every two or three children', 'Green, pink, blue, yellow, red and purple tiles', 'The class colour key and a student sheet for each group', 'About five metres of clear floor'],
     steps: [
       [5, 'A car that can see', `Turn indi over and find the colour sensor. Ask what a car with no driver would need to know.`, `How does indi know where to go?`],
       [5, 'Green first', `Start indi on one green tile. It rolls straight ahead until something tells it otherwise. Show how to stop it gently with a red tile.`, `Start on green. Watch it go.`],
@@ -1283,7 +1284,7 @@ const PLANS = {
       [5, 'One tile only', `Show a road with a problem and ask for the single tile that would fix it.`, `Which one tile would you change?`]],
     ask: `Which tile was indi on when it surprised you?`,
     stuck: `Use a road with only three tiles.`, more: `Make two tiles trade places, so nothing is missing but the order is wrong.` },
-  { need: ['Charged indis and tiles', 'Grid paper and pencils', 'Letters or pictures to deliver', 'Boxes or blocks for the buildings'],
+  { need: ['Charged indis and tiles', 'Pencils and a student sheet for each group, with a grid to draw on', 'Letters or pictures to deliver', 'Boxes or blocks for the buildings'],
     steps: [
       [5, 'Who needs something?', `Decide who is waiting and what they need. Put a building at each end of the space.`, `Who are we helping?`],
       [10, 'Draw the road', `Groups draw their road on grid paper: start on green, end on purple, at least two turns. Check the plan before you hand out tiles.`, `Green start. Two turns. Purple end.`],
@@ -1330,7 +1331,7 @@ const PLANS = {
       [5, 'Say the rule', `Children finish the sentence "At this corner, Ari will", and explain how they can be sure.`, `At this corner, Ari will...`]],
     ask: `Is Ari choosing, or is it chance?`,
     stuck: `Do five runs together and share one tally.`, more: `Draw two junctions in a row and list every place Ari could end up.` },
-  { need: ['Charged Aris and markers', 'Large paper', 'A checking list: line, code, plan'],
+  { need: ['Charged Aris and markers', 'Large paper', 'A student sheet for each pair, to check the line, the code and the plan'],
     steps: [
       [5, 'Three places to look', `Show a map that fails. Check it in order. Is the line thick enough? Is the code clear? Is the plan right?`, `Check the line, then the code, then the plan.`],
       [10, 'Draw a map', `Pairs draw a quick map with two junctions and a place at each end. They write on the back where Ari should finish.`, `Two corners. Where will Ari finish?`],
@@ -1395,7 +1396,7 @@ const PLANS = {
       [5, 'Always checking', `Think of things that keep checking, such as a smoke alarm, an automatic door or a lifeguard.`, `What keeps checking all day?`]],
     ask: `Where in the code does it check again?`,
     stuck: `Put a finger on the code and move it around the loop together.`, more: `Make Ari turn away from the box and carry on.` },
-  { need: ['Charged Aris and connected devices', 'A real place, such as a corner of the library', 'Boxes for surprise objects', 'A planning sheet: job, repeats, look out for'],
+  { need: ['Charged Aris and connected devices', 'A real place, such as a corner of the library', 'Boxes for surprise objects', 'A student sheet for each pair, to plan the job'],
     steps: [
       [5, 'Who needs a helper?', `Visit the place or look at a photo of it. What job comes around again and again?`, `What job needs doing again and again?`],
       [10, 'Plan it', `Pairs write what repeats, what Ari should look out for and what it should do then.`, `What repeats? What should it look out for?`],
@@ -1491,7 +1492,7 @@ const PLANS = {
     stuck: `Give them six ready-made jobs to sort.`, more: `Build the rule part, and act out the rest.` }
 ],
 6: [
-  { need: ['Someone with a real need to interview', 'A brief sheet with three lines', 'Something to write or record with'],
+  { need: ['Someone with a real need to interview', 'A student sheet for each group, to write the brief', 'Something to write or record with'],
     steps: [
       [5, 'A bad brief', `Write "Make it good and fast" on the board. Ask how anyone could check whether you had done it.`, `"Make it good and fast." How would you test that?`],
       [10, 'Ask better questions', `Practise questions that bring out a story, such as "Tell me about the last time that happened."`, `Ask for a story, not a yes or no.`],
@@ -1554,7 +1555,7 @@ d5: [
       [5, 'Crew check', `Each student explains somebody else's job.`, `What does the spotter do?`]],
     ask: `Who is allowed to call stop?`,
     stuck: `Give each job a one-line card to read aloud.`, more: `Write a checklist that another crew could use.` },
-  { need: ['One CoDrone EDU and two charged batteries for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist'],
+  { need: ['One CoDrone EDU and two charged batteries for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist, printed from this page'],
     steps: [
       [10, 'Checks first', `Crews run the checklist: area clear, hair tied back, doors and windows shut, everyone behind the line.`, `Safety officer, is it all clear?`],
       [5, 'Three blocks', `Show take off, hover for three seconds, land. Ask what would happen without the last one.`, `Take off. Hover. Land.`],
@@ -1562,7 +1563,7 @@ d5: [
       [10, 'How still was it?', `Ask why the drone moved when the code said stay. Think about air vents, other drones and the floor.`, `The code said stay. Why did it move?`]],
     ask: `What ends this flight?`,
     stuck: `Fly the finished code once before they build their own.`, more: `Hover for longer and measure how far it drifts.` },
-  { need: ['Drones with spare charged batteries', 'A marked flying area with a landing pad', 'Planning paper and the crew checklist'],
+  { need: ['Drones with spare charged batteries', 'A marked flying area with a landing pad', 'Planning paper, and the crew checklist printed from this page'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Draw it twice', `Sketch a square flight from above, then from the side. The side view is new, because it shows height.`, `Draw it from above. Now draw it from the side.`],
@@ -1573,7 +1574,7 @@ d5: [
     stuck: `Fly two sides, then land.`, more: `Change the height twice in one flight.` }
 ],
 d6: [
-  { need: ['A large floor map', 'Tape measures', 'A flight planning sheet for each crew'],
+  { need: ['A large floor map', 'Tape measures', 'A student sheet for each crew, to plan the flight'],
     steps: [
       [5, 'The mission', `Show the map and the problem. Where does the drone need to go, and what is it for?`, `Where does it need to go, and why?`],
       [10, 'Put numbers in it', `Crews measure the map. They write distances, heights and how close to the pad they must land.`, `How far? How high? How close?`],
@@ -1615,9 +1616,18 @@ const TRIP = [
 ];
 
 // One printed page for lessons where students write results down. Key: lesson set and lesson number.
-// say: the task. keep: things that stay the same, with a line to fill in. cols and rows: the table. graph: [along the bottom, up the side]. end: a sentence to finish. wide: more room in the last column. cards: a page of arrow cards to cut out instead.
+// say: the task. keep: things that stay the same, with a line to fill in. cols and rows: the table. graph: [along the bottom, up the side]. end: a sentence to finish. wide: more room in the last column. cards: a page of arrow cards to cut out instead. first: width of the first column. squares: a grid to draw on. label: the name on the button.
 const nums = n => Array.from({ length: n }, (_, k) => String(k + 1));
+const swatch = (c, t) => `<i class="sw" style="background:${c}"></i>${t}`;
+const CREW = { label: 'Crew checklist', say: 'Read every line aloud before each flight. Nobody flies until the safety officer has ticked them all.', cols: ['Check', 'Flight 1', 'Flight 2', 'Flight 3'], rows: ['An adult is with us, and our campus has said yes in writing', 'The area is clear, with doors and windows shut', 'Long hair is tied back', 'Everyone is behind the line', 'The battery is charged', 'The pilot can show how to land and how to do an emergency stop'], first: 52, end: 'Our safety officer is' };
 const SHEETS = {
+  'y1:2': { say: 'Try one new colour at a time. Draw or write what indi does.', cols: ['Colour', 'What indi does'], rows: [swatch('#8CC63F', 'Green'), swatch('#FF6FB5', 'Pink'), swatch('#3BA7E0', 'Blue'), swatch('#FFE14D', 'Yellow'), swatch('#F0503C', 'Red'), swatch('#A678D8', 'Purple')], first: 28, end: 'The colour that surprised us was' },
+  'y1:6': { say: 'Draw your road before you collect any tiles. Start on green, turn at least twice and end on purple.', keep: ['Who needs something?'], squares: 1, end: 'The tile we changed was' },
+  'y2:5': { say: 'Check the map in this order. Stop at the first problem and fix only that.', cols: ['Check', 'Yes or no?', 'Our note to the map makers'], rows: ['The line: is it thick enough?', 'The code: are the colours clear, touching and in the right order?', 'The plan: does it get Ari to the right place?'], end: 'The problem was' },
+  'y3:6': { say: 'Plan your helper before you code it.', cols: ['', 'Our plan'], rows: ['What is the job?', 'What repeats?', 'What should it look out for?', 'What should it do then?'], first: 34, end: 'A person would still need to' },
+  'y6:1': { say: 'Write three things the machine must do. Put a number in each one, so you can check it.', keep: ['Who is it for?'], cols: ['', 'It must', 'How well, or how often?', 'How will we test it?'], rows: nums(3), end: 'The one we would give up first is' },
+  'd5:2': CREW, 'd5:3': CREW,
+  'd6:1': { say: 'Write one line for each leg. Another crew should be able to fly it without asking you anything.', keep: ['We must land this close to the centre'], cols: ['Leg', 'Direction', 'Distance', 'Height'], rows: [...nums(4), 'Land'], end: 'If something goes wrong, we will' },
   ...Object.fromEntries([1, 3, 4, 5, 6].map(n => ['y0:' + n, { cards: ['fwd', 'fwd', 'fwd', 'fwd', 'fwd', 'fwd', 'left', 'left', 'left', 'right', 'right', 'right'] }])),
   'y2:1': { say: 'Make ten trips with the coin, then ten trips with the sign. Make one tally mark for every trip.', cols: ['', 'Left', 'Right'], rows: ['Toss the coin, 10 trips', 'Follow the sign, 10 trips'], end: 'The sign changed the trips because' },
   'y2:3': { say: 'Draw three lines of the same length. Put a different speed code on each one and time Ari.', cols: ['Code', 'My guess: slowest, middle or fastest?', 'Time in seconds'], rows: ['Slow', 'Cruise', 'Fast'], end: 'The code changed' },
@@ -1994,7 +2004,7 @@ function lesson(i, flight, n) {
       <a class="backto" href="${L.back}">${ic('back')}${L.all}</a>
       <h1>${l[0]}</h1><p class="yr">${L.name}, ${L.what} ${n} of ${N}, ${l[3] ? `no ${flight ? 'drone' : 'robot'} needed` : 'with ' + L.robot}</p>
       <p class="idea">Students can ${lower(l[2])}</p>${l[4] ? `<p class="idea">${l[4]}</p>` : ''}
-      <div class="acts"><button type="button" class="btn" data-board="0">Show it on the board ${ic('play')}</button><button type="button" class="btn line" id="print">Print this plan ${ic('print')}</button>${SHEETS[L.key + ':' + n] ? `<button type="button" class="btn line" id="sheetb" aria-label="${SHEETS[L.key + ':' + n].cards ? 'Arrow cards' : 'Student sheet'}, print">${SHEETS[L.key + ':' + n].cards ? 'Arrow cards' : 'Student sheet'} ${ic('print')}</button>` : ''}${tickBox(L.key, n, l[0])}</div></div>
+      <div class="acts"><button type="button" class="btn" data-board="0">Show it on the board ${ic('play')}</button><button type="button" class="btn line" id="print">Print this plan ${ic('print')}</button>${SHEETS[L.key + ':' + n] ? `<button type="button" class="btn line" id="sheetb" aria-label="${sheetName(SHEETS[L.key + ':' + n])}, print">${sheetName(SHEETS[L.key + ':' + n])} ${ic('print')}</button>` : ''}${tickBox(L.key, n, l[0])}</div></div>
     <div class="ready"><h2>Have ready</h2><ul>${P.need.map(x => `<li>${ic('tick')}${x}</li>`).join('')}</ul></div></div>
     <nav class="stops" aria-label="${L.all}" style="--n:${N}">${roadBox(L.road, 'srl')}<img class="rob" src="${L.img}" alt="" style="--at:${n}">
       <ol>${L.list.map((x, k) => `<li><a href="${L.at(k + 1)}" ${k + 1 === n ? 'aria-current="page"' : ''} class="${taught(L.key).includes(k + 1) ? 'did' : ''}"><i aria-hidden="true"><span>${k + 1}</span>${ic('tick')}</i><span class="nmn"><span class="sr">${k + 1}. </span>${x[0]}<span class="sr dn">${taught(L.key).includes(k + 1) ? ', taught' : ''}</span></span></a></li>`).join('')}</ol></nav></section>
@@ -2013,13 +2023,14 @@ function lesson(i, flight, n) {
 // The student sheet is only there to be printed, and never prints with the plan. It goes on the next tap or key, not on afterprint, in case a tablet reports that too early.
 const clearSheet = () => { document.body.classList.remove('sheeting'); $$('.rsheet').forEach(x => x.remove()); };
 ['pointerdown', 'keydown', 'hashchange'].forEach(e => addEventListener(e, clearSheet, true));
+const sheetName = s => s.label || (s.cards ? 'Arrow cards' : 'Student sheet');
 const CARD = { fwd: ['Forward', '#24783A'], left: ['Turn left', '#F2C21A;color:#3D1B46'], right: ['Turn right', '#2478C8'] };
 function sheet(L, n) {
   if (SHEETS[L.key + ':' + n].cards) return `<section class="rsheet cards" style="${vars(L.y)}"><p class="rs0">Arrow cards for one group. Cut along the dotted lines. The colours match Tale-Bot's buttons. A turn stays on the spot.</p><ul>${SHEETS[L.key + ':' + n].cards.map(k => `<li>${ic(k)}<b style="background:${CARD[k][1]}">${CARD[k][0]}</b></li>`).join('')}</ul></section>`;
   const s = SHEETS[L.key + ':' + n], line = t => `<p class="fill"><span>${t}</span><i></i></p>`;
   const grid = s.graph ? `<figure class="graph"><svg viewBox="0 0 640 330" role="img" aria-label="Empty graph"><path d="${Array.from({ length: 13 }, (_, k) => `M${40 + k * 50} 10V290`).join('')}${Array.from({ length: 9 }, (_, k) => `M40 ${10 + k * 35}H640`).join('')}" stroke="#B9B4BD" fill="none"/><path d="M40 10V290H640" stroke="#2B281F" stroke-width="3" fill="none"/><text x="340" y="322" text-anchor="middle">${s.graph[0]}</text><text transform="translate(20 150) rotate(-90)" text-anchor="middle">${s.graph[1]}</text></svg></figure>` : '';
-  return `<section class="rsheet${s.rows.length > 6 ? ' many' : s.rows.length < 5 && !s.graph ? ' few' : ''}" style="${vars(L.y)}"><p class="rs0">${L.name}, ${L.what} ${n}</p><h1>${L.list[n - 1][0]}</h1><p class="say">${s.say}</p>${line('Names')}${s.keep ? `<div class="keep">${s.keep.map(line).join('')}</div>` : ''}
-    <table>${/^\d+$/.test(s.rows[0]) ? `<colgroup><col style="width:13%">${s.wide ? `<col span="${s.cols.length - 2}"><col style="width:36%">` : ''}</colgroup>` : ''}<thead><tr>${s.cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr><th scope="row">${r}</th>${'<td></td>'.repeat(s.cols.length - 1)}</tr>`).join('')}</tbody></table>${grid}${line(s.end)}<p class="fill"><i></i></p></section>`;
+  return `<section class="rsheet${!s.rows ? '' : s.rows.length > 6 ? ' many' : s.rows.length < 5 && !s.graph ? ' few' : ''}" style="${vars(L.y)}"><p class="rs0">${L.name}, ${L.what} ${n}</p><h1>${s.label || L.list[n - 1][0]}</h1><p class="say">${s.say}</p>${line('Names')}${s.keep ? `<div class="keep">${s.keep.map(line).join('')}</div>` : ''}
+    ${s.cols ? `<table>${/^\d+$/.test(s.rows[0]) || s.first ? `<colgroup><col style="width:${s.first || 13}%">${s.wide ? `<col span="${s.cols.length - 2}"><col style="width:36%">` : ''}</colgroup>` : ''}<thead><tr>${s.cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r => `<tr><th scope="row">${r}</th>${'<td></td>'.repeat(s.cols.length - 1)}</tr>`).join('')}</tbody></table>` : ''}${s.squares ? `<figure class="graph sq"><svg viewBox="0 0 642 802" role="img" aria-label="Empty grid"><path d="${Array.from({ length: 9 }, (_, k) => `M${1 + k * 80} 1V801`).join('')}${Array.from({ length: 11 }, (_, k) => `M1 ${1 + k * 80}H641`).join('')}" stroke="#767078" stroke-width="2" fill="none"/></svg></figure>` : ''}${grid}${line(s.end)}<p class="fill"><i></i></p></section>`;
 }
 function onTick(box, then) { $$('[data-done]', box).forEach(c => c.onchange = () => { const [k, n] = c.dataset.done.split(':'); setTaught(k, +n, c.checked); then(); }); }
 
@@ -2255,7 +2266,7 @@ function home() {
   <section class="wrap"><div class="head"><h2>The whole sequence, top to bottom</h2><p>Each year adds one new idea to the year before. By Year 6, students use all of them in one machine.</p></div>
     <div class="gl-h" aria-hidden="true"><span>Year</span><span>Robot</span><span>The big idea</span><span>New this year</span><span>They finish by</span></div>
     <div class="glance">${YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}"><span class="n"><span class="sr">${i ? 'Year ' : 'Prep '}</span>${y.short}</span><img src="${IMG['r' + i]}" alt=""><span class="bi"><b>${y.head}</b><small>${y.robot}${y.plus ? ', plus ' + y.plus : ''}</small></span><span class="fresh">${y.fresh}</span><span class="cap">${y.end}</span></a>`).join('')}</div>
-    <div class="three"><div><h3>Teaching it this week?</h3><p>Open your year and try the robot on screen. Each of our lessons has a full 45-minute plan, with slides for your board. Year 5 follows LEGO's lessons.</p></div>
+    <div class="three"><div><h3>Teaching it this week?</h3><p>Open your year and try the robot on screen. Each of our lessons has a full 45-minute plan with slides for your board, and most have a sheet or cards to print. Year 5 follows LEGO's lessons.</p></div>
     <div><h3>Planning a unit?</h3><p><a href="#units">Units that fit</a> shows which units a robot helps at your campus, and why. It also says when to leave the robot out.</p></div>
     <div><h3>New to all this?</h3><p>Start with <a href="#teaching">Teaching well</a>. You do not need to be a coder to teach any year in this guide.</p></div></div>
   </section>`;

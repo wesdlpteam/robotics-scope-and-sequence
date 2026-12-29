@@ -68,7 +68,7 @@ const PLANS = {
       [10, 'Write the key', `Make a class colour key together. Agree that each colour means one thing, and have everyone sign it.`, `One colour. One job.`]],
     ask: `What happens if we do not agree on what a colour means?`,
     stuck: `Leave out the turns and play with three colours.`, more: `Let the child lead a group with a run of four cards.` },
-  { need: ['One charged indi for every two or three children', 'Green, pink, blue, yellow, red and purple tiles', 'The class colour key', 'About five metres of clear floor'],
+  { need: ['One charged indi for every two or three children', 'Green, pink, blue, yellow, red and purple tiles', 'The class colour key and a student sheet for each group', 'About five metres of clear floor'],
     steps: [
       [5, 'A car that can see', `Turn indi over and find the colour sensor. Ask what a car with no driver would need to know.`, `How does indi know where to go?`],
       [5, 'Green first', `Start indi on one green tile. It rolls straight ahead until something tells it otherwise. Show how to stop it gently with a red tile.`, `Start on green. Watch it go.`],
@@ -104,7 +104,7 @@ const PLANS = {
       [5, 'One tile only', `Show a road with a problem and ask for the single tile that would fix it.`, `Which one tile would you change?`]],
     ask: `Which tile was indi on when it surprised you?`,
     stuck: `Use a road with only three tiles.`, more: `Make two tiles trade places, so nothing is missing but the order is wrong.` },
-  { need: ['Charged indis and tiles', 'Grid paper and pencils', 'Letters or pictures to deliver', 'Boxes or blocks for the buildings'],
+  { need: ['Charged indis and tiles', 'Pencils and a student sheet for each group, with a grid to draw on', 'Letters or pictures to deliver', 'Boxes or blocks for the buildings'],
     steps: [
       [5, 'Who needs something?', `Decide who is waiting and what they need. Put a building at each end of the space.`, `Who are we helping?`],
       [10, 'Draw the road', `Groups draw their road on grid paper: start on green, end on purple, at least two turns. Check the plan before you hand out tiles.`, `Green start. Two turns. Purple end.`],
@@ -151,7 +151,7 @@ const PLANS = {
       [5, 'Say the rule', `Children finish the sentence "At this corner, Ari will", and explain how they can be sure.`, `At this corner, Ari will...`]],
     ask: `Is Ari choosing, or is it chance?`,
     stuck: `Do five runs together and share one tally.`, more: `Draw two junctions in a row and list every place Ari could end up.` },
-  { need: ['Charged Aris and markers', 'Large paper', 'A checking list: line, code, plan'],
+  { need: ['Charged Aris and markers', 'Large paper', 'A student sheet for each pair, to check the line, the code and the plan'],
     steps: [
       [5, 'Three places to look', `Show a map that fails. Check it in order. Is the line thick enough? Is the code clear? Is the plan right?`, `Check the line, then the code, then the plan.`],
       [10, 'Draw a map', `Pairs draw a quick map with two junctions and a place at each end. They write on the back where Ari should finish.`, `Two corners. Where will Ari finish?`],
@@ -216,7 +216,7 @@ const PLANS = {
       [5, 'Always checking', `Think of things that keep checking, such as a smoke alarm, an automatic door or a lifeguard.`, `What keeps checking all day?`]],
     ask: `Where in the code does it check again?`,
     stuck: `Put a finger on the code and move it around the loop together.`, more: `Make Ari turn away from the box and carry on.` },
-  { need: ['Charged Aris and connected devices', 'A real place, such as a corner of the library', 'Boxes for surprise objects', 'A planning sheet: job, repeats, look out for'],
+  { need: ['Charged Aris and connected devices', 'A real place, such as a corner of the library', 'Boxes for surprise objects', 'A student sheet for each pair, to plan the job'],
     steps: [
       [5, 'Who needs a helper?', `Visit the place or look at a photo of it. What job comes around again and again?`, `What job needs doing again and again?`],
       [10, 'Plan it', `Pairs write what repeats, what Ari should look out for and what it should do then.`, `What repeats? What should it look out for?`],
@@ -312,7 +312,7 @@ const PLANS = {
     stuck: `Give them six ready-made jobs to sort.`, more: `Build the rule part, and act out the rest.` }
 ],
 6: [
-  { need: ['Someone with a real need to interview', 'A brief sheet with three lines', 'Something to write or record with'],
+  { need: ['Someone with a real need to interview', 'A student sheet for each group, to write the brief', 'Something to write or record with'],
     steps: [
       [5, 'A bad brief', `Write "Make it good and fast" on the board. Ask how anyone could check whether you had done it.`, `"Make it good and fast." How would you test that?`],
       [10, 'Ask better questions', `Practise questions that bring out a story, such as "Tell me about the last time that happened."`, `Ask for a story, not a yes or no.`],
@@ -375,7 +375,7 @@ d5: [
       [5, 'Crew check', `Each student explains somebody else's job.`, `What does the spotter do?`]],
     ask: `Who is allowed to call stop?`,
     stuck: `Give each job a one-line card to read aloud.`, more: `Write a checklist that another crew could use.` },
-  { need: ['One CoDrone EDU and two charged batteries for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist'],
+  { need: ['One CoDrone EDU and two charged batteries for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist, printed from this page'],
     steps: [
       [10, 'Checks first', `Crews run the checklist: area clear, hair tied back, doors and windows shut, everyone behind the line.`, `Safety officer, is it all clear?`],
       [5, 'Three blocks', `Show take off, hover for three seconds, land. Ask what would happen without the last one.`, `Take off. Hover. Land.`],
@@ -383,7 +383,7 @@ d5: [
       [10, 'How still was it?', `Ask why the drone moved when the code said stay. Think about air vents, other drones and the floor.`, `The code said stay. Why did it move?`]],
     ask: `What ends this flight?`,
     stuck: `Fly the finished code once before they build their own.`, more: `Hover for longer and measure how far it drifts.` },
-  { need: ['Drones with spare charged batteries', 'A marked flying area with a landing pad', 'Planning paper and the crew checklist'],
+  { need: ['Drones with spare charged batteries', 'A marked flying area with a landing pad', 'Planning paper, and the crew checklist printed from this page'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Draw it twice', `Sketch a square flight from above, then from the side. The side view is new, because it shows height.`, `Draw it from above. Now draw it from the side.`],
@@ -394,7 +394,7 @@ d5: [
     stuck: `Fly two sides, then land.`, more: `Change the height twice in one flight.` }
 ],
 d6: [
-  { need: ['A large floor map', 'Tape measures', 'A flight planning sheet for each crew'],
+  { need: ['A large floor map', 'Tape measures', 'A student sheet for each crew, to plan the flight'],
     steps: [
       [5, 'The mission', `Show the map and the problem. Where does the drone need to go, and what is it for?`, `Where does it need to go, and why?`],
       [10, 'Put numbers in it', `Crews measure the map. They write distances, heights and how close to the pad they must land.`, `How far? How high? How close?`],
@@ -436,9 +436,18 @@ const TRIP = [
 ];
 
 // One printed page for lessons where students write results down. Key: lesson set and lesson number.
-// say: the task. keep: things that stay the same, with a line to fill in. cols and rows: the table. graph: [along the bottom, up the side]. end: a sentence to finish. wide: more room in the last column. cards: a page of arrow cards to cut out instead.
+// say: the task. keep: things that stay the same, with a line to fill in. cols and rows: the table. graph: [along the bottom, up the side]. end: a sentence to finish. wide: more room in the last column. cards: a page of arrow cards to cut out instead. first: width of the first column. squares: a grid to draw on. label: the name on the button.
 const nums = n => Array.from({ length: n }, (_, k) => String(k + 1));
+const swatch = (c, t) => `<i class="sw" style="background:${c}"></i>${t}`;
+const CREW = { label: 'Crew checklist', say: 'Read every line aloud before each flight. Nobody flies until the safety officer has ticked them all.', cols: ['Check', 'Flight 1', 'Flight 2', 'Flight 3'], rows: ['An adult is with us, and our campus has said yes in writing', 'The area is clear, with doors and windows shut', 'Long hair is tied back', 'Everyone is behind the line', 'The battery is charged', 'The pilot can show how to land and how to do an emergency stop'], first: 52, end: 'Our safety officer is' };
 const SHEETS = {
+  'y1:2': { say: 'Try one new colour at a time. Draw or write what indi does.', cols: ['Colour', 'What indi does'], rows: [swatch('#8CC63F', 'Green'), swatch('#FF6FB5', 'Pink'), swatch('#3BA7E0', 'Blue'), swatch('#FFE14D', 'Yellow'), swatch('#F0503C', 'Red'), swatch('#A678D8', 'Purple')], first: 28, end: 'The colour that surprised us was' },
+  'y1:6': { say: 'Draw your road before you collect any tiles. Start on green, turn at least twice and end on purple.', keep: ['Who needs something?'], squares: 1, end: 'The tile we changed was' },
+  'y2:5': { say: 'Check the map in this order. Stop at the first problem and fix only that.', cols: ['Check', 'Yes or no?', 'Our note to the map makers'], rows: ['The line: is it thick enough?', 'The code: are the colours clear, touching and in the right order?', 'The plan: does it get Ari to the right place?'], end: 'The problem was' },
+  'y3:6': { say: 'Plan your helper before you code it.', cols: ['', 'Our plan'], rows: ['What is the job?', 'What repeats?', 'What should it look out for?', 'What should it do then?'], first: 34, end: 'A person would still need to' },
+  'y6:1': { say: 'Write three things the machine must do. Put a number in each one, so you can check it.', keep: ['Who is it for?'], cols: ['', 'It must', 'How well, or how often?', 'How will we test it?'], rows: nums(3), end: 'The one we would give up first is' },
+  'd5:2': CREW, 'd5:3': CREW,
+  'd6:1': { say: 'Write one line for each leg. Another crew should be able to fly it without asking you anything.', keep: ['We must land this close to the centre'], cols: ['Leg', 'Direction', 'Distance', 'Height'], rows: [...nums(4), 'Land'], end: 'If something goes wrong, we will' },
   ...Object.fromEntries([1, 3, 4, 5, 6].map(n => ['y0:' + n, { cards: ['fwd', 'fwd', 'fwd', 'fwd', 'fwd', 'fwd', 'left', 'left', 'left', 'right', 'right', 'right'] }])),
   'y2:1': { say: 'Make ten trips with the coin, then ten trips with the sign. Make one tally mark for every trip.', cols: ['', 'Left', 'Right'], rows: ['Toss the coin, 10 trips', 'Follow the sign, 10 trips'], end: 'The sign changed the trips because' },
   'y2:3': { say: 'Draw three lines of the same length. Put a different speed code on each one and time Ari.', cols: ['Code', 'My guess: slowest, middle or fastest?', 'Time in seconds'], rows: ['Slow', 'Cruise', 'Fast'], end: 'The code changed' },
