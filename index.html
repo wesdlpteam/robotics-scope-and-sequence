@@ -610,7 +610,7 @@ footer :focus-visible { outline-color: #fff; }
   .road .stop span { display: inline !important; } .road .stop svg { display: none !important; }
   .lhero { background: #fff !important; color: var(--ink) !important; border-top: 7pt solid var(--bg); } .lhero h1 { font-size: 26pt; color: var(--purple); margin-top: 8pt; } .lhero .yr { font-size: 11pt; margin-top: 4pt; } .lhero .idea { font-size: 11pt; margin: 3pt 0 0; } .lh { padding: 0; grid-template-columns: 1.6fr 1fr; gap: 18pt; align-items: start; } .ready h2 { font-size: 13pt; margin: 8pt 0 2pt; } .ready li { font-size: 9.5pt; padding: 3pt 0 3pt 16pt; } .ready li svg { width: 10pt; height: 10pt; top: 5pt; }
   .plan45 .head { display: block; margin-bottom: 6pt; } .plan45 .head p { font-size: 10pt; max-width: none; margin-top: 3pt; } .mins li { grid-template-columns: 52pt 1fr 130pt; padding: 6pt 0; gap: 12pt; break-inside: avoid; } .slide1 { display: block; aspect-ratio: auto; min-height: 0; background: none !important; color: var(--purple) !important; font: 900 10.5pt/1.2 var(--disp); padding: 0 0 0 9pt; border-left: 2pt solid var(--bg); border-radius: 0; } .slide1::before { content: 'On the board'; display: block; font: 700 8pt/1.4 var(--disp); color: var(--ink); } .mins .m { font-size: 10pt; } .mins .m b { font-size: 22pt; } .mins .tx p { font-size: 10pt; margin-top: 2pt; max-width: none; }
-  .roam { background: none; } .roam h2 { margin-bottom: 6pt; } .r3 { grid-template-columns: 1.3fr 1fr 1fr; gap: 14pt; } .r3 > :first-child { grid-column: auto; } .r3 p { font-size: 10pt; margin-top: 2pt; } .r3 .q { font-size: 13pt; } .roam .kw { margin-top: 8pt; } .roam .kw b, .roam .kw span { font-size: 9.5pt; padding: 3pt 5pt; } .roam .kw b { padding-left: 0; } .safe ul { margin-top: 4pt; gap: 0 16pt; grid-template-columns: 1fr 1fr; } .safe li { font-size: 9pt; line-height: 1.35; padding: 3pt 0 3pt 15pt; } .safe li svg { width: 9pt; height: 9pt; top: 5pt; } .fitin { break-inside: avoid; } .fitin p { font-size: 10pt; margin-top: 3pt; }
+  .roam { background: none; } .roam h2 { margin-bottom: 6pt; } .r3 { grid-template-columns: 1.3fr 1fr 1fr; gap: 14pt; } .r3 > :first-child { grid-column: auto; } .r3 p { font-size: 10pt; margin-top: 2pt; } .r3 .q { font-size: 13pt; } .roam .kw { margin-top: 8pt; } .roam .kw b, .roam .kw span { font-size: 9.5pt; padding: 3pt 5pt; } .roam .kw b { padding-left: 0; } .safe ul { margin-top: 4pt; gap: 0 16pt; grid-template-columns: 1fr 1fr; } .safe li { font-size: 9pt; line-height: 1.25; padding: 2pt 0 2pt 15pt; } .safe li svg { width: 9pt; height: 9pt; top: 4pt; } .fitin { break-inside: avoid; } .fitin p { font-size: 10pt; margin-top: 3pt; }
   .top, .sub, .try, .next, footer, .acts, .grow, .seg, .kit figure, .herol, .hero .big, .pin { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .wrap { padding: 14pt 0 0; } h2 { font-size: 19pt; } h3, .road h3, .fit h3 { font-size: 12.5pt !important; }
@@ -649,7 +649,7 @@ footer :focus-visible { outline-color: #fff; }
 </header>
 <main id="app" tabindex="-1"></main>
 <footer class="on-dark"><div class="f">
-  <div><b>About this guide</b>A draft for 2027, made for Wesley College Junior School teachers by the Digital Learning team. Robot details were checked against the makers' own guides in December 2026, except CoDrone EDU, where we relied on shop listings.</div>
+  <div><b>About this guide</b>A draft for 2027, made for Wesley College Junior School teachers by the Digital Learning team. Robot details were checked against the makers' own guides in December 2026.</div>
   <div><b>Pictures</b>Robot photos belong to MatataStudio, Sphero, Ozobot, LEGO Education and Robolink, and are used here to show staff the equipment.</div>
   <div><b>Curriculum</b>Official wording is quoted from the Australian Curriculum v9 (ACARA) and the Victorian Curriculum 2.0 (VCAA). Everything else is ours.</div>
 </div></footer>
@@ -940,7 +940,7 @@ const LEGO = [
 // CoDrone EDU sits inside the Year 5 and Year 6 pages (droneSection in app.js).
 const DRONE = {
   robot: 'CoDrone EDU', bg: '#CBDAFF', ink: '#4F2759', deep: '#7CA3FF', tint: '#E8EEFF',
-  pins: [ { x: 18, y: 20, t: 'Guards around the propellers', side: 't', o: -11 }, { x: 45, y: 35, t: 'Light you can code', side: 't', l: 26 }, { x: 73, y: 50, t: 'Four motors keep it level', side: 'b', l: 11, o: -16 } ],
+  pins: [ { x: 18, y: 20, t: 'Guards around the propellers', side: 't', o: -11 }, { x: 45, y: 35, t: 'Light you can code', side: 't', l: 26 }, { x: 73, y: 50, t: 'Four motors keep it level', side: 'b', l: 19, o: 3 } ],
   5: {
     head: 'Take it off the ground.',
     why: 'Year 5 students already code direction, distance and turns. A drone adds height, and you cannot just pick it up and reset it when something goes wrong, so this is where the safe habits start. Fit it in once the LEGO units are under way.',
@@ -963,9 +963,9 @@ const DRONE = {
   },
   look: ['Can do each crew job. Runs a take off and landing with support.', 'Codes a flight with height and direction, and lands on or near the pad.', 'Adjusts for drift using results, and improves another crew\'s safety plan.'],
   first: ['Every crew has done Ground school, the first Year 5 drone lesson. In Year 6, teach it first if they have not flown before.', 'Every pilot can show you how to land and how to do an emergency stop.'],
-  before: ['Get permission from your campus first, and check the current CASA rules.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut.', 'Crews of four: pilot, coder, spotter and safety officer. Only a few drones in the air at once.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight.'],
+  before: ['Get permission from your campus first, and check the current CASA rules. The maker lists this drone for ages 12 and up.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut. Avoid concrete, dark carpet and shiny floors.', 'Charge every battery the day before. Each one lasts 7 to 8 minutes and takes an hour to charge.', 'Crews of four: pilot, coder, spotter and safety officer. Only a few drones in the air at once.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight.'],
   words: ['hover', 'height', 'drift', 'spotter', 'emergency stop'],
-  links: [['CoDrone EDU', 'https://www.robolink.com/products/codrone-edu'], ['CASA drone rules', 'https://www.casa.gov.au/drones']]
+  links: [['CoDrone EDU', 'https://www.robolink.com/products/codrone-edu'], ['CoDrone EDU manual', 'https://docs.robolink.com/docs/CoDroneEDU/Resources/Digital-User-Manual/'], ['CASA drone rules', 'https://www.casa.gov.au/drones']]
 };
 
 // Units where a robot helps with the unit's own questions. fit: good, or part when it only covers some of the unit (limit says what it leaves out).
@@ -1104,7 +1104,7 @@ const SCHOOLS = [
 const CHECKS = [
   ['SPIKE Prime for Year 6', 'LEGO stopped selling it directly on 30 June 2026. Count the sets you own, buy any spares soon, and plan on the app working until 30 June 2031. LEGO has not named a direct replacement, but it now points schools to its Computer Science & AI kits.', 1],
   ['Ari and the WiFi', 'iPads can only reach Ari over WiFi, and the first setup needs a computer. Ask ICT to try one robot on the school network before you buy or hand out the class set.', 1],
-  ['CoDrone EDU', 'Agree on who approves flying at each campus, and check the current CASA rules. Nothing leaves the ground until that is in writing.', 1],
+  ['CoDrone EDU', 'The maker lists this drone for ages 12 and up, and most Year 5 and 6 students are younger than that. Agree on whether your students will fly it, and who approves flying at each campus. Check the current CASA rules too. Nothing leaves the ground until that is in writing.', 1],
   ['Tale-Bot Pro', 'The maker\'s guide says one step is 10 cm and one turn is a quarter turn, so check that your mats have 10 cm squares. Tale-Bot turns itself off after an hour without use, and it will not run while it is charging.'],
   ['BOLT', 'Sphero now sells BOLT+ in place of the original. Both suit this sequence, but the charging cases are different, so do not mix them.'],
   ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, agree on who has them when before the year starts.']
@@ -1511,24 +1511,24 @@ const PLANS = {
     stuck: `Give them the four sentence starters on cards.`, more: `Explain a choice where making one thing better made another thing worse.` }
 ],
 d5: [
-  { need: ['Job cards: pilot, coder, spotter, safety officer', 'Tape or cones to mark the flying area', 'Your campus\'s permission to fly, in writing', 'The drone\'s controller and its guide, with the drone switched off'],
+  { need: ['Job cards: pilot, coder, spotter, safety officer', 'Tape or cones to mark the flying area', 'Your campus\'s permission to fly, in writing', 'The drone\'s controller and its manual, with the battery out of the drone'],
     steps: [
       [5, 'What could go wrong?', `Ask for every way an indoor flight could go wrong. Write them all down.`, `What could go wrong?`],
       [10, 'Four jobs', `Explain the pilot, coder, spotter and safety officer. Match each problem on the list to the person who would stop it.`, `Pilot. Coder. Spotter. Safety officer.`],
       [10, 'Mark it out', `Crews mark the flying area, the landing pad and the line that everyone stands behind.`, `Where is it safe to stand?`],
-      [15, 'Practise the stop', `Use the controller guide to find two actions: land, and emergency stop. Landing brings the drone down under control. The emergency stop cuts the motors at once, so it is only for danger. Then walk through pretend flights where anyone can call stop. Swap jobs and repeat until it is boring.`, `If anyone calls stop, we stop.`],
+      [15, 'Practise the stop', `Practise two actions on the controller. To land, hold L1 for three seconds, and the drone comes down under control. For an emergency stop, hold L1 and pull the left joystick down. That cuts the motors at once, so it is only for danger. Then walk through pretend flights where anyone can call stop. Swap jobs and repeat until it is boring.`, `If anyone calls stop, we stop.`],
       [5, 'Crew check', `Each student explains somebody else's job.`, `What does the spotter do?`]],
     ask: `Who is allowed to call stop?`,
     stuck: `Give each job a one-line card to read aloud.`, more: `Write a checklist that another crew could use.` },
-  { need: ['One charged CoDrone EDU for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist'],
+  { need: ['One CoDrone EDU and two charged batteries for each flying crew', 'A marked flying area with a landing pad', 'The crew checklist'],
     steps: [
       [10, 'Checks first', `Crews run the checklist: area clear, hair tied back, doors and windows shut, everyone behind the line.`, `Safety officer, is it all clear?`],
       [5, 'Three blocks', `Show take off, hover for three seconds, land. Ask what would happen without the last one.`, `Take off. Hover. Land.`],
-      [20, 'Fly it', `Only a few crews fly at once. The others predict, time the hover and watch for drift. Swap jobs after each flight.`, `Up. Wait three seconds. Down.`],
+      [20, 'Fly it', `Only a few crews fly at once. The others predict, time the hover and watch for drift. Swap jobs after each flight. If a drone beeps and flashes red, land it and change the battery.`, `Up. Wait three seconds. Down.`],
       [10, 'How still was it?', `Ask why the drone moved when the code said stay. Think about air vents, other drones and the floor.`, `The code said stay. Why did it move?`]],
     ask: `What ends this flight?`,
     stuck: `Fly the finished code once before they build their own.`, more: `Hover for longer and measure how far it drifts.` },
-  { need: ['Charged drones', 'A marked flying area with a landing pad', 'Planning paper and the crew checklist'],
+  { need: ['Drones with spare charged batteries', 'A marked flying area with a landing pad', 'Planning paper and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
       [10, 'Draw it twice', `Sketch a square flight from above, then from the side. The side view is new, because it shows height.`, `Draw it from above. Now draw it from the side.`],
@@ -1548,16 +1548,16 @@ d6: [
       [5, 'Ready to fly?', `Crews read their landing target aloud. That is the number they will be judged on.`, `How close is close enough?`]],
     ask: `Could another crew fly this without asking you anything?`,
     stuck: `Plan two legs and a landing.`, more: `Plan around a no-fly area on the map.` },
-  { need: ['Charged drones and a marked flying area', 'A height scale on the wall', 'A recording table and the crew checklist'],
+  { need: ['Drones with spare charged batteries, and a marked flying area', 'A height scale on the wall', 'A recording table and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody flies until the safety officer says so.`, `Safety officer, is it all clear?`],
-      [10, 'Set the marker', `Put a measured scale on the wall. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
+      [10, 'Set the marker', `Put a measured scale on the wall, up to 150 cm. The height sensor reads no further than that. Predict how close the drone's reading will be to the real height.`, `How close will the reading be?`],
       [15, 'Hover and read', `Crews hover at a set height, read the sensor and compare it with the scale. They write down both.`, `What does the drone say? What does the wall say?`],
       [10, 'How far out is it?', `Compare crews. Is the reading always out by the same amount, or does it jump around?`, `Is it out by the same amount each time?`],
       [5, 'Use it', `Each crew changes one number in its flight plan because of what it found.`, `What will you change in your plan?`]],
     ask: `How much do you trust that number?`,
     stuck: `Hover at one height only and take three readings.`, more: `Fly over a box and see what happens to the reading.` },
-  { need: ['Charged drones and the floor map', 'A landing pad with its centre marked', 'Tape measures, a results table and the crew checklist'],
+  { need: ['Drones with spare charged batteries, and the floor map', 'A landing pad with its centre marked', 'Tape measures, a results table and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until the safety officer calls all clear.`, `Safety officer, is it all clear?`],
       [15, 'Five landings', `Crews fly the mission five times. They measure from the centre of the pad to the drone each time.`, `Five flights. Measure every landing.`],
@@ -1815,16 +1815,16 @@ const SIMS = [
     const A = animator(), cm = 2, FY = 400, X0 = 80, W = 130, H = W * 519 / 860, hoop = [150, 130], padX = 270; let busy = false;
     const X = d => X0 + d * cm, Y = h => FY - h * cm;
     el.style.setProperty('--floor', '#E5EDFF'); el.style.setProperty('--lie', 'end'); let rule = ''; for (let h = 50; h <= 150; h += 50) rule += `<path d="M14 ${Y(h)}h14" stroke="#4F2759" stroke-width="3"/><text class="ax" x="34" y="${Y(h) + 6}" font-size="16" font-weight="800" fill="#4F2759" font-family="Wes Display,Segoe UI,sans-serif">${h}</text>`; for (let d = 0; d <= 300; d += 50) rule += `<text class="ax" x="${X(d)}" y="${FY + 34}" text-anchor="middle" font-size="16" font-weight="800" fill="#4F2759" font-family="Wes Display,Segoe UI,sans-serif">${d}</text>`;
-    el.innerHTML = shell('Fly through the hoop and land on the pad.', 'Numbers are in centimetres. Take off lifts the drone to 50 cm.', `<svg viewBox="0 0 720 450"><rect y="${FY}" width="720" height="50" fill="#CBDAFF"/><path d="M0 ${FY}H720" stroke="#4F2759" stroke-width="5"/>${rule}<rect x="${X0 - 45}" y="${FY - 8}" width="90" height="8" fill="#4F2759"/><rect x="${X(padX) - 48}" y="${FY - 9}" width="96" height="9" fill="#DC3859"/><path d="M${X(hoop[0])} ${Y(hoop[1]) + 46}V${FY}" stroke="#4F2759" stroke-width="5"/><path class="tr" fill="none" stroke="#4F2759" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/><path d="M${X(hoop[0])} ${Y(hoop[1]) - 46}a17 46 0 0 0 0 92" fill="none" stroke="#C59F40" stroke-width="9"/><g class="b"><image href="${IMG.r7}" x="${-W / 2}" y="${-H}" width="${W}" height="${H}"/></g><path d="M${X(hoop[0])} ${Y(hoop[1]) - 46}a17 46 0 0 1 0 92" fill="none" stroke="#F0C75E" stroke-width="9"/></svg>`,
-      `<div class="blk rep" style="background:#4F2759"><div class="in" style="margin:0"><div>take off to 50 cm</div><div>go up <output data-o="u"></output> cm</div><div>go forward <output data-o="f"></output> cm</div><div>land</div></div></div><div class="slides"><div class="slide"><label for="s7u"><span>Up</span></label><input id="s7u" data-s="u" type="range" min="0" max="120" step="10" value="20"></div><div class="slide"><label for="s7f"><span>Forward</span></label><input id="s7f" data-s="f" type="range" min="50" max="300" step="10" value="200"></div></div><button type="button" class="btn" data-go style="align-self:flex-start">Area clear, fly ${ic('go')}</button>`);
+    el.innerHTML = shell('Fly through the hoop and land on the pad.', 'Numbers are in centimetres. Take off lifts the drone to about 80 cm.', `<svg viewBox="0 0 720 450"><rect y="${FY}" width="720" height="50" fill="#CBDAFF"/><path d="M0 ${FY}H720" stroke="#4F2759" stroke-width="5"/>${rule}<rect x="${X0 - 45}" y="${FY - 8}" width="90" height="8" fill="#4F2759"/><rect x="${X(padX) - 48}" y="${FY - 9}" width="96" height="9" fill="#DC3859"/><path d="M${X(hoop[0])} ${Y(hoop[1]) + 46}V${FY}" stroke="#4F2759" stroke-width="5"/><path class="tr" fill="none" stroke="#4F2759" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/><path d="M${X(hoop[0])} ${Y(hoop[1]) - 46}a17 46 0 0 0 0 92" fill="none" stroke="#C59F40" stroke-width="9"/><g class="b"><image href="${IMG.r7}" x="${-W / 2}" y="${-H}" width="${W}" height="${H}"/></g><path d="M${X(hoop[0])} ${Y(hoop[1]) - 46}a17 46 0 0 1 0 92" fill="none" stroke="#F0C75E" stroke-width="9"/></svg>`,
+      `<div class="blk rep" style="background:#4F2759"><div class="in" style="margin:0"><div>take off to about 80 cm</div><div>go up <output data-o="u"></output> cm</div><div>go forward <output data-o="f"></output> cm</div><div>land</div></div></div><div class="slides"><div class="slide"><label for="s7u"><span>Up</span></label><input id="s7u" data-s="u" type="range" min="0" max="90" step="10" value="0"></div><div class="slide"><label for="s7f"><span>Forward</span></label><input id="s7f" data-s="f" type="range" min="50" max="300" step="10" value="200"></div></div><button type="button" class="btn" data-go style="align-self:flex-start">Area clear, fly ${ic('go')}</button>`);
     const bot = el.querySelector('.b'), tr = el.querySelector('.tr'), v = k => +el.querySelector(`[data-s=${k}]`).value; let d = '';
     const put = (x, h, r = 0) => { at(bot, X(x), Y(h) - 6, r); if (d) tr.setAttribute('d', d + `L${X(x)} ${Y(h) - 24}`); };
     const paint = () => { el.querySelector('[data-o=u]').textContent = v('u'); el.querySelector('[data-o=f]').textContent = v('f'); if (!busy) { d = ''; tr.setAttribute('d', ''); put(0, 0); } };
-    paint(); el.oninput = paint; say(el, '', 'Check the area first', 'Then read the hoop\'s height on the wall. Remember you are already 50 cm up.');
+    paint(); el.oninput = paint; say(el, '', 'Check the area first', 'Then read the hoop\'s height on the wall. Remember you are already about 80 cm up.');
     el.querySelector('[data-go]').onclick = async () => {
-      if (busy) return; busy = true; const u = v('u'), f = v('f'), top = 50 + u; d = `M${X(0)} ${Y(0) - 24}`;
+      if (busy) return; busy = true; const u = v('u'), f = v('f'), top = 80 + u; d = `M${X(0)} ${Y(0) - 24}`;
       const leg = async (x0, h0, x1, h1, ms, tilt) => { await A.run(ms, q => { const e = io(q); put(x0 + (x1 - x0) * e, h0 + (h1 - h0) * e + Math.sin(q * 9) * .9, tilt * Math.sin(q * Math.PI)); }); d += `L${X(x1)} ${Y(h1) - 24}`; };
-      await leg(0, 0, 0, 50, 800, 0); if (u) await leg(0, 50, 0, top, 260 + u * 7, 0); const thru = Math.abs(top + 12 - hoop[1]) <= 13 && f >= hoop[0] + 10;
+      await leg(0, 0, 0, 80, 1000, 0); if (u) await leg(0, 80, 0, top, 260 + u * 7, 0); const thru = Math.abs(top + 12 - hoop[1]) <= 13 && f >= hoop[0] + 10;
       if (!thru && f >= hoop[0] + 10 && Math.abs(top + 12 - hoop[1]) < 34) { await leg(0, top, hoop[0] - 22, top, 1000, 7); await leg(hoop[0] - 22, top, hoop[0] - 45, 0, 700, -16); busy = false; return say(el, 'no', 'Clipped the hoop', top + 12 < hoop[1] ? 'A little too low. Go up some more.' : 'A little too high. Bring it down.'); }
       await leg(0, top, f, top, 500 + f * 5.5, 7); await leg(f, top, f, 0, 300 + top * 7, 0); busy = false; const pad = Math.abs(f - padX) <= 15;
       if (thru && pad) say(el, 'ok', 'Mission complete', 'Through the hoop and down on the pad. In a real lesson, the safety officer calls all clear before anyone steps forward.');

@@ -282,7 +282,7 @@ const LEGO = [
 // CoDrone EDU sits inside the Year 5 and Year 6 pages (droneSection in app.js).
 const DRONE = {
   robot: 'CoDrone EDU', bg: '#CBDAFF', ink: '#4F2759', deep: '#7CA3FF', tint: '#E8EEFF',
-  pins: [ { x: 18, y: 20, t: 'Guards around the propellers', side: 't', o: -11 }, { x: 45, y: 35, t: 'Light you can code', side: 't', l: 26 }, { x: 73, y: 50, t: 'Four motors keep it level', side: 'b', l: 11, o: -16 } ],
+  pins: [ { x: 18, y: 20, t: 'Guards around the propellers', side: 't', o: -11 }, { x: 45, y: 35, t: 'Light you can code', side: 't', l: 26 }, { x: 73, y: 50, t: 'Four motors keep it level', side: 'b', l: 19, o: 3 } ],
   5: {
     head: 'Take it off the ground.',
     why: 'Year 5 students already code direction, distance and turns. A drone adds height, and you cannot just pick it up and reset it when something goes wrong, so this is where the safe habits start. Fit it in once the LEGO units are under way.',
@@ -305,9 +305,9 @@ const DRONE = {
   },
   look: ['Can do each crew job. Runs a take off and landing with support.', 'Codes a flight with height and direction, and lands on or near the pad.', 'Adjusts for drift using results, and improves another crew\'s safety plan.'],
   first: ['Every crew has done Ground school, the first Year 5 drone lesson. In Year 6, teach it first if they have not flown before.', 'Every pilot can show you how to land and how to do an emergency stop.'],
-  before: ['Get permission from your campus first, and check the current CASA rules.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut.', 'Crews of four: pilot, coder, spotter and safety officer. Only a few drones in the air at once.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight.'],
+  before: ['Get permission from your campus first, and check the current CASA rules. The maker lists this drone for ages 12 and up.', 'Fly indoors in a space the drone cannot leave, with doors and windows shut. Avoid concrete, dark carpet and shiny floors.', 'Charge every battery the day before. Each one lasts 7 to 8 minutes and takes an hour to charge.', 'Crews of four: pilot, coder, spotter and safety officer. Only a few drones in the air at once.', 'Tie back long hair and stand behind a marked line. An adult supervises every flight.'],
   words: ['hover', 'height', 'drift', 'spotter', 'emergency stop'],
-  links: [['CoDrone EDU', 'https://www.robolink.com/products/codrone-edu'], ['CASA drone rules', 'https://www.casa.gov.au/drones']]
+  links: [['CoDrone EDU', 'https://www.robolink.com/products/codrone-edu'], ['CoDrone EDU manual', 'https://docs.robolink.com/docs/CoDroneEDU/Resources/Digital-User-Manual/'], ['CASA drone rules', 'https://www.casa.gov.au/drones']]
 };
 
 // Units where a robot helps with the unit's own questions. fit: good, or part when it only covers some of the unit (limit says what it leaves out).
@@ -446,7 +446,7 @@ const SCHOOLS = [
 const CHECKS = [
   ['SPIKE Prime for Year 6', 'LEGO stopped selling it directly on 30 June 2026. Count the sets you own, buy any spares soon, and plan on the app working until 30 June 2031. LEGO has not named a direct replacement, but it now points schools to its Computer Science & AI kits.', 1],
   ['Ari and the WiFi', 'iPads can only reach Ari over WiFi, and the first setup needs a computer. Ask ICT to try one robot on the school network before you buy or hand out the class set.', 1],
-  ['CoDrone EDU', 'Agree on who approves flying at each campus, and check the current CASA rules. Nothing leaves the ground until that is in writing.', 1],
+  ['CoDrone EDU', 'The maker lists this drone for ages 12 and up, and most Year 5 and 6 students are younger than that. Agree on whether your students will fly it, and who approves flying at each campus. Check the current CASA rules too. Nothing leaves the ground until that is in writing.', 1],
   ['Tale-Bot Pro', 'The maker\'s guide says one step is 10 cm and one turn is a quarter turn, so check that your mats have 10 cm squares. Tale-Bot turns itself off after an hour without use, and it will not run while it is charging.'],
   ['BOLT', 'Sphero now sells BOLT+ in place of the original. Both suit this sequence, but the charging cases are different, so do not mix them.'],
   ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, agree on who has them when before the year starts.']
