@@ -512,7 +512,7 @@ footer :focus-visible { outline-color: #fff; }
 @media (max-width: 1100px) {
   .sub a, .sub button { padding: 16px 8px 13px; font-size: 15px; }
   table.all { min-width: 940px; font-size: 15px; }
-  .gridw::after { content: "Scroll sideways to see all five skills."; display: block; position: sticky; left: 0; padding: 10px 0 0; font: 800 15px/1.3 var(--disp); color: var(--purple); }
+  .gridw::before { content: "Scroll sideways to see all five skills."; display: block; position: sticky; left: 0; padding: 0 0 12px; font: 800 15px/1.3 var(--disp); color: var(--purple); }
   .film { grid-template-columns: 1fr; }
   .stairs { grid-template-columns: 1fr; margin-top: 26px; padding-top: 0; }
   .stair { min-height: 112px; display: grid; grid-template-columns: 118px 1fr; gap: 0 20px; align-items: center; padding: 14px 18px; }
@@ -624,7 +624,7 @@ footer :focus-visible { outline-color: #fff; }
   .lego.short .extra { display: none; } .road .lg5 li { padding: 3pt 0; } .lg5 a { font-size: 10.5pt; } .road .lg5 p, .road .lg5 .tag { font-size: 9pt; margin-top: 0; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }
   .tabs, .film, .stairs { display: none !important; }
-  .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::after { display: none; } table.all { min-width: 0; width: 100%; font-size: 8.5pt; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
+  .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::before { display: none; } table.all { min-width: 0; width: 100%; font-size: 8.5pt; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
   .cd { break-inside: avoid; } .cur2 { grid-template-columns: 1fr 1fr !important; gap: 4pt 18pt; padding-bottom: 6pt; } .cur2 dt { margin-top: 5pt; font-size: 9pt; } .cur2 dd { font-size: 9pt; } .links { margin-top: 6pt; }
   .schools { background: none !important; border-top: 2pt solid #4F2759; } .sch > * { break-inside: avoid; }
   .hero { background: #fff !important; border-top: 7pt solid var(--bg); } .hero, .hero * { color: #2B281F !important; } .hero h1 { color: #4F2759 !important; }

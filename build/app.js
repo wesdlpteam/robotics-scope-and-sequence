@@ -208,7 +208,7 @@ function film(s) {
 }
 function skills(k) {
   let cur = STRANDS.find(s => s.k === k) || STRANDS[0];
-  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Watch a skill grow up</h1><p>Pick a skill and watch its short video. Then read left to right to see where your class has come from and where they are heading.</p></div>
+  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Watch a skill grow up</h1><p>Pick a skill and watch its short video. Then follow it from Prep to Year 6 to see where your class has come from and where they are heading.</p></div>
   <div class="tabs" role="group" aria-label="Skill">${STRANDS.map(s => `<button type="button" data-s="${s.k}" aria-pressed="${s === cur}">${s.name}</button>`).join('')}</div>
   <div class="film"><div class="fv"></div><div class="fx"><p class="ask" aria-live="polite"></p><p class="fl"></p><details class="cur"><summary>Read the words ${ic('down')}</summary><div class="fw" tabindex="0" role="region" aria-label="Words of the video"></div></details></div></div>
   <div class="stairs">${YEARS.map((y, i) => `<a class="stair" href="#y${i}/skills" style="${vars(y)}"><span class="si"><img src="${IMG['r' + i]}" alt=""></span><b>${y.label}</b><span class="t"></span></a>`).join('')}</div></section>
