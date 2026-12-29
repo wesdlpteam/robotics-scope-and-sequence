@@ -14,7 +14,7 @@ const YEARS = [
   idea: 'A robot does exactly what it is told, in the order it is told.',
   intro: 'Children press buttons on top of Tale-Bot to send it across a mat. There is no screen. The hard part is the thinking: deciding which move comes first.',
   fresh: 'Order', end: 'Tell a short story by sending Tale-Bot through three pictures.',
-  pins: [ { x: 60, y: 5, t: 'Forward', side: 'r', l: 10 }, { x: 50, y: 11, t: 'Go', side: 't', l: 15 }, { x: 17, y: 64, t: 'Its eyes show the way it is facing', side: 'b', l: 15, o: -9 } ],
+  pins: [ { x: 44, y: 16, t: 'Forward', side: 't', l: 20, o: -9 }, { x: 56, y: 11, t: 'Go', side: 't', l: 16, o: 3 }, { x: 9, y: 60, t: 'The front', side: 'b', l: 25, o: -7 } ],
   skills: {
     steps: ['Put two to five moves in order to reach a place.', 'Children lay arrow cards on the mat and walk the path with a finger before anyone touches a button.'],
     code: ['Press the matching buttons in order, then press go.', 'They clear the old code first. One child reads the cards aloud while another presses.'],
@@ -24,7 +24,7 @@ const YEARS = [
   },
   lessons: [
     ['Be the robot', 'No robot yet. Tape squares on the floor. One child is the robot and can only follow \"forward\", \"turn left\" and \"turn right\". Leave an instruction out on purpose and see what happens.', 'Follow and give one clear instruction at a time.', 1],
-    ['Meet Tale-Bot', 'Each group presses one button, then go, and draws what that button does. Clear the code before each new try.', 'Match each button to the move it makes.'],
+    ['Meet Tale-Bot', 'Each group presses one button, then go, and draws what that button does. Hold the cross button to clear the code before each new try.', 'Match each button to the move it makes.'],
     ['Cards first, buttons second', 'Lay arrow cards for a path of two or three moves. Trace it with a finger. Then press it in and watch.', 'Plan a path before pressing anything.'],
     ['Turn, then go', 'A turn spins Tale-Bot on the spot. It needs another forward to leave the square. Children stand up and try this with their own bodies first.', 'Tell the difference between a turn and a step.'],
     ['Fix the path', 'Show a path with one wrong card. Groups act it out, find the card and swap it.', 'Find one wrong step and fix it.'],
@@ -34,8 +34,8 @@ const YEARS = [
   mix: [['The child thinks a turn also moves the robot forward.', 'Stand up, turn on the spot, and ask: \"Have I left my square?\"'], ['The child keeps adding buttons to fix a mistake.', 'Press clear together. Start the whole path again from the cards.']],
   words: ['forward', 'back', 'turn', 'order', 'clear', 'go'],
   groups: 'Groups of three: a reader, a presser and a watcher.',
-  before: ['Charge every robot the day before.', 'Check that one step matches one square on your mat.', 'Put a sticky dot beside Tale-Bot\'s left side until children know left from right.'],
-  care: 'Use the floor or a low table with clear edges. Tale-Bot will happily drive off a desk.',
+  before: ['Charge every robot the day before.', 'Use a mat with 10 cm squares. One press of forward moves Tale-Bot 10 cm.', 'Show children how to clear: hold the cross button for more than a second. A quick press only takes away the last move.', 'Put a sticky dot beside Tale-Bot\'s left side until children know left from right.'],
+  care: 'Use the floor. The maker says to keep Tale-Bot away from high places and edges, because a fall can damage it.',
   alt: 'A child presses the buttons on top of a Tale-Bot robot', photoCredit: 'MatataStudio',
   links: [['MatataStudio', 'https://matatastudio.com/']],
   ac: ['AC9TDIFK01', 'AC9TDIFK02'], vc: ['VC2TDI2C02', 'VC2TDI2S01'],
@@ -447,7 +447,7 @@ const CHECKS = [
   ['SPIKE Prime for Year 6', 'LEGO stopped selling it directly on 30 June 2026. Count the sets you own, buy any spares soon, and plan on the app working until 30 June 2031. LEGO has not named a direct replacement, but it now points schools to its Computer Science & AI kits.', 1],
   ['Ari and the WiFi', 'iPads can only reach Ari over WiFi, and the first setup needs a computer. Ask ICT to try one robot on the school network before you buy or hand out the class set.', 1],
   ['CoDrone EDU', 'Agree on who approves flying at each campus, and check the current CASA rules. Nothing leaves the ground until that is in writing.', 1],
-  ['Tale-Bot Pro', 'Our details come from shop listings because the maker\'s guide was not available. When the first one arrives, check that one step matches your mat and that turns are a clean quarter turn.'],
+  ['Tale-Bot Pro', 'The maker\'s guide says one step is 10 cm and one turn is a quarter turn, so check that your mats have 10 cm squares. Tale-Bot turns itself off after an hour without use, and it will not run while it is charging.'],
   ['BOLT', 'Sphero now sells BOLT+ in place of the original. Both suit this sequence, but the charging cases are different, so do not mix them.'],
   ['Time with the robots', 'Six lessons fill about half a term. LEGO\'s full Year 5 set is much longer: 36 sessions of 45 minutes. If campuses share kits, agree on who has them when before the year starts.']
 ];

@@ -12,10 +12,10 @@ const PLANS = {
       [5, 'Where does it stop?', `Sit down together. One child says three words and another points to the square where the robot would end up.`, `Say three words. Where does the robot stop?`]],
     ask: `What did the robot do that you did not mean?`,
     stuck: `Walk beside the child and say each word together.`, more: `Give the whole path first, then let the robot walk it from memory.` },
-  { need: ['One charged Tale-Bot for each group of three', 'A mat with squares for each group', 'Paper and crayons'],
+  { need: ['One charged Tale-Bot for each group of three', 'A mat with 10 cm squares for each group', 'Paper and crayons'],
     steps: [
       [5, 'Look, do not press', `Sit in a circle with one Tale-Bot in the middle. Ask what they notice and what each button might do. Find the eyes, which show the way it is facing.`, `What do you notice? Where are its eyes?`],
-      [5, 'Clear, press, go', `Do it once and say it out loud: clear, one button, go. Have the class chant it back to you.`, `Clear. Press. Go!`],
+      [5, 'Clear, press, go', `Do it once and say it out loud: hold clear, press one button, go. Clear is the white button with a cross. Hold it for more than a second, because a quick press only takes away the last move. Have the class chant it back to you.`, `Hold clear. Press. Go!`],
       [20, 'Button detectives', `Groups test one button at a time and draw what happened. Stop halfway and ask one group to show something that surprised them.`, `Press one button. What does it do? Draw it.`],
       [10, 'Make a button wall', `Stick the drawings up, button by button. If two groups disagree, run that button again while everyone watches.`, `What does each button do?`],
       [5, 'Guess the button', `Press one button in secret, then go. Children call out which one it was.`, `Which button did I press?`]],
@@ -47,7 +47,7 @@ const PLANS = {
       [10, 'Make a tricky one', `Groups build a path, change one card in secret and swap with another group.`, `Hide one mistake for your friends.`],
       [5, 'Good mistakes', `Ask who found a mistake and what helped them see it.`, `How did you find it?`]],
     ask: `Which move was the first one to go wrong?`,
-    stuck: `Run one card at a time and clear in between.`, more: `Hide two mistakes in the same path.` },
+    stuck: `Run one card at a time and hold clear in between.`, more: `Hide two mistakes in the same path.` },
   { need: ['Charged Tale-Bots, mats and arrow cards', 'A story the class knows by heart', 'Three pictures from it for each group'],
     steps: [
       [5, 'First, then, last', `Retell the story together with three actions, one for each part.`, `First, then, last. What happens?`],
