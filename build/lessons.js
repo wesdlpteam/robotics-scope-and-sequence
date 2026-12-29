@@ -412,7 +412,7 @@ d6: [
       [5, 'Use it', `Each crew changes one number in its flight plan because of what it found.`, `What will you change in your plan?`]],
     ask: `How much do you trust that number?`,
     stuck: `Hover at one height only and take three readings.`, more: `Fly over a box and see what happens to the reading.` },
-  { need: ['Drones with spare charged batteries, and the floor map', 'A landing pad with its centre marked', 'Tape measures, a student sheet for each crew and the crew checklist'],
+  { need: ['Drones with spare charged batteries, and the floor map', 'A landing pad with its centre marked', 'Tape measures, student sheets and the crew checklist'],
     steps: [
       [5, 'All clear?', `Run the checklist. Nobody steps forward to measure until the safety officer calls all clear.`, `Safety officer, is it all clear?`],
       [15, 'Five landings', `Crews fly the mission five times. They measure from the centre of the pad to the drone each time.`, `Five flights. Measure every landing.`],
@@ -436,7 +436,7 @@ const TRIP = [
 ];
 
 // One printed page for lessons where students write results down. Key: lesson set and lesson number.
-// say: the task. keep: things that stay the same, with a line to fill in. cols and rows: the table. graph: [along the bottom, up the side]. end: a sentence to finish. wide: more room in the last column. cards: a page of arrow cards to cut out instead. first: width of the first column. squares: a grid to draw on. label: the name on the button.
+// say: the task. keep: things that stay the same, with a line to fill in. cols and rows: the table. graph: [along the bottom, up the side]. end: a sentence to finish. wide: more room in the last column. cards: a page of arrow cards to cut out instead. first: width of the first column. squares: a grid to draw on. label: the name on the button. also: a second page to print.
 const nums = n => Array.from({ length: n }, (_, k) => String(k + 1));
 const swatch = (c, t) => `<i class="sw" style="background:${c}"></i>${t}`;
 const CREW = { label: 'Crew checklist', say: 'Read every line aloud before each flight. Nobody flies until the safety officer has ticked them all.', cols: ['Check', 'Flight 1', 'Flight 2', 'Flight 3'], rows: ['An adult is with us, and our campus has said yes in writing', 'The area is clear, with doors and windows shut', 'Long hair is tied back', 'Everyone is behind the line', 'The battery is charged', 'The pilot can show how to land and how to do an emergency stop'], first: 52, end: 'Our safety officer is' };
@@ -461,6 +461,6 @@ const SHEETS = {
   'y6:2': { say: 'Drive one metre, five times. Measure how far the robot drifts to the side.', cols: ['Run', 'Drift in cm', 'Drift after we fixed the build'], rows: nums(5), end: 'When we pushed it by hand, it' },
   'y6:3': { say: 'Hold the robot at five distances from the wall. Compare the ruler with the sensor.', cols: ['Reading', 'The ruler says', 'The sensor says', 'They differ by'], rows: nums(5), end: 'We chose this limit because' },
   'y6:5': { say: 'Run it ten times. Change one thing, then run it ten more.', keep: ['The one thing we changed'], cols: ['Run', 'Version 1', 'Version 2'], rows: nums(10), end: 'Version 2 is better, or only lucky, because' },
-  'd6:2': { say: 'Hover at a set height. Compare the drone with the scale on the wall, up to 150 cm.', cols: ['Hover', 'The plan says', 'The wall says', 'The drone says', 'Wall and drone differ by'], rows: nums(4), end: 'Because of this, we changed our flight plan by' },
-  'd6:3': { say: 'Fly the mission five times. Measure from the centre of the pad to the drone, once the safety officer calls all clear.', keep: ['The one thing we changed'], cols: ['Flight', 'Distance from centre in cm', 'After our change'], rows: [...nums(5), 'Average'], end: 'The two averages tell us' }
+  'd6:2': { also: CREW, say: 'Hover at a set height. Compare the drone with the scale on the wall, up to 150 cm.', cols: ['Hover', 'The plan says', 'The wall says', 'The drone says', 'Wall and drone differ by'], rows: nums(4), end: 'Because of this, we changed our flight plan by' },
+  'd6:3': { also: CREW, say: 'Fly the mission five times. Measure from the centre of the pad to the drone, once the safety officer calls all clear.', keep: ['The one thing we changed'], cols: ['Flight', 'Distance from centre in cm', 'After our change'], rows: [...nums(5), 'Average'], end: 'The two averages tell us' }
 };
