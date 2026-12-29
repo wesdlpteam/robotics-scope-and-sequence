@@ -126,7 +126,7 @@ const PLANS = {
     stuck: `Use one crossroad and walk it together.`, more: `Write a sign with an if in it, such as "left if you are hungry".` },
   { need: ['One charged Ari for each pair', 'Ozobot markers and white matte paper', 'A sample line 5 mm thick for each pair'],
     steps: [
-      [5, 'Watch it go', `Put Ari on one good line and let it run. Ask how it might be staying on.`, `How does Ari stay on the line?`],
+      [5, 'Watch it go', `Open Color Codes on Ari, under Computer Science. Put it on one good line and let it run. Ask how it might be staying on.`, `How does Ari stay on the line?`],
       [5, 'What should we test?', `List the lines worth testing: thick, thin, curvy, a sharp corner, a gap. Children predict which ones will work.`, `Which lines can Ari read?`],
       [20, 'Line lab', `Pairs draw and test one kind of line at a time. They sort them into works, sometimes works and does not work.`, `Draw one line. Test it. Sort it.`],
       [10, 'Make the poster', `Each pair adds one line to the class poster and finishes a sentence: "Ari can read" or "Ari cannot read".`, `Ari can read... Ari cannot read...`],
