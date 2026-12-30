@@ -187,15 +187,19 @@ function year(i) {
   $('#print').onclick = () => { $$('details').forEach(d => d.open = true); print(); };
   requestAnimationFrame(fitPins); document.fonts && document.fonts.ready.then(() => $('.pin') && fitPins()); $$('.fig img, .inbox img').forEach(m => m.complete || m.addEventListener('load', fitPins, { once: true }));
   stopSim = [SIMS[i].mount($('#sim'), y)]; if ($('#dsim')) stopSim.push(SIMS[7].mount($('#dsim'), DRONE));
+  sectionMenu();
+}
+// The menu that stays under the main one: marks the section you are reading. Used by the year pages and the units page.
+function sectionMenu() {
   const links = $$('.sub a'), sub = $('.sub');
   // The menu is wider than a phone. Fade only the side that has more, and keep the section you are reading in view.
   const more = () => { sub.classList.toggle('lt', sub.scrollLeft > 4); sub.classList.toggle('rt', sub.scrollLeft < sub.scrollWidth - sub.clientWidth - 4); };
-  sub.addEventListener('scroll', more, { passive: true }); more(); document.fonts && document.fonts.ready.then(more);
+  sub.addEventListener('scroll', more, { passive: true }); more(); new ResizeObserver(more).observe(sub); document.fonts && document.fonts.ready.then(more);
   const mark = id => links.forEach(a => { const on = a.hash.endsWith('/' + id); a.classList.toggle('here', on); on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); if (on && sub.scrollWidth > sub.clientWidth) sub.scrollTo({ left: a.offsetLeft - (sub.clientWidth - a.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' }); });
   const secs = $$('section[id]');
   spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.matches('.next, footer') ? secs[secs.length - 1].id : e.target.id); }), { rootMargin: '-35% 0px -60% 0px' });
   // the top of the page belongs to no section, and the foot belongs to the last one
-  [$('.hero'), ...secs, $('.next'), $('footer')].forEach(s => spy.observe(s));
+  [$('.hero, .uintro'), ...secs, $('.next'), $('footer')].forEach(s => s && spy.observe(s));
 }
 function wireCampus(box, then) { box.addEventListener('click', e => { const b = e.target.closest('[data-campus]'); if (!b) return; campus = +b.dataset.campus; store.set('wes-robot-campus', campus); $$('[data-campus]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.campus === campus)); then(); }); }
 
@@ -230,13 +234,15 @@ function skills(k) {
 
 /* ---------- Units that fit ---------- */
 function units() {
-  app.innerHTML = `<section class="wrap"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Which units fit, and why</h1><p>A robot earns its place when it shows students something about the unit that paper cannot. Teach the robot lessons first, then finish inside one of these.</p></div><div id="cseg">${campusSeg()}</div><p class="note">These matches are our judgement, based on 2026 units that may change for 2027. Check your planner, as you know your unit best.</p><div id="pl"></div></section>`;
+  app.innerHTML = `<section class="wrap uintro"><div class="head"><h1 style="font-size:clamp(40px,5.4vw,80px);font-weight:1000;color:var(--purple)">Which units fit, and why</h1><p>A robot earns its place when it shows students something about the unit that paper cannot. Teach the robot lessons first, then finish inside one of these.</p></div><div id="cseg">${campusSeg()}</div><p class="note">These matches are our judgement, based on 2026 units that may change for 2027. Check your planner, as you know your unit best.</p></section>
+  <nav class="sub usub" aria-label="Units by year">${YEARS.map((y, i) => `<a href="#units/u${i}">${y.label}</a>`).join('')}</nav>
+  <section class="wrap ulist"><p class="pcamp"></p><div class="uyrs">${YEARS.map((y, i) => `<section class="uy" id="u${i}" style="${vars(y)}"><header><a href="#y${i}"><img src="${IMG['r' + i]}" alt=""><h2>${y.label}</h2><span>${y.robot}</span></a></header><div class="ufits"></div></section>`).join('')}</div></section>`;
   const paint = () => {
     const mine = FITS.filter(f => f.c === campus);
-    $('#pl').innerHTML = `<p class="pcamp">Units at ${CAMPUS[campus]}</p>
-    <div class="uyrs">${YEARS.map((y, i) => `<section class="uy" id="u${i}" style="${vars(y)}"><header><a href="#y${i}"><img src="${IMG['r' + i]}" alt=""><h2>${y.label}</h2><span>${y.robot}</span></a></header><div>${yearFits(i)}${mine.filter(f => f.y === i && f.drone).map(f => `<div class="udrone"><h3 class="leaveh">For CoDrone EDU</h3>${fitCard(f, DRONE, 1)}</div>`).join('')}</div></section>`).join('')}</div>`;
+    $('.ulist .pcamp').textContent = `Units at ${CAMPUS[campus]}`;
+    $$('.ufits').forEach((box, i) => { box.innerHTML = yearFits(i) + mine.filter(f => f.y === i && f.drone).map(f => `<div class="udrone"><h3 class="leaveh">For CoDrone EDU</h3>${fitCard(f, DRONE, 1)}</div>`).join(''); });
   };
-  paint(); wireCampus($('#cseg'), paint);
+  paint(); wireCampus($('#cseg'), paint); sectionMenu();
 }
 
 /* ---------- Teaching well ---------- */
@@ -273,7 +279,7 @@ function go(e) {
   if (/^#y7/.test(location.hash)) { location.replace('#y5/drone'); return; }
   const h = location.hash.slice(1), [a, b] = h.split('/'), same = last !== null && pageOf(last) === pageOf(h), first = last === null;
   let landed = false;
-  const jump = () => { if (spot !== null) { const put = () => scrollTo({ top: spot, behavior: 'instant' }); put(); requestAnimationFrame(put); const a = was.from && $$('a[href]').find(x => { const r = x.getBoundingClientRect(); return x.getAttribute('href') === was.from && r.bottom > 0 && r.top < innerHeight; }); if (a) { a.focus({ preventScroll: true }); landed = true; } return; } const t = b && a[0] === 'y' && document.getElementById(b); if (t) { t.scrollIntoView(); if (!first) { if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus({ preventScroll: true }); landed = true; } const n = acts; if (!same) Promise.all($$('img', app).map(m => m.decode ? m.decode().catch(() => {}) : 0)).then(() => requestAnimationFrame(() => n === acts && t.isConnected && t.scrollIntoView({ behavior: 'instant' }))); } else if (!same || !b) scrollTo({ top: 0, behavior: 'instant' }); };
+  const jump = () => { if (spot !== null) { const put = () => scrollTo({ top: spot, behavior: 'instant' }); put(); requestAnimationFrame(put); const a = was.from && $$('a[href]').find(x => { const r = x.getBoundingClientRect(); return x.getAttribute('href') === was.from && r.bottom > 0 && r.top < innerHeight; }); if (a) { a.focus({ preventScroll: true }); landed = true; } return; } const t = b && (a[0] === 'y' || a === 'units') && document.getElementById(b); if (t) { t.scrollIntoView(); if (!first) { if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus({ preventScroll: true }); landed = true; } const n = acts; if (!same) Promise.all($$('img', app).map(m => m.decode ? m.decode().catch(() => {}) : 0)).then(() => requestAnimationFrame(() => n === acts && t.isConnected && t.scrollIntoView({ behavior: 'instant' }))); } else if (!same || !b) scrollTo({ top: 0, behavior: 'instant' }); };
   if (same) { last = h; jump(); return; }
   const along = LESSON.test(b || '') && !first && LESSON.test(last.split('/')[1] || '') && last.split('/')[0] === a && last.split('/')[1][0] === b[0];
   last = h;
