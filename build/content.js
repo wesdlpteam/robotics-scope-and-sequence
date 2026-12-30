@@ -47,7 +47,7 @@ const YEARS = [
   idea: 'A robot can read a signal, and each signal means one thing.',
   intro: 'Indi is a small car that reads the colour underneath it. Children lay coloured tiles on the floor as the code: blue turns right, pink turns left and purple sets off a celebration.',
   fresh: 'Signals', end: 'Design a road that delivers something, then swap it with another group to read.',
-  pins: [ { x: 18, y: 72, t: 'Front lights', side: 'b', l: 17 }, { x: 49, y: 33, t: 'Top light shows the colour it read', side: 't', l: 31 }, { x: 49, y: 95, t: 'Colour sensor is underneath', side: 'b', l: 10 } ],
+  pins: [ { x: 18, y: 72, t: 'Front lights', side: 'b', l: 20 }, { x: 49, y: 33, t: 'Top light shows the colour it read', side: 't', l: 31 }, { x: 49, y: 95, t: 'Colour sensor is underneath', side: 'b', l: 10 } ],
   skills: {
     steps: ['Plan a road of five to eight tiles with a start, two turns and an end.', 'Groups draw the road on grid paper before they collect any tiles.'],
     code: ['Use one colour per command and read a road of tiles aloud.', '\"Green go, blue right, green go, purple celebrate.\"'],
@@ -112,7 +112,7 @@ const YEARS = [
   idea: 'Code can repeat itself, and it can react without being told each time.',
   intro: 'Same robot, new language. Children leave the markers behind and drive Ari with blocks on a screen. A repeat block saves them writing the same steps again and again. An if block lets Ari respond to what is in front of it.',
   fresh: 'Loops and conditions', end: 'Code a helper robot that patrols and stops when something is in the way.',
-  pins: [ { x: 25, y: 20, t: 'Touchscreen', side: 'l', l: 30 }, { x: 62, y: 80, t: 'Notices things nearby', side: 'b', l: 17 }, { x: 94, y: 42, t: 'Power button', side: 'r', l: 9, w: 70 } ],
+  pins: [ { x: 25, y: 20, t: 'Touchscreen', side: 'l', l: 30 }, { x: 62, y: 80, t: 'Notices things nearby', side: 'b', l: 23.5 }, { x: 94, y: 42, t: 'Power button', side: 'r', l: 9, w: 70 } ],
   skills: {
     steps: ['Identify a repeating pattern and describe a choice as if, then, otherwise.', 'Children circle the repeated part of a clapping pattern before they see a repeat block.'],
     code: ['Build block code with a repeat and an if.', 'A square takes eight blocks the long way and three with a repeat.'],
@@ -145,7 +145,7 @@ const YEARS = [
   idea: 'Small changes in direction, speed and time can be measured, recorded and improved.',
   intro: 'BOLT is a robotic ball controlled by three numbers: heading, speed and time. It does not always stop exactly where students expect, and measuring that difference brings in the maths and the science.',
   fresh: 'Values and fair tests', end: 'Roll a three-part rescue route, with data to back up every number in the code.',
-  pins: [ { x: 45, y: 34, t: 'Lights that show words, pictures or data', side: 't', l: 39, o: -18 }, { x: 82, y: 72, t: 'Motors drive the ball from inside', side: 'b', l: 18 }, { x: 78, y: 10, t: 'Sealed, waterproof shell', side: 'r' } ],
+  pins: [ { x: 45, y: 34, t: 'Lights that show words, pictures or data', side: 't', l: 39, o: -18 }, { x: 82, y: 72, t: 'Motors drive the ball from inside', side: 'b', l: 18 }, { x: 78, y: 10, t: 'Sealed, waterproof shell', side: 'r', l: 11 } ],
   skills: {
     steps: ['Break a route into parts and give each part a direction, a speed and a time.', 'Students label a sketch: 90 degrees, speed 60, 2 seconds.'],
     code: ['Change the values in a block and explain what each one controls.', '\"If I only change the time, it keeps the same heading.\"'],
@@ -208,7 +208,7 @@ const YEARS = [
   idea: 'A good machine is one you can prove works, for the person who needs it.',
   intro: 'Students engineer something for a real person. They write down what it must do, build it, code it and run it enough times to show that it works. This is the year everything comes together.',
   fresh: 'Systems and evidence', end: 'Present a working machine to the person it was made for, with the test results.',
-  pins: [ { x: 36, y: 10, t: 'Hub: the brain of the machine', side: 't' }, { x: 80, y: 68, t: 'Motors and wheels', side: 'b', l: 18, o: -14 }, { x: 13, y: 72, t: 'Sensor end', side: 'b', l: 10 } ],
+  pins: [ { x: 36, y: 10, t: 'Hub: the brain of the machine', side: 't' }, { x: 80, y: 68, t: 'Motors and wheels', side: 'b', l: 21, o: -14 }, { x: 13, y: 72, t: 'Sensor end', side: 'b', l: 10 } ],
   skills: {
     steps: ['Turn a person\'s need into a short list of requirements for the machine.', '\"It must stop between 5 and 10 cm from the wall, four times out of five.\"'],
     code: ['Combine loops, conditions, variables and your own blocks in one program.', 'Speed and stopping distance each live in a variable, so one change updates them everywhere.'],
