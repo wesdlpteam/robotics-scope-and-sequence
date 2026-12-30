@@ -184,7 +184,7 @@ function year(i) {
   const L = lessonSet(i), keepPlace = () => { const up = paintRoad(L, $('#road')), n = taught(L.key).length; if (i === 5) wireLego(); $('#upto').innerHTML = up > L.list.length ? '<p>All ' + words.toLowerCase() + ' taught. ' + (FITS.some(f => f.c === campus && f.y === i && !f.drone) ? 'Time to finish inside a unit.' : 'Well done.') + '</p><a class="btn" href="#y' + i + '/when">See the units that fit ' + ic('go') + '</a>' : `<p>${n ? i === 5 ? `Next is ${L.list[up - 1][0]}. ${L.list[up - 1][4]}` : `Your class is up to lesson ${up}.` : 'Tick each lesson as you teach it, and the robot will keep your place on this computer.'}</p>${i === 5 ? '' : `<a class="btn" href="${L.at(up)}">${n ? 'Open' : 'Start with'} lesson ${up} ${ic('go')}</a>`}`; };
   keepPlace(); onTick($('#road'), keepPlace);
   if (DRONE[i]) { const D = lessonSet(i, true), box = $('#drone .road'), air = () => paintRoad(D, box); air(); onTick(box, air); }
-  $('#print').onclick = () => { $$('details').forEach(d => d.open = true); print(); };
+  $('#print').onclick = () => print();
   requestAnimationFrame(fitPins); document.fonts && document.fonts.ready.then(() => $('.pin') && fitPins()); $$('.fig img, .inbox img').forEach(m => m.complete || m.addEventListener('load', fitPins, { once: true }));
   stopSim = [SIMS[i].mount($('#sim'), y)]; if ($('#dsim')) stopSim.push(SIMS[7].mount($('#dsim'), DRONE));
   sectionMenu();
@@ -299,7 +299,9 @@ $('.yrs').innerHTML = YEARS.map((y, i) => `<a href="#y${i}" style="${vars(y)}" a
 $$('[data-img]').forEach(i => i.src = IMG[i.dataset.img]);
 // The research under a habit. Long notes show our judgement first and fold the studies away, open when printed.
 function ev(m) { const l = m.slice(3).map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join(''), k = m[2].indexOf('<p><b>Our judgement.'); return k < 0 ? m[2] + l : `${m[2].slice(k)}<details><summary>What the research says ${ic('down')}</summary><div class="evs">${m[2].slice(0, k)}${l}</div></details>`; }
-addEventListener('beforeprint', () => $$('.habit details').forEach(d => d.open = true));
+let opened = []; // paper cannot be opened with a click, so open the folded parts, then put the page back as it was
+addEventListener('beforeprint', () => { const shut = $$('.habit details, #curriculum details').filter(d => !d.open); shut.forEach(d => d.open = true); opened.push(...shut); });
+addEventListener('afterprint', () => { opened.forEach(d => d.open = false); opened = []; });
 addEventListener('hashchange', go);
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey) return; if (a.hash === location.hash) { e.preventDefault(); go(); } else keepSpot(a.getAttribute('href')); });
 go();
