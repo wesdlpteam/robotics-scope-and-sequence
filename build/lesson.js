@@ -23,11 +23,12 @@ const COUNT = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 const look = L => vars(L.y) + `;--lb:${L.lb};--lf:${L.lf}`;
 const tickBox = (k, n, name) => `<label class="done"><input type="checkbox" data-done="${k}:${n}" ${taught(k).includes(n) ? 'checked' : ''}><span>Taught<span class="sr">: ${name}</span></span></label>`;
 
-function lesson(i, flight, n) {
+// The words and layout of one lesson page. Shown on its own, and used again when every plan is printed together.
+function lessonPage(i, flight, n) {
   const L = lessonSet(i, flight), l = L.list[n - 1], P = L.plans[n - 1], N = L.list.length, dark = L.dark ? ' on-dark' : '';
   const side = (m, k) => { const o = L.list[m - 1]; return o ? `<a href="${L.at(m)}" class="${k}"><span>${k === 'nx' ? 'Next' : 'Before this'}: ${L.what} ${m}</span><b>${o[0]}</b></a>` : ''; };
   const best = !flight && n === N ? FITS.filter(f => f.c === campus && f.y === i && !f.drone).sort((a, b) => (b.fit === 'good') - (a.fit === 'good'))[0] : null;
-  app.innerHTML = `<div class="lpage" style="${look(L)}">
+  return `<div class="lpage" style="${look(L)}">
   <section class="lhero${dark}"><div class="lh"><div>
       <a class="backto" href="${L.back}">${ic('back')}${L.all}</a>
       <h1>${l[0]}</h1><p class="yr">${L.name}, ${L.what} ${n} of ${N}, ${l[3] ? `no ${flight ? 'drone' : 'robot'} needed` : 'with ' + L.robot}</p>
@@ -43,13 +44,19 @@ function lesson(i, flight, n) {
     <p class="kw"><b>Words to use out loud</b>${L.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
   ${best ? `<section class="wrap fitin"><h2>Finish inside a unit</h2><p>At ${CAMPUS[campus]}, <b>${best.title}</b> fits ${best.fit === 'good' ? 'the unit' : 'part of the unit'} "${unit(best.u).ci.replace(/\.$/, '')}". ${best.why} ${best.idea}${best.limit ? ' <b>What it leaves out.</b> ' + best.limit : ''}</p><p><a class="btn line" href="${L.when}">See the units that fit ${ic('go')}</a></p></section>` : ''}
   <nav class="lnext${dark}" aria-label="Other lessons">${side(n - 1, 'pv')}${side(n + 1, 'nx') || `<a href="${L.back}" class="nx"><span>That was the last one</span><b>Back to ${L.name}</b></a>`}</nav></div>`;
+}
+function lesson(i, flight, n) {
+  const L = lessonSet(i, flight); app.innerHTML = lessonPage(i, flight, n);
   $('#print').onclick = () => { clearSheet(); print(); };
   if ($('#sheetb')) $('#sheetb').onclick = () => { clearSheet(); document.body.insertAdjacentHTML('beforeend', sheet(L, n)); document.body.classList.add('sheeting'); print(); };
   $$('[data-board]').forEach(b => b.onclick = () => openBoard(L, n, +b.dataset.board, b));
   onTick(app, () => $$('.stops li a').forEach((a, k) => { const on = taught(L.key).includes(k + 1); a.classList.toggle('did', on); $('.dn', a).textContent = on ? ', taught' : ''; }));
 }
 // The student sheet is only there to be printed, and never prints with the plan. It goes on the next tap or key, not on afterprint, in case a tablet reports that too early.
-const clearSheet = () => { document.body.classList.remove('sheeting'); $$('.rsheet').forEach(x => x.remove()); };
+const clearSheet = () => { document.body.classList.remove('sheeting', 'packing'); $$('.rsheet, .packs').forEach(x => x.remove()); };
+// Every plan in a set, one page each, for a planning folder.
+const planButton = (i, flight) => `<p class="packb"><button type="button" class="btn line" data-plans="${flight ? 'd' : 'y'}">Print all ${COUNT[lessonSet(i, flight).list.length].toLowerCase()} plans ${ic('print')}</button></p>`;
+function printPlans(i, flight) { clearSheet(); document.body.insertAdjacentHTML('beforeend', `<div class="packs">${lessonSet(i, flight).list.map((_, k) => lessonPage(i, flight, k + 1)).join('')}</div>`); $$('.packs .acts, .packs .stops').forEach(x => x.remove()); document.body.classList.add('packing'); print(); }
 ['pointerdown', 'keydown', 'hashchange'].forEach(e => addEventListener(e, clearSheet, true));
 const sheetName = s => s.label || (s.cards ? 'Arrow cards' : 'Student sheet');
 const CARD = { fwd: ['Forward', '#24783A'], left: ['Turn left', '#F2C21A;color:#3D1B46'], right: ['Turn right', '#2478C8'] };

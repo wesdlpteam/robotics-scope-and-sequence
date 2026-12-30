@@ -118,7 +118,7 @@ function droneSection(i) {
   return `<section class="dsec" id="drone" style="${vars(D)}"><div class="wrap">
     <div class="dh"><div><h2>${T.head}</h2><p class="yr">Also in ${YEARS[i].label}: CoDrone EDU</p><p class="why">${T.why}</p></div>
       ${pinKey(D)}<div class="fig dfig"><img class="drone" src="${IMG.r7}" alt="A CoDrone EDU drone">${pins(D)}</div></div>
-    <div class="dgrid"><div><h3>Three drone lessons</h3><ol class="road mini" style="${dd}">${roadItems(lessonSet(i, true))}</ol></div>
+    <div class="dgrid"><div><h3>Three drone lessons</h3><ol class="road mini" style="${dd}">${roadItems(lessonSet(i, true))}</ol>${planButton(i, true)}</div>
       <div><h3>What flying adds</h3><dl class="dsk">${T.skills.map(s => `<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>
       <h3>Before anyone flies</h3><ul class="ticks">${D.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul></div></div>
     ${i === 5 ? `<h3 class="dsimh">${SIMS[7].title}</h3><p class="dlead">${SIMS[7].lead}</p><div class="sim" id="dsim"></div>` : `<p class="dlead">Want a practice flight first? <a href="#y5/drone">Try the drone on the Year 5 page</a>.</p>`}
@@ -167,7 +167,7 @@ function year(i) {
     ${STRANDS.map(s => `<div class="skill"><h3>${s.name}</h3><p class="do">${y.skills[s.k][0]}</p><p class="see"><b>You might see</b>${y.skills[s.k][1]}</p></div>`).join('')}
     <p class="grow"><a class="btn line" href="#skills">See how each skill grows ${ic('go')}</a></p></div></section>
   ${i === 5 ? legoSection() : ''}
-  <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Our three extra lessons' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Teach them alongside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each, with no robot needed for the first. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div></div>
+  <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Our three extra lessons' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Teach them alongside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each, with no robot needed for the first. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div>${planButton(i)}</div>
     <ol class="road" id="road">${roadItems(lessonSet(i))}
     <li class="fin" role="presentation"><div><span class="here"><img src="${IMG['r' + i]}" alt=""></span><p>${y.end}</p></div></li></ol>${i === 5 ? `<div class="study"><h3>${STUDY5[0]}</h3><p>${STUDY5[1]}</p><p><a href="${STUDY5[2][1]}" target="_blank" rel="noopener">${STUDY5[2][0]}</a></p></div>` : ''}</div></section>
   <section id="when"><div class="wrap"><div class="head"><h2>Units that fit, and why</h2><div id="cseg">${campusSeg()}</div></div><div id="fits"></div><p class="note">These are 2026 units, and they may change for 2027. Check your planner first.</p></div></section>
@@ -184,7 +184,7 @@ function year(i) {
   const L = lessonSet(i), keepPlace = () => { const up = paintRoad(L, $('#road')), n = taught(L.key).length; if (i === 5) wireLego(); $('#upto').innerHTML = up > L.list.length ? '<p>All ' + words.toLowerCase() + ' taught. ' + (FITS.some(f => f.c === campus && f.y === i && !f.drone) ? 'Time to finish inside a unit.' : 'Well done.') + '</p><a class="btn" href="#y' + i + '/when">See the units that fit ' + ic('go') + '</a>' : `<p>${n ? i === 5 ? `Next is ${L.list[up - 1][0]}. ${L.list[up - 1][4]}` : `Your class is up to lesson ${up}.` : 'Tick each lesson as you teach it, and the robot will keep your place on this computer.'}</p>${i === 5 ? '' : `<a class="btn" href="${L.at(up)}">${n ? 'Open' : 'Start with'} lesson ${up} ${ic('go')}</a>`}`; };
   keepPlace(); onTick($('#road'), keepPlace);
   if (DRONE[i]) { const D = lessonSet(i, true), box = $('#drone .road'), air = () => paintRoad(D, box); air(); onTick(box, air); }
-  $('#print').onclick = () => print();
+  $('#print').onclick = () => { clearSheet(); print(); }; $$('[data-plans]').forEach(b => b.onclick = () => printPlans(i, b.dataset.plans === 'd'));
   requestAnimationFrame(fitPins); document.fonts && document.fonts.ready.then(() => $('.pin') && fitPins()); $$('.fig img, .inbox img').forEach(m => m.complete || m.addEventListener('load', fitPins, { once: true }));
   stopSim = [SIMS[i].mount($('#sim'), y)]; if ($('#dsim')) stopSim.push(SIMS[7].mount($('#dsim'), DRONE));
   sectionMenu();

@@ -227,7 +227,7 @@ table.runs { width: 100%; border-collapse: collapse; font-size: 15.5px; font-var
 .lessons h2 { color: inherit; }
 .les { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px 72px; }
 .les .side { position: sticky; top: 150px; align-self: start; }
-.les .side p { margin-top: 16px; font: 700 18.7px/1.48 var(--disp); max-width: 22em; }
+.packb { margin-top: 12px; } .les .side p { margin-top: 16px; font: 700 18.7px/1.48 var(--disp); max-width: 22em; }
 .road { position: relative; display: grid; gap: 0; }
 .road li { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 26px; padding-bottom: 40px; }
 .road li::before { content: ""; position: absolute; left: 38px; top: 0; bottom: 0; width: 8px; background: currentColor; }
@@ -342,7 +342,7 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 .all th:first-child, .all td:first-child { position: sticky; left: calc(var(--pad) * -1); background: #fff; z-index: 1; }
 
 /* Planner */
-.pcamp, .onpap { display: none; }
+.pcamp, .onpap, .packs { display: none; }
 /* Units that fit */
 .uintro { padding-bottom: 28px; } .ulist { padding-top: 0; } .usub + .ulist .uy:first-child { border-top: 0; } .uy { scroll-margin-top: -4px; }
 .uy { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px 56px; padding: 40px 0; border-top: 3px solid var(--purple); }
@@ -670,7 +670,7 @@ footer :focus-visible { outline-color: #fff; }
 .rsheet { display: none; }
 @media print {
   @page { size: A4; margin: 13mm; }
-  body.sheeting > :not(.rsheet) { display: none !important; }
+  body.sheeting > :not(.rsheet), body.packing > :not(.packs), .packb { display: none !important; } .packs { display: block; } .packs .lpage + .lpage { break-before: page; }
   .rsheet { display: block; color: var(--ink); border-top: 7pt solid var(--bg); padding-top: 10pt; } .rsheet h1 { font-size: 26pt; color: var(--purple); margin: 2pt 0 4pt; } .rsheet .rs0 { font: 700 11pt/1.3 var(--disp); } .rsheet .say { font-size: 13pt; line-height: 1.4; max-width: none; margin-bottom: 16pt; }
   .rsheet .fill { display: flex; align-items: end; gap: 8pt; min-height: 24pt; font: 700 12pt/1.3 var(--disp); max-width: none; } .rsheet .fill i { flex: 1; min-width: 60pt; border-bottom: 1.2pt solid var(--ink); } .rsheet .keep { display: flex; gap: 18pt; margin-top: 8pt; } .rsheet .keep .fill { flex: 1; }
   .rsheet table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 18pt 0 16pt; } .rsheet th, .rsheet td { border: 1.2pt solid var(--ink); padding: 6pt 8pt; font: 700 12pt/1.25 var(--disp); text-align: left; } .rsheet thead th { background: var(--tint); color: var(--ink); vertical-align: bottom; } .rsheet tbody tr { height: 44pt; } .rsheet.many tbody tr { height: 31pt; } .rsheet.few tbody tr { height: 72pt; }
@@ -702,7 +702,7 @@ footer :focus-visible { outline-color: #fff; }
   .uy { display: block; padding: 10pt 0; } .uy > header a { display: block; position: static; padding: 5pt 8pt; margin-bottom: 8pt; break-after: avoid; } .uy > header img { display: none; } .uy > header h2 { font-size: 15pt; } .fits { margin-top: 8pt; gap: 10pt 18pt; } .leaveh { margin: 10pt 0 2pt; } .leave li { padding: 4pt 0; break-inside: avoid; } .leave b { font-size: 10pt; } .fit dl { gap: 5pt; } .fit dt { font-size: 10.5pt; } .fit .do { padding: 6pt 8pt; }
   .lego.short .extra { display: none; } .road .lg5 li { padding: 3pt 0; } .lg5 a { font-size: 10.5pt; } .road .lg5 p, .road .lg5 .tag { font-size: 9pt; margin-top: 0; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }
-  .safe ~ .plan45 .mins li { padding: 2.5pt 0; } .safe ~ .plan45 .mins p { line-height: 1.35; } /* flight plans also carry the safety list, so close them up to stay on one page */
+  .safe ~ .plan45 .mins li { padding: 2.5pt 0; } .safe ~ .plan45 .mins p { line-height: 1.35; } .lpage:has(> .safe) h2 { font-size: 15pt; } .lpage:has(> .safe) .wrap { padding-top: 8pt; } .safe ~ .plan45 .mins .tx p { font-size: 9.5pt; max-width: none; } .safe ~ .roam .r3 { grid-template-columns: 1.1fr 1fr 1.25fr; } /* flight plans also carry the safety list, so close them up to stay on one page */
   /* The skills page prints as one sheet for the wall: the table alone, sideways, in type you can read standing up. */
   .wrap:has(> .tabs), .wall .head p, .wall .btn { display: none !important; } @page wall { size: A4 landscape; margin: 9mm; } .wall { page: wall; padding: 0; } .wall .head { margin-bottom: 5pt; } .wall h2 { font-size: 22pt; max-width: none; } .onscr { display: none; } .onpap { display: inline; } .wall .all td a.y { min-height: 0; width: 56pt; } .wall .all td:first-child { width: 66pt; }
   .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::before { display: none; } table.all { min-width: 0; width: 100%; font-size: 11pt; line-height: 1.28; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
@@ -2054,11 +2054,12 @@ const COUNT = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 const look = L => vars(L.y) + `;--lb:${L.lb};--lf:${L.lf}`;
 const tickBox = (k, n, name) => `<label class="done"><input type="checkbox" data-done="${k}:${n}" ${taught(k).includes(n) ? 'checked' : ''}><span>Taught<span class="sr">: ${name}</span></span></label>`;
 
-function lesson(i, flight, n) {
+// The words and layout of one lesson page. Shown on its own, and used again when every plan is printed together.
+function lessonPage(i, flight, n) {
   const L = lessonSet(i, flight), l = L.list[n - 1], P = L.plans[n - 1], N = L.list.length, dark = L.dark ? ' on-dark' : '';
   const side = (m, k) => { const o = L.list[m - 1]; return o ? `<a href="${L.at(m)}" class="${k}"><span>${k === 'nx' ? 'Next' : 'Before this'}: ${L.what} ${m}</span><b>${o[0]}</b></a>` : ''; };
   const best = !flight && n === N ? FITS.filter(f => f.c === campus && f.y === i && !f.drone).sort((a, b) => (b.fit === 'good') - (a.fit === 'good'))[0] : null;
-  app.innerHTML = `<div class="lpage" style="${look(L)}">
+  return `<div class="lpage" style="${look(L)}">
   <section class="lhero${dark}"><div class="lh"><div>
       <a class="backto" href="${L.back}">${ic('back')}${L.all}</a>
       <h1>${l[0]}</h1><p class="yr">${L.name}, ${L.what} ${n} of ${N}, ${l[3] ? `no ${flight ? 'drone' : 'robot'} needed` : 'with ' + L.robot}</p>
@@ -2074,13 +2075,19 @@ function lesson(i, flight, n) {
     <p class="kw"><b>Words to use out loud</b>${L.words.map(w => `<span>${w}</span>`).join('')}</p></div></section>
   ${best ? `<section class="wrap fitin"><h2>Finish inside a unit</h2><p>At ${CAMPUS[campus]}, <b>${best.title}</b> fits ${best.fit === 'good' ? 'the unit' : 'part of the unit'} "${unit(best.u).ci.replace(/\.$/, '')}". ${best.why} ${best.idea}${best.limit ? ' <b>What it leaves out.</b> ' + best.limit : ''}</p><p><a class="btn line" href="${L.when}">See the units that fit ${ic('go')}</a></p></section>` : ''}
   <nav class="lnext${dark}" aria-label="Other lessons">${side(n - 1, 'pv')}${side(n + 1, 'nx') || `<a href="${L.back}" class="nx"><span>That was the last one</span><b>Back to ${L.name}</b></a>`}</nav></div>`;
+}
+function lesson(i, flight, n) {
+  const L = lessonSet(i, flight); app.innerHTML = lessonPage(i, flight, n);
   $('#print').onclick = () => { clearSheet(); print(); };
   if ($('#sheetb')) $('#sheetb').onclick = () => { clearSheet(); document.body.insertAdjacentHTML('beforeend', sheet(L, n)); document.body.classList.add('sheeting'); print(); };
   $$('[data-board]').forEach(b => b.onclick = () => openBoard(L, n, +b.dataset.board, b));
   onTick(app, () => $$('.stops li a').forEach((a, k) => { const on = taught(L.key).includes(k + 1); a.classList.toggle('did', on); $('.dn', a).textContent = on ? ', taught' : ''; }));
 }
 // The student sheet is only there to be printed, and never prints with the plan. It goes on the next tap or key, not on afterprint, in case a tablet reports that too early.
-const clearSheet = () => { document.body.classList.remove('sheeting'); $$('.rsheet').forEach(x => x.remove()); };
+const clearSheet = () => { document.body.classList.remove('sheeting', 'packing'); $$('.rsheet, .packs').forEach(x => x.remove()); };
+// Every plan in a set, one page each, for a planning folder.
+const planButton = (i, flight) => `<p class="packb"><button type="button" class="btn line" data-plans="${flight ? 'd' : 'y'}">Print all ${COUNT[lessonSet(i, flight).list.length].toLowerCase()} plans ${ic('print')}</button></p>`;
+function printPlans(i, flight) { clearSheet(); document.body.insertAdjacentHTML('beforeend', `<div class="packs">${lessonSet(i, flight).list.map((_, k) => lessonPage(i, flight, k + 1)).join('')}</div>`); $$('.packs .acts, .packs .stops').forEach(x => x.remove()); document.body.classList.add('packing'); print(); }
 ['pointerdown', 'keydown', 'hashchange'].forEach(e => addEventListener(e, clearSheet, true));
 const sheetName = s => s.label || (s.cards ? 'Arrow cards' : 'Student sheet');
 const CARD = { fwd: ['Forward', '#24783A'], left: ['Turn left', '#F2C21A;color:#3D1B46'], right: ['Turn right', '#2478C8'] };
@@ -2388,7 +2395,7 @@ function droneSection(i) {
   return `<section class="dsec" id="drone" style="${vars(D)}"><div class="wrap">
     <div class="dh"><div><h2>${T.head}</h2><p class="yr">Also in ${YEARS[i].label}: CoDrone EDU</p><p class="why">${T.why}</p></div>
       ${pinKey(D)}<div class="fig dfig"><img class="drone" src="${IMG.r7}" alt="A CoDrone EDU drone">${pins(D)}</div></div>
-    <div class="dgrid"><div><h3>Three drone lessons</h3><ol class="road mini" style="${dd}">${roadItems(lessonSet(i, true))}</ol></div>
+    <div class="dgrid"><div><h3>Three drone lessons</h3><ol class="road mini" style="${dd}">${roadItems(lessonSet(i, true))}</ol>${planButton(i, true)}</div>
       <div><h3>What flying adds</h3><dl class="dsk">${T.skills.map(s => `<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>
       <h3>Before anyone flies</h3><ul class="ticks">${D.before.map(b => `<li>${ic('tick')}${b}</li>`).join('')}</ul></div></div>
     ${i === 5 ? `<h3 class="dsimh">${SIMS[7].title}</h3><p class="dlead">${SIMS[7].lead}</p><div class="sim" id="dsim"></div>` : `<p class="dlead">Want a practice flight first? <a href="#y5/drone">Try the drone on the Year 5 page</a>.</p>`}
@@ -2437,7 +2444,7 @@ function year(i) {
     ${STRANDS.map(s => `<div class="skill"><h3>${s.name}</h3><p class="do">${y.skills[s.k][0]}</p><p class="see"><b>You might see</b>${y.skills[s.k][1]}</p></div>`).join('')}
     <p class="grow"><a class="btn line" href="#skills">See how each skill grows ${ic('go')}</a></p></div></section>
   ${i === 5 ? legoSection() : ''}
-  <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Our three extra lessons' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Teach them alongside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each, with no robot needed for the first. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div></div>
+  <section class="lessons${dark}" id="${own}" style="--lb:${i === 5 ? '#fff' : lb};--lf:${i === 5 ? 'var(--purple)' : lf};--stop:${STOP[i]}"><div class="wrap les"><div class="side"><h2>${i === 5 ? 'Our three extra lessons' : words + ' lessons, in order'}</h2><p>${i === 5 ? "These add what we think matters most about AI: fair examples, honest testing and knowing when not to use it. Teach them alongside LEGO's lessons. Allow 45 minutes each." : 'Allow about 45 minutes each, with no robot needed for the first. Repeat a lesson before you skip one.'}</p><div class="upto" id="upto" aria-live="polite"></div>${planButton(i)}</div>
     <ol class="road" id="road">${roadItems(lessonSet(i))}
     <li class="fin" role="presentation"><div><span class="here"><img src="${IMG['r' + i]}" alt=""></span><p>${y.end}</p></div></li></ol>${i === 5 ? `<div class="study"><h3>${STUDY5[0]}</h3><p>${STUDY5[1]}</p><p><a href="${STUDY5[2][1]}" target="_blank" rel="noopener">${STUDY5[2][0]}</a></p></div>` : ''}</div></section>
   <section id="when"><div class="wrap"><div class="head"><h2>Units that fit, and why</h2><div id="cseg">${campusSeg()}</div></div><div id="fits"></div><p class="note">These are 2026 units, and they may change for 2027. Check your planner first.</p></div></section>
@@ -2454,7 +2461,7 @@ function year(i) {
   const L = lessonSet(i), keepPlace = () => { const up = paintRoad(L, $('#road')), n = taught(L.key).length; if (i === 5) wireLego(); $('#upto').innerHTML = up > L.list.length ? '<p>All ' + words.toLowerCase() + ' taught. ' + (FITS.some(f => f.c === campus && f.y === i && !f.drone) ? 'Time to finish inside a unit.' : 'Well done.') + '</p><a class="btn" href="#y' + i + '/when">See the units that fit ' + ic('go') + '</a>' : `<p>${n ? i === 5 ? `Next is ${L.list[up - 1][0]}. ${L.list[up - 1][4]}` : `Your class is up to lesson ${up}.` : 'Tick each lesson as you teach it, and the robot will keep your place on this computer.'}</p>${i === 5 ? '' : `<a class="btn" href="${L.at(up)}">${n ? 'Open' : 'Start with'} lesson ${up} ${ic('go')}</a>`}`; };
   keepPlace(); onTick($('#road'), keepPlace);
   if (DRONE[i]) { const D = lessonSet(i, true), box = $('#drone .road'), air = () => paintRoad(D, box); air(); onTick(box, air); }
-  $('#print').onclick = () => print();
+  $('#print').onclick = () => { clearSheet(); print(); }; $$('[data-plans]').forEach(b => b.onclick = () => printPlans(i, b.dataset.plans === 'd'));
   requestAnimationFrame(fitPins); document.fonts && document.fonts.ready.then(() => $('.pin') && fitPins()); $$('.fig img, .inbox img').forEach(m => m.complete || m.addEventListener('load', fitPins, { once: true }));
   stopSim = [SIMS[i].mount($('#sim'), y)]; if ($('#dsim')) stopSim.push(SIMS[7].mount($('#dsim'), DRONE));
   sectionMenu();
