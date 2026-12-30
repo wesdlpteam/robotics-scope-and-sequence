@@ -649,6 +649,11 @@ footer :focus-visible { outline-color: #fff; }
 }
 @media (max-width: 1020px) {
 }
+/* Very short windows, such as a zoomed-in laptop or a phone held sideways: the main menu scrolls away and only the section menu stays. */
+@media screen and (max-height: 480px) {
+  html { scroll-padding-top: 60px; }
+  .top { position: relative; } .sub { top: 0; } .les .side, .uy > header a { top: 72px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
