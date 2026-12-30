@@ -263,15 +263,17 @@ function draw(h) {
 }
 // Each step in the browser's history remembers how far down the page you were, so Back returns you to the same spot.
 let keepT = 0;
+let acts = 0; // counts what the reader does, so a late photo never pulls the page back after they have moved on
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, () => acts++, { passive: true, capture: true }));
 const keepSpot = from => { clearTimeout(keepT); try { history.replaceState({ y: Math.round(scrollY), from: from || (history.state && history.state.from) }, ''); } catch { /* some browsers limit how often this can be saved */ } };
 addEventListener('scroll', () => { clearTimeout(keepT); keepT = setTimeout(() => keepSpot(), 200); }, { passive: true });
 function go(e) {
-  clearTimeout(keepT); const was = e && e.type === 'hashchange' && history.state, spot = was ? was.y : null; // only Back and Forward land on a step that already has a spot
+  acts++; clearTimeout(keepT); const was = e && e.type === 'hashchange' && history.state, spot = was ? was.y : null; // only Back and Forward land on a step that already has a spot
   const old = /^#y5\/lesson-(\d)/.exec(location.hash); if (old) { location.replace({ 1: '#y5/extra-1', 5: '#y5/extra-2', 6: '#y5/extra-3' }[old[1]] || '#y5/lessons'); return; }
   if (/^#y7/.test(location.hash)) { location.replace('#y5/drone'); return; }
   const h = location.hash.slice(1), [a, b] = h.split('/'), same = last !== null && pageOf(last) === pageOf(h), first = last === null;
   let landed = false;
-  const jump = () => { if (spot !== null) { const put = () => scrollTo({ top: spot, behavior: 'instant' }); put(); requestAnimationFrame(put); const a = was.from && $$('a[href]').find(x => { const r = x.getBoundingClientRect(); return x.getAttribute('href') === was.from && r.bottom > 0 && r.top < innerHeight; }); if (a) { a.focus({ preventScroll: true }); landed = true; } return; } const t = b && a[0] === 'y' && document.getElementById(b); if (t) { t.scrollIntoView(); if (!first) { if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus({ preventScroll: true }); landed = true; } if (!same) Promise.all($$('img', app).map(m => m.decode ? m.decode().catch(() => {}) : 0)).then(() => requestAnimationFrame(() => t.isConnected && t.scrollIntoView({ behavior: 'instant' }))); } else if (!same || !b) scrollTo({ top: 0, behavior: 'instant' }); };
+  const jump = () => { if (spot !== null) { const put = () => scrollTo({ top: spot, behavior: 'instant' }); put(); requestAnimationFrame(put); const a = was.from && $$('a[href]').find(x => { const r = x.getBoundingClientRect(); return x.getAttribute('href') === was.from && r.bottom > 0 && r.top < innerHeight; }); if (a) { a.focus({ preventScroll: true }); landed = true; } return; } const t = b && a[0] === 'y' && document.getElementById(b); if (t) { t.scrollIntoView(); if (!first) { if (!t.hasAttribute('tabindex')) t.tabIndex = -1; t.focus({ preventScroll: true }); landed = true; } const n = acts; if (!same) Promise.all($$('img', app).map(m => m.decode ? m.decode().catch(() => {}) : 0)).then(() => requestAnimationFrame(() => n === acts && t.isConnected && t.scrollIntoView({ behavior: 'instant' }))); } else if (!same || !b) scrollTo({ top: 0, behavior: 'instant' }); };
   if (same) { last = h; jump(); return; }
   const along = LESSON.test(b || '') && !first && LESSON.test(last.split('/')[1] || '') && last.split('/')[0] === a && last.split('/')[1][0] === b[0];
   last = h;
