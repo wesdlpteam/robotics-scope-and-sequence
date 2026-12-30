@@ -333,7 +333,7 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 .all th:first-child, .all td:first-child { position: sticky; left: calc(var(--pad) * -1); background: #fff; z-index: 1; }
 
 /* Planner */
-.pcamp { display: none; }
+.pcamp, .onpap { display: none; }
 /* Units that fit */
 .uyrs { margin-top: 34px; }
 .uy { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px 56px; padding: 40px 0; border-top: 3px solid var(--purple); }
@@ -690,8 +690,9 @@ footer :focus-visible { outline-color: #fff; }
   .lego.short .extra { display: none; } .road .lg5 li { padding: 3pt 0; } .lg5 a { font-size: 10.5pt; } .road .lg5 p, .road .lg5 .tag { font-size: 9pt; margin-top: 0; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }
   .safe ~ .plan45 .mins li { padding: 2.5pt 0; } .safe ~ .plan45 .mins p { line-height: 1.35; } /* flight plans also carry the safety list, so close them up to stay on one page */
-  .tabs, .film, .stairs { display: none !important; }
-  .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::before { display: none; } table.all { min-width: 0; width: 100%; font-size: 8.5pt; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
+  /* The skills page prints as one sheet for the wall: the table alone, sideways, in type you can read standing up. */
+  .wrap:has(> .tabs), .wall .head p, .wall .btn { display: none !important; } @page wall { size: A4 landscape; margin: 9mm; } .wall { page: wall; padding: 0; } .wall .head { margin-bottom: 5pt; } .wall h2 { font-size: 22pt; max-width: none; } .onscr { display: none; } .onpap { display: inline; } .wall .all td a.y { min-height: 0; width: 56pt; } .wall .all td:first-child { width: 66pt; }
+  .gridw { overflow: visible; margin: 0; padding: 0; } .gridw::before { display: none; } table.all { min-width: 0; width: 100%; font-size: 11pt; line-height: 1.28; } table.all tr { break-inside: avoid; } table.all td, table.all th { padding: 4pt 5pt; }
   .curn { max-width: none; padding: 4pt 0 6pt; } .curn p { font-size: 9pt; } .curn p + p { margin-top: 3pt; } .cd { break-inside: avoid; } .cur2 { grid-template-columns: 1fr 1fr !important; gap: 4pt 18pt; padding-bottom: 6pt; } .cur2 dt { margin-top: 5pt; font-size: 9pt; } .cur2 dd { font-size: 9pt; } .links { margin-top: 6pt; }
   .schools { background: none !important; border-top: 2pt solid #4F2759; } .sch > * { break-inside: avoid; }
   .hero { background: #fff !important; border-top: 7pt solid var(--bg); } .hero, .hero * { color: #2B281F !important; } .hero h1 { color: #4F2759 !important; }
