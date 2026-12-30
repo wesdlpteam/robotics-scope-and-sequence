@@ -645,6 +645,13 @@ footer :focus-visible { outline-color: #fff; }
   html { scroll-padding-top: 60px; }
   .top { position: relative; } .sub { top: 0; } .les .side, .uy > header a { top: 72px; }
 }
+/* The classroom board in the same short windows: one line at the top, one row of buttons at the foot, and words that fit between. */
+@media screen and (max-height: 480px) and (min-width: 561px) {
+  .board header { flex-wrap: nowrap; padding: 8px 16px 0; } .board header .btn { min-height: 40px; padding: 0 12px; } .board header b, .board .of { display: inline; } .board header b { margin-right: .6em; }
+  .board .big { padding: 0 16px; } .board .big p, .board .big .l, .board .big .xl { font-size: min(6.4vw, 13vh); } .board .big p:has(small), .board .big .l:has(small), .board .big .xl:has(small) { font-size: min(6.4vw, 12vh); } .board .big small { font-size: max(16px, 5vh); margin-top: .4em; max-width: none; }
+  .run { height: 28vh; } .brl { height: 64px; } .run .rob { bottom: 30px; height: calc(100% - 32px); } .mk { width: 28px; height: 28px; margin-left: -14px; bottom: 24px; border-width: 4px; } .mk svg { width: 16px; }
+  .bar { display: flex; flex-wrap: nowrap; gap: 10px; padding: 8px 16px; } .bar .btn { min-height: 44px; min-width: 0; padding: 0 12px; white-space: nowrap; } .tm, .nv { display: flex; flex-wrap: nowrap; gap: 10px; } .tm output { font-size: 32px; min-width: 2.7em; } .tm [data-b=time] { order: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
