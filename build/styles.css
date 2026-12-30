@@ -645,6 +645,8 @@ footer :focus-visible { outline-color: #fff; }
   html { scroll-padding-top: 60px; }
   .top { position: relative; } .sub { top: 0; } .les .side, .uy > header a { top: 72px; }
 }
+/* There, the whole floor of an on-screen robot fits under the menu, so the robot and its goal are both in view. */
+@media screen and (max-height: 480px) and (min-width: 561px) and (max-width: 860px) { .sim .view > svg { max-height: calc(100vh - 84px); } }
 /* The classroom board in the same short windows: one line at the top, one row of buttons at the foot, and words that fit between. */
 @media screen and (max-height: 480px) and (min-width: 561px) {
   .board header { flex-wrap: nowrap; padding: 8px 16px 0; } .board header .btn { min-height: 40px; padding: 0 12px; } .board header b, .board .of { display: inline; } .board header b { margin-right: .6em; }
