@@ -145,7 +145,7 @@ const YEARS = [
   idea: 'Small changes in direction, speed and time can be measured, recorded and improved.',
   intro: 'BOLT is a robotic ball controlled by three numbers: heading, speed and time. It does not always stop exactly where students expect, and measuring that difference brings in the maths and the science.',
   fresh: 'Values and fair tests', end: 'Roll a three-part rescue route, with data to back up every number in the code.',
-  pins: [ { x: 45, y: 34, t: 'Lights that show words, pictures or data', side: 't', l: 39, o: -18 }, { x: 82, y: 72, t: 'Motors drive the ball from inside', side: 'b', l: 18 }, { x: 78, y: 10, t: 'Sealed, waterproof shell', side: 'r', l: 11 } ],
+  pins: [ { x: 45, y: 34, t: 'Lights that show words, pictures or data', side: 't', l: 39, o: -18 }, { x: 82, y: 72, t: 'Motors drive the ball from inside', side: 'b', l: 18 }, { x: 78, y: 10, t: 'Sealed, waterproof shell', side: 'r', l: 12.5 } ],
   skills: {
     steps: ['Break a route into parts and give each part a direction, a speed and a time.', 'Students label a sketch: 90 degrees, speed 60, 2 seconds.'],
     code: ['Change the values in a block and explain what each one controls.', '\"If I only change the time, it keeps the same heading.\"'],
