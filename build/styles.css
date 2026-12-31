@@ -56,6 +56,18 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; color: var(--pur
 .pages a:hover { background: #4f275914; }
 .pages a[aria-current] { background: var(--purple); color: #fff; }
 
+/* Home: the way back to a class's next lesson, only once something is ticked */
+.first { display: flex; flex-direction: column; } .first .stage { flex: 1 0 auto; }
+.first:has(.resume) { height: calc(100dvh - var(--top)); min-height: 586px; max-height: 1000px; } .first:has(.resume) .stage { flex: 1 1 0; height: auto; min-height: 0; }
+.first:has(.many) { height: auto; max-height: none; } .first:has(.many) .stage { flex: none; height: calc(100dvh - var(--top) - 58px); min-height: 528px; }
+.resume { flex: none; display: flex; align-items: center; gap: 6px 22px; padding: 7px 20px; }
+.resume h2 { flex: none; font: 900 17px/1.2 var(--disp); }
+.resume ul { display: flex; flex-wrap: wrap; gap: 4px 12px; list-style: none; margin: 0; padding: 0; }
+.resume a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 12px 4px 6px; border-radius: 8px; color: var(--purple); font: 800 16px/1.25 var(--disp); text-decoration: none; }
+.resume a:hover { background: #4f275914; } .resume a > svg { width: 18px; height: 18px; flex: none; }
+.resume .yr { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 6px; background: var(--bg); color: var(--fg); font: 900 16px/1 var(--disp); }
+.resume.many .t { display: none; }
+
 /* Home stage */
 .stage { display: flex; height: calc(100dvh - var(--top)); min-height: 560px; max-height: 1000px; overflow: hidden; }
 .panel { --rw: clamp(330px, 31vw, 500px); position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--bg); color: var(--fg); text-decoration: none; transition: flex-grow .75s var(--ease); }
@@ -567,6 +579,8 @@ footer :focus-visible { outline-color: #fff; }
   .pages { gap: 0; } .pages a { padding: 13px 8px; font-size: 14.5px; } .pages a .lg, .brand .lg { display: none; }
   .yrs { order: 3; width: 100%; justify-content: space-between; gap: 4px; } .yrs a { flex: 1; min-width: 0; height: 40px; font-size: 17px; padding: 0 2px; }
   .stage { flex-direction: column; height: auto; max-height: none; }
+  .first, .first:has(.resume) { display: block; height: auto; min-height: 0; max-height: none; } .first:has(.resume) .stage { height: auto; min-height: 0; }
+  .resume { display: block; padding: 12px 10px 10px; } .resume h2 { padding: 0 8px 4px; } .resume ul { gap: 2px 8px; } .resume:not(.many) li { width: 100%; } .resume:not(.many) a > svg { margin-left: auto; }
   .panel, .panel.on { flex: none; height: 224px; }
   .panel .num { font-size: 62px; left: 16px; top: 12px; } .panel .num.sm { font-size: 46px; top: 14px; }
   .panel .say, .panel.on .say { opacity: 1; transform: none; left: 18px; top: 84px; width: 50%; pointer-events: none; }
@@ -689,7 +703,7 @@ footer :focus-visible { outline-color: #fff; }
   h2, h3, .head, .pcamp { break-after: avoid; } .chk > *, .ticks { break-inside: avoid; }
   .head { gap: 4pt 20pt; margin-bottom: 11pt; } .head p { font-size: 10.5pt; } .look3 { grid-template-columns: repeat(3, 1fr); gap: 14pt; } .look3 > div { padding: 7pt 0 0; } .mix { grid-template-columns: 1fr 1fr; gap: 14pt; } .mixh { margin-bottom: 7pt; } .note { margin-top: 10pt; padding: 7pt 10pt; font-size: 10pt; } .study { max-width: none; }
   /* The front page prints as one sheet: every year, its robot and its big idea. */
-  .stage, .glance ~ .three { display: none; } .glance a { break-inside: avoid; padding: 7pt 0; }
+  .stage, .resume, .glance ~ .three { display: none; } .glance a { break-inside: avoid; padding: 7pt 0; }
   .uy { display: block; padding: 10pt 0; } .uy > header a { display: block; position: static; padding: 5pt 8pt; margin-bottom: 8pt; break-after: avoid; } .uy > header img { display: none; } .uy > header h2 { font-size: 15pt; } .fits { margin-top: 8pt; gap: 10pt 18pt; } .leaveh { margin: 10pt 0 2pt; } .leave li { padding: 4pt 0; break-inside: avoid; } .leave b { font-size: 10pt; } .fit dl { gap: 5pt; } .fit dt { font-size: 10.5pt; } .fit .do { padding: 6pt 8pt; }
   .lego.short .extra { display: none; } .road .lg5 li { padding: 3pt 0; } .lg5 a { font-size: 10.5pt; } .road .lg5 p, .road .lg5 .tag { font-size: 9pt; margin-top: 0; }
   .pcamp { display: block; font-weight: 800; margin: 0 0 8pt; }

@@ -42,16 +42,28 @@ document.addEventListener('click', e => { const g = e.target.closest?.('[data-go
 /* ---------- Home ---------- */
 const FIT = [ // how each robot sits in its panel: width, collapsed scale, collapsed nudge, open nudge
   ['96%', .62, '0', '4%'], ['92%', .6, '0', '4%'], ['76%', .74, '0', '10%'], ['70%', .78, '0', '10%'], ['78%', .72, '0', '8%'], ['88%', .64, '0', '8%'], ['104%', .58, '0', '4%'], ['96%', .62, '0', '4%']];
+// A class that is part way through a year gets a short way back to its next lesson. Nothing shows until a lesson is ticked.
+function nextUp() {
+  const part = (key, len) => { return taught(key).some(n => n <= len) && upTo(key, len) <= len; }, out = [];
+  YEARS.forEach((y, i) => {
+    if (i === 5) {
+      const all = LEGO.flatMap(u => u[2]), short = store.get('wes-robot-lego') === 'short', path = all.map((l, k) => [k + 1, l]).filter(([, l]) => !short || l[4]), left = path.filter(([n]) => !taught('lego').includes(n));
+      if (left.length && left.length < path.length) out.push([i, '#y5/lessons', 'LEGO lesson', left[0][1][0]]);
+    }
+    [lessonSet(i), DRONE[i] && lessonSet(i, true)].forEach(L => { if (!L || !part(L.key, L.list.length)) return; const n = upTo(L.key, L.list.length); out.push([i, L.at(n), `${L.key[0] === 'd' ? 'Drone lesson' : i === 5 ? 'Extra lesson' : 'Lesson'} ${n}`, L.list[n - 1][0]]); });
+  });
+  return out.length ? `<nav class="resume${out.length > 3 ? ' many' : ''}" aria-labelledby="resh"><h2 id="resh">Next lesson</h2><ul>${out.map(([i, h, l, t]) => `<li><a href="${h}"><span class="yr" style="${vars(YEARS[i])}"><span class="sr">${i ? 'Year ' : ''}</span>${i ? i : '<span aria-hidden="true">P</span><span class="sr">Prep</span>'}<span class="sr">, </span></span><span>${l}<span class="t">, ${t}</span></span>${ic('go')}</a></li>`).join('')}</ul></nav>` : '';
+}
 function home() {
   app.innerHTML = `<h1 class="sr">Robotics scope and sequence, Prep to Year 6</h1>
-  <section class="stage intro" aria-label="Choose a year">
+  <div class="first">${nextUp()}<section class="stage intro" aria-label="Choose a year">
   ${YEARS.map((y, i) => `<a class="panel${i ? '' : ' on'}${y.light ? '' : ' on-dark'}" href="#y${i}" style="${vars(y)};--w:${FIT[i][0]};--small:${FIT[i][1]};--shift:${FIT[i][2]};--open:${FIT[i][3]}">
     <span class="num" aria-hidden="true">${y.short}</span>
     ${roadBox(i, 'ln')}
     <span class="rb"><img data-r="${i}" src="${IMG['r' + i]}" alt=""></span>
     <span class="say"><b class="sr">${y.label}. </b><strong>${y.head}</strong><span>${y.idea}</span><i class="btn" style="font-style:normal">Open ${y.label} ${ic('go')}</i></span>
     <span class="nm">${i === 5 ? 'LEGO CS & AI' : i === 6 ? 'SPIKE Prime' : y.robot}${y.plus ? '<small>, plus CoDrone EDU</small>' : ''}</span></a>`).join('')}
-  </section>
+  </section></div>
   <section class="tripw" aria-labelledby="triph"><div class="wrap"><div class="head"><h2 id="triph">One trip, seven ways to say it</h2><p>The robot always needs to reach the library. What grows is the thinking the child does before it moves.</p></div></div><div class="trip" id="trip"></div></section>
   <section class="wrap"><div class="head"><h2>The whole sequence at a glance</h2><p>Each year adds one new idea to the year before. By Year 6, students use all of them in one machine.</p></div>
     <div class="gl-h" aria-hidden="true"><span>Year</span><span>Robot</span><span>The big idea</span><span>New this year</span><span>They finish by</span></div>
