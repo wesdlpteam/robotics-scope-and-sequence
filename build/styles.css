@@ -87,7 +87,7 @@ section[tabindex="-1"]:focus { outline: none; }
 /* Glance list */
 .wrap { max-width: 1440px; margin: 0 auto; padding: clamp(56px, 8vw, 112px) var(--pad); }
 .head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 64px; align-items: end; margin-bottom: clamp(28px, 4vw, 52px); }
-.head p { font-size: 19px; max-width: 36em; }
+.head p { font-size: 19px; max-width: 36em; } .head p + .btn { margin-top: 16px; }
 .glance { border-top: 3px solid var(--purple); }
 .glance a { display: grid; grid-template-columns: 92px 150px minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1.5fr); gap: 0 28px; align-items: center; min-height: 112px; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); position: relative; }
 .glance a::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 92px; background: var(--bg); transition: width .5s var(--ease); z-index: 0; }
