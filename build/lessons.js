@@ -201,8 +201,8 @@ const PLANS = {
   { need: ['Charged Aris and connected devices', 'A big, light-coloured box for each pair', 'A clear floor'],
     steps: [
       [5, 'If I clap', `Play a game: "If I clap, sit down. Otherwise, stay standing." Then children make up a rule of their own.`, `If I clap, sit. Otherwise, stand.`],
-      [10, 'What does Ari notice?', `Open the Distance app on one Ari. Swipe left from its eyes and look through the folders to find it. Move a box slowly towards the front of Ari and watch the screen. Try it from the side too.`, `When does Ari notice the box?`],
-      [15, 'Stop or go', `Build one if block together on the screen first, using a distance the class has just seen. Then pairs build their own: stop and flash if something is close, otherwise drive. They test it with and without the box.`, `Box there? Stop and flash. No box? Drive.`],
+      [10, 'What does Ari notice?', `Open the Distance app on one Ari. Swipe left from its eyes and look through the folders to find it. Move a box slowly towards the front of Ari and watch the number on the screen, checking which unit it uses. Try it from the side too.`, `When does Ari notice the box?`],
+      [15, 'Stop or go', `Build one if block together on the screen first, using a distance the class has just seen. In Ozobot Editor the distance sensor reads in millimetres, so 20 cm is 200. Then pairs build their own: stop and flash if something is close, otherwise drive. They test it with and without the box.`, `Box there? Stop and flash. No box? Drive.`],
       [10, 'Which part ran?', `Run a few programs in front of everyone. Children point to the part of the code that is running.`, `Point to the part that ran.`],
       [5, 'Finish the rule', `Say the first half of a rule and have children finish it. Before they pack up, pairs save their code with Download or Share. They will need it next lesson.`, `If it is raining, then...`]],
     ask: `What does Ari do when the answer is no?`,
