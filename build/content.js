@@ -102,7 +102,7 @@ const YEARS = [
   before: ['Turn Ari on by holding the side button for three seconds. When the eyes blink, swipe left, tap Computer Science and choose Color Codes.', 'Use Ozobot markers on white matte paper. Write the colour names on the markers and the code chart for children who cannot tell the colours apart.', 'Draw codes as small 5 mm squares that touch each other. Put them in a gap in the line, not over the black.', 'Keep codes about 5 cm apart, and 2.5 cm away from any corner or junction.', 'Draw every junction with straight lines that meet at right angles, like a T or a plus sign. Ozobot advises against slanted or curved junctions.', 'Have white sticker labels ready, so children can cover a code that did not work and draw it again. Test one with Ari first.'],
   care: 'Ari charges in about an hour and runs for about four. Dock the class set at recess.',
   alt: 'A hand steadies an Ozobot Ari on a thick black line', photoCredit: 'Ozobot',
-  links: [['Ozobot Ari', 'https://ozobot.com/ari/'], ['Ozobot lessons', 'https://classroom.ozobot.com/']],
+  links: [['Colour code chart and drawing guide (PDF)', 'https://shop.ozobot.com/cdn/shop/files/Ari_Color_Codes_Guide.pdf'], ['Ozobot Ari', 'https://ozobot.com/ari/'], ['Ozobot lessons', 'https://classroom.ozobot.com/']],
   ac: ['AC9TDI2P02', 'AC9TDI2P01', 'AC9TDI2K02'], vc: ['VC2TDI2C02', 'VC2TDI2C01', 'VC2TDI2D01'],
   acNote: 'These lessons teach sequence and decisions. Add a short activity on repetition this year as well, such as a clapping pattern written as "repeat 4 times". This guide mostly leaves repetition until Year 3 (AC9TDI2P02, VC2TDI2C02).'
 },

@@ -133,7 +133,7 @@ const PLANS = {
       [5, 'Fix my line', `Show a line with three problems and ask what to fix first.`, `What is wrong with my line?`]],
     ask: `How do you know it was the line, and not Ari?`,
     stuck: `Trace over the sample line until the thickness feels right.`, more: `Find the smallest gap that stops Ari.` },
-  { need: ['Charged Aris, markers and paper', 'The Ozobot colour code chart', 'White sticker labels, to cover a code and draw it again', 'A timer and a student sheet for each pair'],
+  { need: ['Charged Aris, markers and paper', 'Colour code chart, from the Year 2 page', 'White sticker labels, to cover mistakes', 'A timer and a student sheet for each pair'],
     steps: [
       [5, 'Creep, walk, run', `Children move along a line as you hold up "slow", "cruise" and "fast".`, `Slow. Cruise. Fast.`],
       [10, 'How to draw a code', `Draw a straight line with one code on it. Leave a gap in the black line and fill it with the small squares, touching and in the right order. Ari cannot read colours drawn over black. Then run Ari along the line.`, `Small squares. Touching. In the right order.`],
@@ -151,7 +151,7 @@ const PLANS = {
       [5, 'Say the rule', `Children finish the sentence "At this corner, Ari will", and explain how they can be sure.`, `At this corner, Ari will...`]],
     ask: `Is Ari choosing, or is it chance?`,
     stuck: `Do five runs together and share one tally.`, more: `Draw two junctions in a row and list every place Ari could end up.` },
-  { need: ['Charged Aris, markers and the colour code chart', 'Large paper', 'White sticker labels, to cover a code and draw it again', 'A map of your own with one mistake in it', 'A student sheet for each pair, to check the line, the code and the plan'],
+  { need: ['Charged Aris, markers and the colour code chart', 'Large paper', 'White sticker labels, to cover mistakes', 'A map of your own with one mistake in it', 'A student sheet for each pair, to check the line, the code and the plan'],
     steps: [
       [5, 'Three places to look', `Show a map that fails. Check it in order: Is the line thick enough? Is the code clear? Is the plan right?`, `Check the line, then the code, then the plan.`],
       [10, 'Draw a map', `Pairs draw a quick map with two junctions, each a T or a plus sign. They add a direction code before each junction and a place at each end. On the back, they write where Ari should finish.`, `Two square corners. Where will Ari finish?`],
