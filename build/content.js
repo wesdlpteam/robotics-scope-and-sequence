@@ -439,6 +439,11 @@ const MOVES = [
   ['Make it for someone', 'A maze only holds interest for so long. A delivery, a rescue or a helper for a Prep buddy gives students a reason to keep improving their work. It can also draw in children who do not see robotics as something for them.', 'This advice is classroom practice, and the closest study we found is small. Six-year-old girls who had spent 20 minutes programming a robot were keener on programming and felt better at using robots straight afterwards than girls who had not. It did not test making something for someone, or whether the interest lasted.', ['Master and others, 2017', 'https://doi.org/10.1016/j.jecp.2017.03.013']]
 ];
 
+// Under the Year 2 mix-ups. Whole paper read 2027-01-02, notes in the loop's RESEARCH.md.
+const STUDY2 = ['What children asked for help with',
+  'Researchers in Germany gave 116 children aged 8 to 10 a 90-minute workshop with Ozobot Evo (not Ari), mostly using colour codes. Children most often needed help to understand the task. Other common problems were drawing the wrong code and working out which end of a code to start from. Children given a hint tended to enjoy the activity slightly more, and children told exactly what to do slightly less. It was one short workshop, with three or four helpers in the room. It measured enjoyment, not learning. Our advice: show the whole class what to do first, then give a hint before you give an answer.',
+  ['Greifenstein and others, 2022', 'https://doi.org/10.1145/3556787.3556860']];
+
 // Beside our Year 5 extras. Whole paper read 2026-12-29, notes in the loop's RESEARCH.md.
 const STUDY5 = ['A study with this kit',
   'In 2026, 46 Grade 3 students at one school in Türkiye spent eight weeks building with this LEGO kit. They kept asking if each machine followed a rule or learned from examples. By the end they explained AI much better than 47 students in two other classes, who had their usual lessons with no AI. It was a small study. One of the two researchers, a robotics expert, taught the lessons. They also wrote the test of what students understood, so your results may differ.',

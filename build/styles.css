@@ -442,7 +442,7 @@ table.all { border-collapse: collapse; width: 100%; min-width: 1060px; font-size
 /* LEGO's own lessons */
 .road p.slot { font: 900 17.5px/1.4 var(--disp); }
 #app:empty { min-height: 100vh; } /* keeps the footer out of sight until the page is ready */
-.study { max-width: 25em; } .study h3 { font: 800 18.7px/1.35 var(--disp); } .study p { font: 400 16px/1.55 var(--body); margin-top: 6px; } .study a { display: inline-block; padding: 4px 0; font-weight: 600; }
+.study { max-width: 25em; } .mix + .study { max-width: 46em; margin-top: 40px; } .study h3 { font: 800 18.7px/1.35 var(--disp); } .study p { font: 400 16px/1.55 var(--body); margin-top: 6px; } .study a { display: inline-block; padding: 4px 0; font-weight: 600; }
 @media screen and (min-width: 861px) { #extras .les { grid-template-rows: auto 1fr; } #extras .side { position: static; } #extras .road { grid-area: 1 / 2 / 3 / 3; } }
 .lego .seg { margin-top: 24px; background: #ffffff8c; } .lego .side .small { font: 400 17px/1.5 var(--body); }
 .lego .side .nextn { margin-top: 14px; } .nextn a { color: inherit; font-weight: 900; } .lg5 { margin-top: 14px; } .road .lg5 li { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px 24px; padding: 14px 0; border-top: 1.5px solid #3a184440; } .road .lg5 li::before { content: none; }
@@ -706,7 +706,7 @@ footer :focus-visible { outline-color: #fff; }
   .lookf { background: none; } .look3 { margin-bottom: 14pt; } .look3 p, .mix dd, .fit dl, .leave li { font-size: 10pt; } .mix dt { font-size: 11pt; } .kit { display: block; } .kit .kt { padding: 10pt 0; } .kit li, .kit .kw, .kit .care, .kit .inbox { break-inside: avoid; } .cur2 { break-before: avoid; }
   .fit, .look3 > *, .mix > *, .skill { break-inside: avoid; }
   h2, h3, .head, .pcamp { break-after: avoid; } .chk > *, .ticks { break-inside: avoid; }
-  .head { gap: 4pt 20pt; margin-bottom: 11pt; } .head p { font-size: 10.5pt; } .look3 { grid-template-columns: repeat(3, 1fr); gap: 14pt; } .look3 > div { padding: 7pt 0 0; } .mix { grid-template-columns: 1fr 1fr; gap: 14pt; } .mixh { margin-bottom: 7pt; } .note { margin-top: 10pt; padding: 7pt 10pt; font-size: 10pt; } .study { max-width: none; }
+  .head { gap: 4pt 20pt; margin-bottom: 11pt; } .head p { font-size: 10.5pt; } .look3 { grid-template-columns: repeat(3, 1fr); gap: 14pt; } .look3 > div { padding: 7pt 0 0; } .mix { grid-template-columns: 1fr 1fr; gap: 14pt; } .mixh { margin-bottom: 7pt; } .note { margin-top: 10pt; padding: 7pt 10pt; font-size: 10pt; } .study, .mix + .study { max-width: none; } .mix + .study { margin-top: 12pt; break-inside: avoid; }
   /* The front page prints as one sheet: every year, its robot and its big idea. */
   .stage, .resume, .glance ~ .three { display: none; } .glance a { break-inside: avoid; padding: 7pt 0; }
   .uy { display: block; padding: 10pt 0; } .uy > header a { display: block; position: static; padding: 5pt 8pt; margin-bottom: 8pt; break-after: avoid; } .uy > header img { display: none; } .uy > header h2 { font-size: 15pt; } .fits { margin-top: 8pt; gap: 10pt 18pt; } .leaveh { margin: 10pt 0 2pt; } .leave li { padding: 4pt 0; break-inside: avoid; } .leave b { font-size: 10pt; } .fit dl { gap: 5pt; } .fit dt { font-size: 10.5pt; } .fit .do { padding: 6pt 8pt; }
