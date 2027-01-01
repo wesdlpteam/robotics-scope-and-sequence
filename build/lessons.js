@@ -154,7 +154,7 @@ const PLANS = {
   { need: ['Charged Aris, markers and the colour code chart', 'Large paper', 'White sticker labels, to cover a code and draw it again', 'A map of your own with one mistake in it', 'A student sheet for each pair, to check the line, the code and the plan'],
     steps: [
       [5, 'Three places to look', `Show a map that fails. Check it in order: Is the line thick enough? Is the code clear? Is the plan right?`, `Check the line, then the code, then the plan.`],
-      [10, 'Draw a map', `Pairs draw a quick map with two junctions, a direction code before each one and a place at each end. On the back, they write where Ari should finish.`, `Two corners. Where will Ari finish?`],
+      [10, 'Draw a map', `Pairs draw a quick map with two junctions, each a T or a plus sign. They add a direction code before each junction and a place at each end. On the back, they write where Ari should finish.`, `Two square corners. Where will Ari finish?`],
       [15, 'Swap and check', `Pairs swap maps, predict the route, then run Ari. They write one note to the makers: line, code or plan.`, `Where will Ari go? Run it and see.`],
       [10, 'Fix it together', `The two pairs sit together and fix one thing at a time until each map does what it should.`, `Fix one thing. Test it again.`],
       [5, 'What was it?', `Count how many problems came from the line, the code or the plan. Ask which one to check first next time.`, `Was it the line, the code or the plan?`]],
@@ -163,7 +163,7 @@ const PLANS = {
   { need: ['Charged Aris and markers', 'Large paper, with spare sheets', 'The class poster and the code chart', 'A person to design for, such as a new student or a grandparent'],
     steps: [
       [5, 'Meet the person', `Introduce the person and say where they need to go. Ask what would make the trip easy or hard for them.`, `Who is this map for? What do they need?`],
-      [10, 'Sketch the route', `Pairs sketch a route in pencil with at least two junctions and write a reason beside each choice.`, `Two junctions. A reason for each one.`],
+      [10, 'Sketch the route', `Pairs sketch a route in pencil with at least two square junctions and write a reason beside each choice.`, `Two junctions. A reason for each one.`],
       [15, 'Draw it and test it', `Draw the lines first, with a gap for each code. Add the codes last, then test. Keep spare paper ready, because most pairs will need more than one try.`, `Lines first. Codes last. Then test it.`],
       [10, 'Explain every code', `Pairs show their map to another pair, who point to a code and ask why it is there.`, `Why did you put that code there?`],
       [5, 'Would they like it?', `Ask what the person would appreciate, and what they might ask to change.`, `What would they say about your map?`]],
