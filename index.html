@@ -645,6 +645,10 @@ footer :focus-visible { outline-color: #fff; }
   .run { height: 150px; } .run .rob { max-width: 84px; } .mk { width: 32px; height: 32px; margin-left: -16px; bottom: 34px; border-width: 4px; } .bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px; } .bar .btn { padding: 0 8px; min-width: 0; justify-content: center; } .tm, .nv { display: contents; } .tm output { min-width: 0; } .tm [data-b=time] { order: 1; grid-column: 1 / -1; } .nv .btn { order: 2; }
 }
 
+/* Lesson plans: short rows, so a teacher can see most of the 45 minutes at once. Tablets keep the three columns and the lesson names. */
+@media screen and (min-width: 561px) { .mins li { padding: 14px 0; } .slide1 { aspect-ratio: auto; min-height: 104px; } }
+@media screen and (min-width: 600px) and (max-width: 860px) { .mins li { grid-template-columns: 96px minmax(0, 1fr) 186px; gap: 8px 16px; } .mins .m { white-space: nowrap; } .slide1 { min-height: 92px; margin-top: 0; font-size: 18px; padding: 12px 14px; }
+  .stops .nmn { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } .stops li a { padding-right: 10px; } .stops ol { align-items: start; } }
 @media screen and (max-width: 560px) { .lhero .acts { gap: 10px; } .lhero .acts .btn.line { padding-left: 15px; padding-right: 15px; } }
 /* On a laptop, "Try it yourself" shows the whole floor and the go button without scrolling. */
 @media screen and (min-width: 861px) and (max-height: 1000px) {
